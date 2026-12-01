@@ -3,6 +3,7 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/space-grotesk';
 import './globals.css';
 import './portfolio.css';
+import './tech-stack.css';
 import './responsive.css';
 import './project-media.css';
 import { profile } from '@/lib/portfolio-data';

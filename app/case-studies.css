@@ -52,8 +52,9 @@
   backdrop-filter: blur(16px);
   margin-bottom: 28px;
 }
-.case-study-page .case-prose-grid {
-  padding: clamp(28px, 3.5vw, 42px);
+/* Story sections: the same frosted panel as the rest of the case. */
+.case-study-page :is(.story-lead, .story-panel, .story-facts, .story-stack) {
+  padding: clamp(24px, 3vw, 36px);
   border: 1px solid var(--line);
   border-radius: 16px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -67,7 +68,7 @@
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(16px);
 }
-.case-study-page .implementation-steps {
+.case-study-page .technical-columns > div {
   padding: 26px 30px 30px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -162,6 +163,16 @@
   padding-block: 27px;
   border-bottom: 1px solid var(--line);
 }
+.case-toc a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.case-toc a > span {
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
 .case-toc a:hover {
   color: var(--blue);
 }
@@ -183,25 +194,275 @@
   align-self: start;
   padding-top: 8px;
 }
-.case-prose-grid {
+/* The case at a glance: four steps read left to right. */
+.case-overview {
+  margin-top: 24px;
+}
+.case-overview-title,
+.technical-heading,
+.case-study-page .technical-intro {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+.case-overview-title {
+  margin-bottom: 12px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+}
+.project-brief.is-overview {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  margin-left: 270px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
-.case-prose-grid h3 {
-  font-size: 19px;
-  margin-bottom: 15px;
+.is-overview .brief-part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brief-accent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(16px);
 }
-.case-prose-grid p {
-  font-size: 16px;
+.is-overview .brief-part:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--subtle);
+  border-right: 2px solid var(--subtle);
+  transform: translate(-1px, -50%) rotate(45deg);
+}
+.is-overview dt {
+  font-size: 12px;
+}
+.is-overview dt svg {
+  width: 18px;
+  height: 18px;
+  padding: 7px;
+  box-sizing: content-box;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brief-accent) 16%, transparent);
+}
+.brief-step {
+  margin-left: auto;
+  order: 2;
+  font-variant-numeric: tabular-nums;
+  color: var(--subtle);
+}
+.is-overview dd {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+/* Story sections: background, problem, solution, results. */
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.story-lead {
+  font-size: 18px;
   line-height: 1.8;
+  color: var(--ink);
+}
+.story-subheading {
+  margin-bottom: 18px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.story-facts {
+  margin: 0;
+  display: grid;
+  gap: 22px;
+}
+.story-facts > div + div {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.story-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.story-facts dt svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+}
+.story-facts dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.challenge-list,
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.challenge-list li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.challenge-list li + li,
+.feature-list li + li {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.challenge-list span {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+}
+.challenge-list p,
+.feature-list li {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.feature-list li {
+  display: flex;
+  gap: 12px;
+}
+.feature-list svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--blue);
+}
+.story-stack {
+  margin-top: 24px;
+}
+.story-stack .tech-list {
+  gap: 10px;
+}
+.result-aside {
+  display: flex;
+  flex-direction: column;
+}
+.result-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.result-links > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.result-links .external-link {
+  font-size: 14px;
+}
+/* Technical appendix: kept apart from the story, for engineers. */
+.technical-intro {
+  padding: 20px 26px;
+  border-radius: 14px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.technical-block {
+  padding-top: 48px;
+  scroll-margin-top: 110px;
+}
+.technical-heading {
+  display: flex;
+  width: fit-content;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.03em;
+}
+.technical-heading > span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+.technical-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+.technical-subheading {
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+@media (max-width: 1100px) {
+  .project-brief.is-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .is-overview .brief-part::after {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .story-grid,
+  .technical-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .project-brief.is-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .is-overview .brief-part {
+    padding: 18px 18px 20px;
+  }
+  .case-study-page :is(.story-lead, .story-panel, .story-facts, .story-stack) {
+    padding: 22px 20px;
+  }
+  .technical-block {
+    padding-top: 36px;
+  }
+  .case-study-page .technical-columns > div {
+    padding: 22px 20px;
+  }
 }
 .scope-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
-  margin: 42px 0 0 270px;
 }
 .scope-grid article {
   padding: 20px 22px;
@@ -209,8 +470,10 @@
   border-radius: 12px;
   background: var(--surface);
 }
-.scope-grid h3 {
+.scope-grid h4 {
+  font-family: var(--font-body);
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--subtle);
@@ -223,7 +486,7 @@
 }
 .requirements-list {
   padding: 0;
-  margin: 28px 0 0;
+  margin: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -259,7 +522,7 @@
 .case-decision.is-open {
   border-color: color-mix(in srgb, var(--blue) 40%, var(--line));
 }
-.case-decision h3 {
+.case-decision h4 {
   margin: 0;
   font-size: inherit;
 }
@@ -376,33 +639,40 @@
   }
 }
 .implementation-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 35px;
+  gap: 14px;
 }
-.implementation-steps > div {
+.implementation-steps > li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.implementation-steps > li + li {
+  padding-top: 14px;
   border-top: 1px solid var(--line);
-  padding-top: 22px;
 }
 .implementation-steps span {
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--blue);
 }
 .implementation-steps p {
-  font-size: 16px;
-  margin-top: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.7;
 }
 .reliability {
-  margin-top: 40px;
+  margin-top: 22px;
   padding: 30px 34px;
   background: var(--surface);
 }
-.reliability h3 svg {
+.reliability h4 svg {
   color: var(--blue);
 }
-.reliability h3 {
+.reliability h4 {
   font-size: 19px;
   margin-bottom: 15px;
 }
@@ -430,8 +700,9 @@
   font-size: 17px;
 }
 .result-list svg {
-  color: var(--cyan);
-  margin-top: 4px;
+  flex: none;
+  color: var(--success);
+  margin-top: 3px;
 }
 .case-results h3 {
   font-size: 23px;
@@ -467,7 +738,7 @@
   border-radius: 12px;
   margin-top: 40px;
 }
-.loyalty-section h3 {
+.loyalty-section h4 {
   font-size: 27px;
   margin-top: 13px;
 }
@@ -495,10 +766,7 @@
   width: 18px;
   color: var(--blue);
 }
-.prose-subheading {
-  margin-top: 30px !important;
-}
-.reliability h3 {
+.reliability h4 {
   display: flex;
   gap: 11px;
   align-items: center;

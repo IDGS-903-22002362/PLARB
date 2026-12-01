@@ -1,3 +1,4 @@
+import type { LogoKey } from './tech-logos';
 export type Locale = 'es' | 'en';
 export type Copy = { es: string; en: string };
 export const c = (es: string, en: string): Copy => ({ es, en });
@@ -30,6 +31,13 @@ export type Scope = {
   mine: Copy;
   connected: Copy;
 };
+/** The four parts every case is told in, one sentence each. */
+export type Brief = {
+  background: Copy;
+  problem: Copy;
+  solution: Copy;
+  results: Copy;
+};
 export type Study = {
   slug: string;
   number: string;
@@ -41,22 +49,30 @@ export type Study = {
   role: Copy;
   period: Copy;
   summary: Copy;
-  context: Copy;
+  /** The story for any reader, in plain language. */
+  brief: Brief;
+  background: Copy;
+  users: Copy;
+  myRole: Copy;
   problem: Copy;
-  contribution: Copy;
+  challenges: Copy[];
+  solution: Copy;
+  features: Copy[];
+  results: Copy[];
+  lessons: Copy;
+  stack: string[];
+  /** Where the product can be seen live; store links name their store's logo. */
+  links: { label: string; href: string; logo?: LogoKey }[];
+  /** Technical detail, for readers who want to see how it works inside. */
   systems: Copy;
   scope: Scope;
   requirements: Copy[];
-  stack: string[];
-  links: { label: string; href: string }[];
   nodes: SystemNode[];
   flow: FlowStep[];
   architecture: Copy;
   decisions: Decision[];
   implementation: Copy[];
   security: Copy;
-  results: Copy[];
-  lessons: Copy;
 };
 const node = (
   id: string,
@@ -75,6 +91,7 @@ export const publicLinks = {
   apple: 'https://apps.apple.com/mx/app/club-le%C3%B3n-fc/id6770619269',
   android:
     'https://play.google.com/store/apps/details?id=mx.clubleon.oficial&hl=es_MX',
+  suites: 'https://foodmarket.clubleon.mx/servicio-palcos/',
 };
 /** Rol en los tres sistemas de Club León; una sola fuente para casos y experiencia. */
 export const clubLeonRole = c(
@@ -96,21 +113,87 @@ export const studies: Study[] = [
     period: c('Club León · Actualidad', 'Club León · Current'),
     role: clubLeonRole,
     summary: c(
-      'La app oficial para iOS y Android. Calendarios, Fiera Racha, notificaciones y acceso a La Guarida sobre Flutter y un backend cloud compartido con el ecosistema del club.',
-      'The official iOS and Android app. Calendars, Fiera Racha, notifications and access to La Guarida, built on Flutter and a cloud backend shared with the club’s ecosystem.',
+      'La app oficial de Club León para iPhone y Android: calendario de los equipos, notificaciones, la racha diaria Fiera Racha y acceso a la tienda La Guarida, sobre Flutter y un backend en la nube compartido con el resto del club.',
+      'Club León’s official app for iPhone and Android: team calendars, notifications, the Fiera Racha daily streak and access to the La Guarida store, built on Flutter and a cloud backend shared with the rest of the club.',
     ),
-    context: c(
-      'La afición sigue equipos, consulta partidos y compra productos del club desde el teléfono. La app reúne esos recorridos y comparte identidad y backend con La Guarida, así que cada decisión de arquitectura en la app repercute en el resto del ecosistema.',
-      'Supporters follow teams, check matches and shop from their phones. The app brings these journeys together and shares identity and backend with La Guarida, so every architecture decision in the app reaches the rest of the ecosystem.',
+    brief: {
+      background: c(
+        'Club León, equipo de la Liga MX, necesitaba una app oficial para su afición en iPhone y Android, conectada con su tienda en línea.',
+        'Club León, a Liga MX team, needed an official app for its supporters on iPhone and Android, connected to its online store.',
+      ),
+      problem: c(
+        'Mostrar siempre el calendario correcto, que cada aviso abra la pantalla exacta y llevar la racha diaria a la pantalla de inicio del teléfono.',
+        'Always show the right calendar, make every notification open the exact screen and bring the daily streak to the phone’s home screen.',
+      ),
+      solution: c(
+        'Una app en Flutter —un solo código para ambos sistemas— conectada a la nube de Firebase, con widgets nativos en Swift y Kotlin.',
+        'A Flutter app —one codebase for both platforms— connected to Firebase’s cloud, with native widgets in Swift and Kotlin.',
+      ),
+      results: c(
+        'App oficial publicada en App Store y Google Play, con la misma cuenta que la tienda La Guarida.',
+        'Official app live on the App Store and Google Play, sharing one account with the La Guarida store.',
+      ),
+    },
+    background: c(
+      'Club León es un equipo de futbol profesional de la Liga MX con sede en León, Guanajuato. Su afición sigue a los equipos varonil y femenil, consulta partidos y compra productos oficiales desde el teléfono. El club necesitaba una app oficial que reuniera todo eso en un solo lugar y que usara la misma cuenta que su tienda en línea, La Guarida.',
+      'Club León is a professional Liga MX football club based in León, Guanajuato. Its supporters follow the men’s and women’s teams, check matches and buy official merchandise from their phones. The club needed an official app that brought all of this together and used the same account as its online store, La Guarida.',
+    ),
+    users: c(
+      'Aficionados del club en iPhone y Android.',
+      'Club supporters on iPhone and Android.',
+    ),
+    myRole: c(
+      'Como Tech Lead definí la arquitectura de la app y su conexión con la nube, y programé las piezas más delicadas: calendarios, notificaciones y widgets nativos.',
+      'As Tech Lead I defined the app’s architecture and its connection to the cloud, and built the most delicate pieces: calendars, notifications and native widgets.',
     ),
     problem: c(
-      'Mantener el calendario correcto al cambiar de categoría, abrir el destino exacto de una notificación y llevar la racha diaria a la pantalla de inicio exige coordinar estado, servicios en la nube y código nativo en dos plataformas.',
-      'Keeping the right calendar when switching teams, opening the exact destination of a notification and bringing a daily streak to the home screen requires coordinating state, cloud services and native code on two platforms.',
+      'Una app de un club se usa sobre todo en momentos clave: antes de un partido, al recibir un aviso o al abrir la racha del día. En esos momentos no puede fallar ni mostrar información equivocada. El reto era ofrecer esa confianza en dos sistemas operativos distintos, con datos deportivos que vienen de proveedores externos.',
+      'A club app is used most at key moments: before a match, when a notification arrives or when opening the day’s streak. At those moments it can’t fail or show the wrong information. The challenge was to deliver that reliability on two different operating systems, with sports data that comes from external providers.',
     ),
-    contribution: c(
-      'Como Tech Lead defino la arquitectura de la app y sus contratos con el backend: Flutter y Provider para interfaz y estado; Firebase para identidad, datos y mensajería; Cloud Functions para sincronizar datos deportivos y orquestar notificaciones. Sigo implementando las piezas críticas, del estado de calendarios a los widgets de Fiera Racha en Swift/WidgetKit y Kotlin/RemoteViews.',
-      'As Tech Lead I define the app’s architecture and its contracts with the backend: Flutter and Provider for interface and state; Firebase for identity, data and messaging; Cloud Functions to synchronize sports data and orchestrate notifications. I still implement the critical pieces, from calendar state to the Fiera Racha widgets in Swift/WidgetKit and Kotlin/RemoteViews.',
+    challenges: [
+      c(
+        'Al cambiar entre el equipo varonil y el femenil, el calendario no debía mezclar datos aunque la conexión respondiera tarde.',
+        'When switching between the men’s and women’s teams, the calendar couldn’t mix data, even if the connection answered late.',
+      ),
+      c(
+        'Cada notificación tenía que abrir exactamente lo que anunciaba: un producto, un pedido, el carrito o la racha.',
+        'Every notification had to open exactly what it announced: a product, an order, the cart or the streak.',
+      ),
+      c(
+        'La racha diaria también debía verse en la pantalla de inicio, y iPhone y Android resuelven los widgets de forma distinta.',
+        'The daily streak also had to appear on the home screen, and iPhone and Android handle widgets differently.',
+      ),
+      c(
+        'Consultar a los proveedores de datos deportivos desde cada teléfono habría expuesto credenciales y multiplicado las llamadas.',
+        'Querying sports-data providers from every phone would have exposed credentials and multiplied the calls.',
+      ),
+    ],
+    solution: c(
+      'La app se construyó con Flutter, que usa un solo código para iPhone y Android, y se conectó a servicios en la nube de Firebase y Google Cloud. Ahí, procesos programados sincronizan calendarios y estadísticas y envían los avisos respetando zona horaria y horario de silencio; la app solo lee datos ya preparados. Lo que cada sistema resuelve a su manera —los widgets de la pantalla de inicio— se programó de forma nativa en Swift y Kotlin.',
+      'The app was built with Flutter, which uses one codebase for iPhone and Android, and connected to Firebase and Google Cloud services. There, scheduled jobs sync calendars and stats and send notifications that respect time zones and quiet hours; the app only reads prepared data. What each system handles its own way —home-screen widgets— was built natively in Swift and Kotlin.',
     ),
+    features: [
+      c(
+        'Calendarios varonil y femenil que muestran al instante lo último guardado mientras se actualizan.',
+        'Men’s and women’s calendars that instantly show the last saved data while they refresh.',
+      ),
+      c(
+        'Notificaciones que llevan directo a un producto, un pedido, el carrito o la racha.',
+        'Notifications that go straight to a product, an order, the cart or the streak.',
+      ),
+      c(
+        'Fiera Racha: una racha diaria con widget en la pantalla de inicio de iPhone y Android.',
+        'Fiera Racha: a daily streak with a home-screen widget on iPhone and Android.',
+      ),
+      c(
+        'Acceso a la tienda La Guarida sin volver a iniciar sesión.',
+        'Access to the La Guarida store without signing in again.',
+      ),
+      c(
+        'Datos deportivos y avisos programados desde la nube, con las credenciales fuera del teléfono.',
+        'Sports data and scheduled notices handled in the cloud, with credentials kept off the phone.',
+      ),
+    ],
     systems: c(
       'App Flutter, widgets nativos, Firebase, Cloud Functions y acceso a La Guarida.',
       'Flutter app, native widgets, Firebase, Cloud Functions and access to La Guarida.',
@@ -161,8 +244,8 @@ export const studies: Study[] = [
       'Kotlin / RemoteViews',
     ],
     links: [
-      { label: 'App Store', href: publicLinks.apple },
-      { label: 'Google Play', href: publicLinks.android },
+      { label: 'App Store', href: publicLinks.apple, logo: 'appstore' },
+      { label: 'Google Play', href: publicLinks.android, logo: 'googleplay' },
     ],
     architecture: c(
       'Flutter organiza la interfaz y los proveedores de estado; el código nativo se limita a los widgets. En la nube, Cloud Functions programadas sincronizan datos deportivos en Firestore y orquestan las notificaciones, de modo que la app consume un modelo propio y estable en lugar de llamar a terceros desde cada teléfono.',
@@ -368,20 +451,20 @@ export const studies: Study[] = [
     ),
     results: [
       c(
-        'Aplicación oficial publicada para iOS y Android.',
-        'Official application published for iOS and Android.',
+        'App oficial publicada en App Store y Google Play.',
+        'Official app published on the App Store and Google Play.',
       ),
       c(
-        'Calendario, racha y tienda conectados en una experiencia móvil.',
-        'Calendar, streak and store connected in a mobile experience.',
+        'Calendario, racha, notificaciones y tienda reunidos en una sola app, con una sola cuenta.',
+        'Calendar, streak, notifications and store in a single app, with a single account.',
       ),
       c(
-        'Widgets con implementaciones específicas para ambos sistemas.',
-        'Widgets with implementations for both operating systems.',
+        'Un solo código Flutter para iPhone y Android; código nativo solo donde aporta: los widgets.',
+        'One Flutter codebase for iPhone and Android; native code only where it adds value: the widgets.',
       ),
       c(
-        'Datos deportivos y notificaciones resueltos en la nube para ambas plataformas.',
-        'Sports data and notifications resolved in the cloud for both platforms.',
+        'Los datos deportivos se preparan en la nube y las credenciales de los proveedores nunca llegan al teléfono.',
+        'Sports data is prepared in the cloud, and provider credentials never reach the phone.',
       ),
     ],
     lessons: c(
@@ -403,21 +486,91 @@ export const studies: Study[] = [
     period: c('Club León · Actualidad', 'Club León · Current'),
     role: clubLeonRole,
     summary: c(
-      'La tienda oficial de Club León. Catálogo por talla, checkout con Stripe y Aplazo, reservas de inventario, gestión de pedidos e IA integrada, sobre Next.js y un backend en Cloud Functions.',
-      'Club León’s official store. Size-based catalog, Stripe and Aplazo checkout, inventory reservations, order management and integrated AI, on Next.js and a Cloud Functions backend.',
+      'La tienda en línea oficial de Club León: catálogo por talla, pagos con Stripe y Aplazo, inventario que se aparta durante la compra, gestión de pedidos e inteligencia artificial integrada, sobre Next.js y un backend en Cloud Functions.',
+      'Club León’s official online store: size-based catalog, Stripe and Aplazo payments, stock held during checkout, order management and built-in artificial intelligence, on Next.js and a Cloud Functions backend.',
     ),
-    context: c(
-      'Una tienda de mercancía oficial coordina variantes, descuentos, disponibilidad, cobro y entrega. Como Tech Lead definí cómo se reparte esa operación entre frontend, BFF y servicios en la nube, y cómo entra la IA —asistente de compra, probador virtual y analítica administrativa— sin convertirse en la fuente de verdad.',
-      'An official merchandise store coordinates variants, discounts, availability, payment and delivery. As Tech Lead I defined how that operation is split across frontend, BFF and cloud services, and how AI —shopping assistant, virtual try-on and administrative analytics— comes in without becoming the source of truth.',
+    brief: {
+      background: c(
+        'La Guarida es la tienda en línea oficial de Club León: vende mercancía del club por talla, con envío a domicilio o recolección.',
+        'La Guarida is Club León’s official online store: it sells club merchandise by size, with home delivery or pickup.',
+      ),
+      problem: c(
+        'Evitar vender dos veces la última talla, manejar pagos que se confirman tarde o dos veces y usar IA sin que invente datos.',
+        'Avoid selling the last size twice, handle payments confirmed late or twice and use AI without letting it invent data.',
+      ),
+      solution: c(
+        'Un backend que calcula el precio, aparta la talla mientras se paga y confirma el pedido solo con un pago verificado.',
+        'A backend that calculates the price, holds the size during payment and confirms the order only after a verified payment.',
+      ),
+      results: c(
+        'Tienda en producción en tiendalaguarida.com, con pagos en Stripe y Aplazo e IA bajo control del sistema.',
+        'Store live at tiendalaguarida.com, with Stripe and Aplazo payments and AI kept under the system’s control.',
+      ),
+    },
+    background: c(
+      'La Guarida es la tienda en línea oficial de Club León. Vende mercancía del club, como jerseys, organizada por talla, con pago en línea y envío a domicilio o recolección. Comparte la cuenta del aficionado con la app oficial e incluye un panel donde el personal del club administra pedidos, inventario y promociones.',
+      'La Guarida is Club León’s official online store. It sells club merchandise, such as jerseys, organized by size, with online payment and home delivery or pickup. It shares the supporter’s account with the official app and includes a panel where club staff manage orders, inventory and promotions.',
+    ),
+    users: c(
+      'Aficionados que compran en línea y personal del club que administra la tienda.',
+      'Supporters who shop online and club staff who run the store.',
+    ),
+    myRole: c(
+      'Como Tech Lead diseñé la arquitectura de punta a punta —tienda, panel, servicios en la nube, pagos e IA— y sigo programando el checkout, las reservas de inventario y las funciones de IA.',
+      'As Tech Lead I designed the end-to-end architecture —store, admin panel, cloud services, payments and AI— and I keep building checkout, inventory reservations and the AI features.',
     ),
     problem: c(
-      'Dos compras pueden competir por la última talla. Un pago puede confirmarse más tarde o reenviar su evento. El precio y el inventario deben conservar su coherencia durante todo el recorrido.',
-      'Two checkouts can compete for the last size. A payment can be confirmed later or resend its event. Pricing and inventory must stay consistent throughout the journey.',
+      'Una tienda en línea parece sencilla hasta que varias personas compran al mismo tiempo. Si el sistema se equivoca, puede vender una pieza que ya no existe, cobrar un monto distinto al mostrado o confirmar un pedido que nunca se pagó. Además, la tienda incorpora inteligencia artificial, y había que evitar que la IA inventara datos o tomara decisiones que le corresponden al sistema.',
+      'An online store seems simple until several people buy at the same time. If the system gets it wrong, it can sell an item that no longer exists, charge a different amount than shown or confirm an order that was never paid. The store also includes artificial intelligence, and the AI had to be kept from inventing data or making decisions that belong to the system.',
     ),
-    contribution: c(
-      'Como Tech Lead defino la arquitectura de punta a punta: storefront y panel admin en Next.js sobre Firebase App Hosting, un BFF que reenvía cada petición a la API en Cloud Functions y servicios separados para precio, reservas, pagos y órdenes. Establezco los contratos con Stripe, Aplazo, Gemini y Vertex AI, el despliegue continuo del backend y el monitoreo, y sigo implementando checkout, reservas y las superficies de IA.',
-      'As Tech Lead I define the end-to-end architecture: a Next.js storefront and admin panel on Firebase App Hosting, a BFF that forwards every request to the Cloud Functions API, and separate services for pricing, reservations, payments and orders. I set the contracts with Stripe, Aplazo, Gemini and Vertex AI, continuous backend deployment and monitoring, and I keep implementing checkout, reservations and the AI surfaces.',
+    challenges: [
+      c(
+        'Dos clientes pueden intentar comprar la última pieza de una talla en el mismo instante.',
+        'Two customers can try to buy the last item in a size at the same instant.',
+      ),
+      c(
+        'Un pago puede confirmarse minutos después o avisar dos veces; ninguno de los dos casos debe duplicar ni perder un pedido.',
+        'A payment can be confirmed minutes later or notify twice; neither case should duplicate or lose an order.',
+      ),
+      c(
+        'El precio con promociones debe ser idéntico en el carrito, en el cobro y en el pedido.',
+        'The price with promotions must be identical in the cart, the charge and the order.',
+      ),
+      c(
+        'La IA —asistente de compra, probador virtual y reportes— no debe inventar cifras ni confirmar cobros.',
+        'The AI —shopping assistant, virtual try-on and reports— must not invent figures or confirm charges.',
+      ),
+    ],
+    solution: c(
+      'La tienda y el panel se construyeron con Next.js, conectados a un backend propio en la nube que toma las decisiones importantes. Ese backend calcula el precio final, aparta la talla mientras el cliente paga y solo confirma el pedido cuando Stripe o Aplazo envían un aviso de pago verificado. Si el pago no se completa, la pieza vuelve a estar disponible, y los pagos que llegan tarde se concilian automáticamente. La IA funciona como asistente: consulta el catálogo y los datos reales del sistema, pero no puede cobrar, cambiar el inventario ni inventar cifras.',
+      'The store and admin panel were built with Next.js, connected to a dedicated cloud backend that makes the important decisions. That backend calculates the final price, holds the size while the customer pays and confirms the order only when Stripe or Aplazo sends a verified payment notice. If payment isn’t completed, the item becomes available again, and late payments are reconciled automatically. The AI works as an assistant: it reads the catalog and the system’s real data, but it can’t charge, change inventory or invent figures.',
     ),
+    features: [
+      c(
+        'Catálogo por talla, carrito y pago con envío o recolección.',
+        'Size-based catalog, cart and checkout with delivery or pickup.',
+      ),
+      c(
+        'Pagos en línea con Stripe y a plazos con Aplazo.',
+        'Online payments with Stripe and installments with Aplazo.',
+      ),
+      c(
+        'La talla queda apartada mientras se paga y se libera si la compra no se concreta.',
+        'The size is held during payment and released if the purchase doesn’t go through.',
+      ),
+      c(
+        'Panel para administrar pedidos, recepción de inventario y promociones.',
+        'Admin panel for orders, inventory intake and promotions.',
+      ),
+      c(
+        'Asistente de compra con IA, probador virtual con consentimiento y reportes de analítica para administración.',
+        'AI shopping assistant, consent-based virtual try-on and analytics reports for admins.',
+      ),
+      c(
+        'Publicación automática de cambios y monitoreo de errores.',
+        'Automated deployments and error monitoring.',
+      ),
+    ],
     systems: c(
       'Storefront y admin, BFF, API en Cloud Functions, pagos, inventario, jobs programados e IA.',
       'Storefront and admin, BFF, Cloud Functions API, payments, inventory, scheduled jobs and AI.',
@@ -723,24 +876,24 @@ export const studies: Study[] = [
     ),
     results: [
       c(
-        'Tienda oficial disponible en tiendalaguarida.com.',
-        'Official store available at tiendalaguarida.com.',
+        'Tienda oficial en producción en tiendalaguarida.com.',
+        'Official store in production at tiendalaguarida.com.',
       ),
       c(
-        'Catálogo, pago, orden e inventario conectados por servicios de backend.',
-        'Catalog, payment, order and inventory connected through backend services.',
+        'Catálogo, pagos, pedidos e inventario conectados: el precio se calcula en el servidor y un pedido solo se confirma con un pago verificado.',
+        'Catalog, payments, orders and inventory connected: prices are calculated on the server and an order is confirmed only with a verified payment.',
       ),
       c(
-        'Flujos de excepción definidos para reservas y eventos de pago.',
-        'Defined exception flows for reservations and payment events.',
+        'Los casos difíciles —la última pieza disputada, avisos de pago duplicados y reservas vencidas— están previstos en el diseño y cubiertos por pruebas automatizadas.',
+        'The hard cases —a contested last item, duplicate payment notices and expired reservations— are designed for and covered by automated tests.',
       ),
       c(
-        'Las tres superficies de IA están implementadas; la evidencia del backend, no el modelo, determina KPIs, gráficas y bloques de decisión.',
-        'The three AI surfaces are implemented; backend evidence, not the model, determines KPIs, charts and decision blocks.',
+        'Tres funciones de IA implementadas en las que las cifras vienen del sistema, no del modelo.',
+        'Three AI features implemented where the figures come from the system, not the model.',
       ),
       c(
-        'Backend con despliegue automatizado desde el repositorio y conciliación programada de pagos.',
-        'Backend with automated deployment from the repository and scheduled payment reconciliation.',
+        'Backend con publicación automática y conciliación programada de pagos.',
+        'Backend with automated deployment and scheduled payment reconciliation.',
       ),
     ],
     lessons: c(
@@ -765,21 +918,91 @@ export const studies: Study[] = [
     period: c('Club León · Actualidad', 'Club León · Current'),
     role: clubLeonRole,
     summary: c(
-      'Punto de venta para la operación de concesiones del estadio: productos y combos, inventario por jornada, cortes por conteo y pedidos VIP, con acceso por rol y backend propio en Cloud Functions.',
-      'Point of sale for stadium concession operations: products and combos, match-day inventory, count-based cash reconciliation and VIP orders, with role-based access and its own Cloud Functions backend.',
+      'El punto de venta de los restaurantes y concesiones del estadio: productos y combos, inventario por jornada, corte de caja por conteo y pedidos desde palcos, con acceso por rol y backend propio en Cloud Functions.',
+      'The point of sale for the stadium’s restaurants and concession stands: products and combos, match-day inventory, count-based cash closing and orders from suites, with role-based access and its own Cloud Functions backend.',
     ),
-    context: c(
-      'Vendedores, administradores de concesión y superadministradores operan el sistema en cada jornada de estadio. Necesitan registrar ventas, conciliar existencias y cerrar caja sin duplicar operaciones; los pedidos VIP añaden un canal de compra conectado con el inventario del punto de venta.',
-      'Sellers, concession admins and super admins operate the system on every stadium match day. They need to record sales, reconcile stock and close cash without duplicating operations; VIP orders add a purchasing channel connected to point-of-sale inventory.',
+    brief: {
+      background: c(
+        'En cada partido, los restaurantes y concesiones del Estadio León venden alimentos y bebidas, y los palcos piden en línea desde su asiento.',
+        'On every match day, Estadio León’s restaurants and concession stands sell food and drinks, and suites order online from their seats.',
+      ),
+      problem: c(
+        'Vender rápido, controlar el inventario y cerrar la caja sin errores, con cada persona limitada a su puesto.',
+        'Sell fast, track inventory and close out the cash without errors, with each person limited to their own stand.',
+      ),
+      solution: c(
+        'Un punto de venta web con permisos por rol, inventario por jornada, corte por conteo y pedidos de palco que validan existencias.',
+        'A web point of sale with role-based permissions, match-day inventory, count-based closing and suite orders that check stock.',
+      ),
+      results: c(
+        'Sistema interno en producción, operado por el personal de concesiones en cada jornada.',
+        'Internal system in production, run by concession staff on every match day.',
+      ),
+    },
+    background: c(
+      'En cada partido en el Estadio León, varios restaurantes y concesiones venden alimentos y bebidas a la afición. Además, quienes están en palcos pueden pedir en línea desde su asiento, y una central recibe esos pedidos y los despacha. Vendedores, administradores de cada concesión y superadministradores necesitaban una sola herramienta para operar todo eso durante la jornada.',
+      'At every match at Estadio León, several restaurants and concession stands sell food and drinks to supporters. Suite guests can also order online from their seats, and a central desk receives and dispatches those orders. Sellers, concession admins and super admins needed a single tool to run all of it during the match.',
+    ),
+    users: c(
+      'Vendedores, administradores de concesión y superadministradores; en palcos, la afición pide desde su asiento.',
+      'Sellers, concession admins and super admins; in the suites, supporters order from their seats.',
+    ),
+    myRole: c(
+      'Como Tech Lead definí la arquitectura, el modelo de permisos y la infraestructura en la nube; dirigí la migración de los datos existentes y programé ventas, inventario, cortes y el módulo de palcos.',
+      'As Tech Lead I defined the architecture, the permission model and the cloud infrastructure; I led the migration of existing data and built sales, inventory, cash closing and the suites module.',
     ),
     problem: c(
-      'Cada rol debe ver y operar solo su concesión y sucursal, y un pedido online pagado no debe duplicar la venta ni confirmarse cuando su reserva dejó de ser válida.',
-      'Each role must see and operate only its own concession and branch, and a paid online order must not duplicate a sale or be confirmed after its reservation becomes invalid.',
+      'Durante un partido la operación es intensa: muchas ventas en poco tiempo y personal trabajando en varios puestos a la vez. Un error se nota al cerrar la caja o cuando un pedido pagado no se puede entregar. El sistema tenía que ser ágil para vender y, al mismo tiempo, estricto con los permisos, el inventario y el dinero.',
+      'During a match, operations are intense: many sales in a short time and staff working at several stands at once. A mistake shows up when closing out the cash or when a paid order can’t be delivered. The system had to be quick for selling and, at the same time, strict about permissions, inventory and money.',
     ),
-    contribution: c(
-      'Como Tech Lead defino la arquitectura del sistema: un proyecto cloud propio con base de datos Firestore dedicada, una API Express en Cloud Functions de segunda generación y un modelo de acceso por rol con alcance por concesión y sucursal. Dirigí la migración de los datos existentes a ese modelo, establecí la integración continua que compila cada cambio antes de desplegar y sigo implementando ventas, inventario, cortes y el módulo VIP.',
-      'As Tech Lead I define the system architecture: a dedicated cloud project with its own Firestore database, an Express API on second-generation Cloud Functions and a role-based access model scoped by concession and branch. I led the migration of existing data to that model, set up continuous integration that builds every change before deployment, and keep implementing sales, inventory, cash closing and the VIP module.',
+    challenges: [
+      c(
+        'Cada persona debía ver y operar solo su concesión y sucursal.',
+        'Each person had to see and operate only their own concession and branch.',
+      ),
+      c(
+        'Cada venta, carga o ajuste tenía que quedar registrado para que el corte de caja cuadrara.',
+        'Every sale, restock or adjustment had to be recorded so the cash count would add up.',
+      ),
+      c(
+        'Un pedido de palco pagado en línea no debía despacharse si su reserva venció o el inventario ya se cerró.',
+        'A suite order paid online couldn’t be dispatched if its reservation expired or inventory was already closed.',
+      ),
+      c(
+        'Un fallo o un cambio en este sistema no debía afectar a la tienda en línea.',
+        'A failure or change in this system couldn’t affect the online store.',
+      ),
+    ],
+    solution: c(
+      'Se construyó un punto de venta web con permisos por rol —vendedor, administrador de concesión y superadministrador— que el servidor valida en cada operación. Cada venta, carga o ajuste se registra como un movimiento de inventario, y el corte de caja se hace por conteo. Los pedidos de palco se cobran con Stripe, pero solo avanzan si el inventario del punto de venta los respalda; si no, quedan marcados para reembolso. El sistema vive en su propia infraestructura en la nube, separada de la tienda.',
+      'A web point of sale was built with role-based permissions —seller, concession admin and super admin— that the server validates on every operation. Every sale, restock or adjustment is recorded as an inventory movement, and the cash closing is done by count. Suite orders are charged with Stripe but only move forward if point-of-sale inventory backs them; otherwise they’re flagged for a refund. The system runs on its own cloud infrastructure, separate from the store.',
     ),
+    features: [
+      c(
+        'Venta de productos y combos con descuentos.',
+        'Product and combo sales with discounts.',
+      ),
+      c(
+        'Inventario por jornada con historial de cargas, ajustes y ventas.',
+        'Match-day inventory with a history of restocks, adjustments and sales.',
+      ),
+      c(
+        'Corte de caja por conteo y documentos PDF de la operación.',
+        'Count-based cash closing and operational PDF documents.',
+      ),
+      c(
+        'Pedidos de palco con pago en línea y seguimiento por estados.',
+        'Suite orders with online payment and status tracking.',
+      ),
+      c(
+        'Permisos por rol, limitados a cada concesión y sucursal.',
+        'Role-based permissions scoped to each concession and branch.',
+      ),
+      c(
+        'Infraestructura propia con publicación automática de cambios.',
+        'Dedicated infrastructure with automated deployments.',
+      ),
+    ],
     systems: c(
       'POS web, API en Cloud Functions con roles, inventario por jornada, cortes y canal VIP.',
       'POS web, role-based Cloud Functions API, match-day inventory, cash closing and VIP channel.',
@@ -827,10 +1050,10 @@ export const studies: Study[] = [
       'Stripe',
       'GitHub Actions',
     ],
-    links: [],
+    links: [{ label: 'Servicio Palcos', href: publicLinks.suites }],
     architecture: c(
-      'El operador trabaja en el POS web con su sesión de Firebase; la API en Cloud Functions valida rol y alcance antes de coordinar venta, inventario y corte sobre una base de datos Firestore dedicada. El canal VIP comparte disponibilidad y valida la reserva antes de confirmar el pedido.',
-      'Operators work in the POS web with their Firebase session; the Cloud Functions API validates role and scope before coordinating sales, inventory and cash closing on a dedicated Firestore database. The VIP channel shares availability and validates reservations before confirming orders.',
+      'El operador trabaja en el POS web con su sesión de Firebase; la API en Cloud Functions valida rol y alcance antes de coordinar venta, inventario y corte sobre una base de datos Firestore dedicada. El canal VIP —los pedidos desde palcos— comparte disponibilidad y valida la reserva antes de confirmar el pedido.',
+      'Operators work in the POS web with their Firebase session; the Cloud Functions API validates role and scope before coordinating sales, inventory and cash closing on a dedicated Firestore database. The VIP channel —orders from suites— shares availability and validates reservations before confirming orders.',
     ),
     nodes: [
       node(
@@ -845,7 +1068,7 @@ export const studies: Study[] = [
       node(
         'vip',
         'VIP',
-        c('Pedidos online', 'Online orders'),
+        c('Pedidos de palco', 'Suite orders'),
         c(
           'Pedido, reserva y pago con Stripe vinculados con la operación del POS.',
           'Order, reservation and Stripe payment linked to POS operations.',
@@ -1034,16 +1257,24 @@ export const studies: Study[] = [
     ),
     results: [
       c(
-        'Sistema de concesiones utilizado en producción por Club León.',
-        'Concession system used in production by Club León.',
+        'Sistema interno en producción, operado por el personal de concesiones en cada jornada del estadio.',
+        'Internal system in production, run by concession staff on every stadium match day.',
       ),
       c(
-        'Ventas, inventario, cortes y pedidos VIP forman parte del mismo flujo operativo.',
-        'Sales, inventory, reconciliation and VIP orders belong to the same operational flow.',
+        'Ventas, inventario, cortes y pedidos de palco en un mismo flujo de trabajo.',
+        'Sales, inventory, cash closing and suite orders in one workflow.',
       ),
       c(
-        'Despliegues trazables: cada versión en producción se identifica por su commit.',
-        'Traceable deployments: every production version is identified by its commit.',
+        'Cada persona opera solo su concesión y sucursal; los permisos se validan en el servidor, no en la pantalla.',
+        'Each person operates only their concession and branch; permissions are validated on the server, not on the screen.',
+      ),
+      c(
+        'Datos existentes migrados al nuevo modelo de permisos.',
+        'Existing data migrated to the new permission model.',
+      ),
+      c(
+        'Publicaciones trazables: cada versión en producción se identifica por su commit.',
+        'Traceable releases: every production version is identified by its commit.',
       ),
     ],
     lessons: c(
@@ -1065,21 +1296,83 @@ export const studies: Study[] = [
     period: c('2025 · Proyecto del CV', '2025 · CV project'),
     role: c('Desarrollo full stack y móvil', 'Full-stack & mobile development'),
     summary: c(
-      'E-commerce con .NET y Angular, junto a una aplicación Android para controlar riego y consultar telemetría y alertas mediante Firebase.',
-      'E-commerce with .NET and Angular, alongside an Android application to control irrigation and receive telemetry and alerts through Firebase.',
+      'Una tienda en línea con .NET y Angular para un producto de riego inteligente, y la app Android en Kotlin que lo controla, con telemetría y alertas mediante Firebase.',
+      'An online store built with .NET and Angular for a smart irrigation product, and the Kotlin Android app that controls it, with telemetry and alerts through Firebase.',
     ),
-    context: c(
-      'Proyecto de 2025 que combina comercio electrónico y control móvil de riego. La información disponible procede del CV: describe tecnologías, módulos y responsabilidades.',
-      'A 2025 project combining e-commerce and mobile irrigation control. Available information comes from the CV: technologies, modules and responsibilities.',
+    brief: {
+      background: c(
+        'Proyecto de 2025 con dos partes: una tienda en línea para un producto de riego inteligente y la app Android que lo controla.',
+        'A 2025 project with two parts: an online store for a smart irrigation product and the Android app that controls it.',
+      ),
+      problem: c(
+        'Cada parte necesitaba datos y servicios distintos: pedidos y cuentas en la tienda; control a distancia, lecturas y alertas en el riego.',
+        'Each part needed different data and services: orders and accounts in the store; remote control, readings and alerts for irrigation.',
+      ),
+      solution: c(
+        'Tienda con C#/.NET, SQL Server y Angular; app en Kotlin conectada a Firebase para el riego, la telemetría y las alertas.',
+        'A store with C#/.NET, SQL Server and Angular; a Kotlin app connected to Firebase for irrigation, telemetry and alerts.',
+      ),
+      results: c(
+        'Ambas partes implementadas de punta a punta: interfaz web, API, base de datos y app móvil.',
+        'Both parts built end to end: web interface, API, database and mobile app.',
+      ),
+    },
+    background: c(
+      'Proyecto de 2025 documentado en el CV. Combina dos sistemas: una tienda en línea donde se vende un producto de riego inteligente y una aplicación Android para controlarlo desde el teléfono. Este caso se basa en el CV y en las capturas del proyecto.',
+      'A 2025 project documented in the CV. It combines two systems: an online store that sells a smart irrigation product and an Android app to control it from the phone. This case is based on the CV and the project’s screenshots.',
+    ),
+    users: c(
+      'Clientes de la tienda y usuarios que controlan su riego desde el teléfono.',
+      'Store customers and users who control their irrigation from their phone.',
+    ),
+    myRole: c(
+      'Desarrollo full-stack y móvil: programé los módulos de la tienda (catálogo, carrito, pago y pedidos), su API y la app Android de riego.',
+      'Full-stack and mobile development: I built the store modules (catalog, cart, checkout and orders), its API and the Android irrigation app.',
     ),
     problem: c(
-      'Implementar recorridos de compra en web y control de dispositivos en Android, con servicios y almacenamiento adecuados para cada parte.',
-      'Implement web purchasing journeys and Android device control with services and storage suited to each part.',
+      'Una tienda y un sistema de riego tienen necesidades muy distintas. La tienda maneja productos, cuentas de clientes y pedidos, que requieren datos bien relacionados y acceso seguro. El riego necesita responder desde el teléfono: consultar lo que miden los sensores, activar la bomba y avisar cuando algo requiere atención.',
+      'A store and an irrigation system have very different needs. The store handles products, customer accounts and orders, which require well-related data and secure access. Irrigation needs to respond from the phone: check what the sensors measure, turn on the pump and alert when something needs attention.',
     ),
-    contribution: c(
-      'Backend .NET con Entity Framework y JWT, frontend Angular, SQL Server y aplicación Kotlin para riego, telemetría y alertas con Firebase.',
-      '.NET backend with Entity Framework and JWT, Angular frontend, SQL Server and a Kotlin application for irrigation, telemetry and alerts with Firebase.',
+    challenges: [
+      c(
+        'Vender en línea: catálogo, carrito, pago y un panel de pedidos con datos consistentes.',
+        'Sell online: catalog, cart, checkout and an order panel with consistent data.',
+      ),
+      c(
+        'Proteger las cuentas y el acceso a la API.',
+        'Protect accounts and access to the API.',
+      ),
+      c(
+        'Controlar el riego a distancia y consultar luz, humedad del suelo y nivel de agua.',
+        'Control irrigation remotely and check light, soil moisture and water level.',
+      ),
+      c(
+        'Avisar en el teléfono cuando algo requiere atención.',
+        'Alert the phone when something needs attention.',
+      ),
+    ],
+    solution: c(
+      'Cada parte usa la tecnología que mejor se ajusta a su tipo de datos. La tienda tiene una API en C# y .NET con Entity Framework sobre SQL Server, protegida con tokens JWT, y una interfaz web en Angular. La app de riego está hecha en Kotlin y usa Firebase para enviar órdenes al sistema y recibir telemetría y alertas.',
+      'Each part uses the technology that best fits its kind of data. The store has a C# and .NET API with Entity Framework on SQL Server, secured with JWT tokens, and an Angular web interface. The irrigation app is built in Kotlin and uses Firebase to send commands to the system and receive telemetry and alerts.',
     ),
+    features: [
+      c(
+        'Tienda web con catálogo, carrito, pago y panel de pedidos.',
+        'Web store with catalog, cart, checkout and order panel.',
+      ),
+      c(
+        'API con autenticación JWT y base de datos relacional.',
+        'API with JWT authentication and a relational database.',
+      ),
+      c(
+        'App Android con lecturas de sensores y encendido de la bomba.',
+        'Android app with sensor readings and pump control.',
+      ),
+      c(
+        'Telemetría y alertas a través de Firebase.',
+        'Telemetry and alerts through Firebase.',
+      ),
+    ],
     systems: c(
       'Comercio .NET/Angular y control móvil Kotlin/Firebase.',
       '.NET/Angular commerce and Kotlin/Firebase mobile control.',
@@ -1252,12 +1545,12 @@ export const studies: Study[] = [
     ),
     results: [
       c(
-        'Implementación full stack y móvil documentada en el CV de 2025.',
-        'Full-stack and mobile implementation documented in the 2025 CV.',
+        'Tienda y app de riego implementadas de punta a punta, según lo documentado en el CV de 2025.',
+        'Store and irrigation app built end to end, as documented in the 2025 CV.',
       ),
       c(
-        'Experiencia con comercio relacional e integración de dispositivos.',
-        'Experience with relational commerce and device integration.',
+        'Experiencia integrando interfaz web, API, base de datos relacional y app móvil en un mismo proyecto.',
+        'Experience integrating a web interface, an API, a relational database and a mobile app in one project.',
       ),
     ],
     lessons: c(

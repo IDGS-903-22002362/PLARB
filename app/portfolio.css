@@ -160,6 +160,7 @@
   --accent: #f01845;
   --cyan: #ff9aa0;
   --amber: #ffb36b;
+  --success: #5fd39a;
   --soft-blue: rgba(240, 24, 69, 0.18);
   --font-body: "Helvetica Now Display", "Helvetica Neue", 'DM Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Helvetica Now Display", "Helvetica Neue", 'Space Grotesk Variable', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -185,6 +186,7 @@
   --accent: #d40032;
   --cyan: #8b001b;
   --amber: #b55310;
+  --success: #1b7a4c;
   --soft-blue: rgba(212, 0, 50, 0.1);
   color-scheme: light;
 }
@@ -201,6 +203,7 @@
     --accent: #d40032;
     --cyan: #8b001b;
     --amber: #b55310;
+    --success: #1b7a4c;
     --soft-blue: rgba(212, 0, 50, 0.1);
     color-scheme: light;
   }
@@ -1074,13 +1077,6 @@ p {
   font-size: 19px;
   margin-bottom: 18px;
   letter-spacing: -0.02em;
-}
-.stack-groups > div > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px 20px;
-  color: var(--muted);
-  font-size: 14px;
 }
 .public-work {
   padding: 42px 45px;

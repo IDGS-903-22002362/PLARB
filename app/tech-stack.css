@@ -1,0 +1,119 @@
+/* Technology logos. Each mark carries its brand colour for both themes;
+   light-dark() follows the page's color-scheme, which the theme sets. */
+.tech-logo {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--ink);
+  fill: var(--logo-dark);
+  fill: light-dark(var(--logo-light), var(--logo-dark));
+}
+.tech-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  flex: none;
+  line-height: 0;
+}
+.tech-mark.is-neutral svg {
+  width: 1em;
+  height: 1em;
+  color: var(--subtle);
+}
+
+/* Product links: the store's logo, or a globe for web apps, before the name. */
+.external-link .tech-logo,
+.external-link .web-mark {
+  width: 16px;
+  height: 16px;
+}
+
+/* Chips: logo and name. */
+.tech-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.tech-chip .tech-mark {
+  font-size: 15px;
+}
+
+/* Logos only, for text that already names each technology. */
+.tech-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tech-strip li {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding-inline: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
+  font-size: 18px;
+}
+
+/* Stack section: the full set, slightly larger. */
+.stack-list {
+  gap: 10px;
+}
+.stack-list .tech-chip {
+  gap: 10px;
+  padding: 8px 15px 8px 11px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.stack-list .tech-mark {
+  font-size: 19px;
+}
+/* Logos and link sit together at the bottom of every capability card. */
+.capability-grid .tech-strip {
+  margin-top: auto;
+  margin-bottom: 22px;
+}
+.capability-grid .tech-strip + a {
+  margin-top: 0;
+}
+.timeline .tech-strip {
+  margin-top: 18px;
+}
+@media (max-width: 600px) {
+  .tech-chip {
+    font-size: 11px;
+  }
+  .stack-list .tech-chip {
+    padding: 7px 13px 7px 10px;
+    font-size: 13px;
+  }
+  .stack-list .tech-mark {
+    font-size: 17px;
+  }
+  .tech-strip li {
+    min-width: 32px;
+    height: 32px;
+    padding-inline: 7px;
+    font-size: 16px;
+  }
+}

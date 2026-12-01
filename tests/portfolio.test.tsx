@@ -3,6 +3,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Portfolio from '../app/page';
 import { SiteShell } from '../components/portfolio/shell';
+import { studies } from '../lib/projects';
 vi.mock('../components/portfolio/system-scene', () => ({
   default: () => <div />,
 }));
@@ -137,6 +138,21 @@ describe('Portfolio journeys', () => {
       '/projects/commerce-iot',
     ]);
   });
+  it('summarises every project card as background, problem, solution and results', () => {
+    render(<Portfolio />);
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
+    expect(cards).toHaveLength(studies.length);
+    cards.forEach((card, index) => {
+      expect(
+        within(card)
+          .getAllByRole('term')
+          .map((term) => term.textContent),
+      ).toEqual(['Antecedentes', 'Problema', 'Solución', 'Resultados']);
+      expect(
+        within(card).getByText(studies[index].brief.background.es),
+      ).toBeTruthy();
+    });
+  });
   it('uses official destinations with safe new tabs', () => {
     render(<Portfolio />);
     for (const [name, url] of [
@@ -149,6 +165,7 @@ describe('Portfolio journeys', () => {
         'Google Play',
         'https://play.google.com/store/apps/details?id=mx.clubleon.oficial&hl=es_MX',
       ],
+      ['Servicio Palcos', 'https://foodmarket.clubleon.mx/servicio-palcos/'],
     ]) {
       const a = screen.getAllByRole('link', { name })[0];
       expect(a.getAttribute('href')).toBe(url);
@@ -156,6 +173,26 @@ describe('Portfolio journeys', () => {
       expect(a.getAttribute('rel')).toContain('noopener');
       expect(a.closest('button')).toBeNull();
     }
+  });
+  it('marks store links with their store logo and web apps with a globe', () => {
+    render(<Portfolio />);
+    for (const name of ['App Store', 'Google Play'])
+      expect(
+        screen.getAllByRole('link', { name })[0].querySelector('.tech-logo'),
+        name,
+      ).not.toBeNull();
+    const googlePlay = screen
+      .getAllByRole('link', { name: 'Google Play' })[0]
+      .querySelectorAll('.tech-logo path');
+    expect(googlePlay).toHaveLength(4);
+    for (const name of ['La Guarida', 'Servicio Palcos'])
+      expect(
+        screen
+          .getAllByRole('link', { name })
+          .find((a) => a.getAttribute('target') === '_blank')
+          ?.querySelector('.web-mark'),
+        name,
+      ).toBeTruthy();
   });
   it('translates and persists the selected language', async () => {
     render(<Portfolio />);

@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Download,
+  Globe,
   Menu,
   Monitor,
   Moon,
@@ -13,10 +14,11 @@ import {
   X,
 } from 'lucide-react';
 import { profile } from '@/lib/portfolio-data';
-import { c } from '@/lib/projects';
+import { c, type Study } from '@/lib/projects';
 import { uiCopy } from '@/lib/ui-copy';
 import { PreferencesProvider, usePreferences } from './preferences';
 import { usePortfolioMotion } from './portfolio-motion';
+import { BrandLogo } from './tech-stack';
 export function CVLink({
   className = 'button secondary',
 }: {
@@ -49,6 +51,23 @@ export function ExternalLink({
       {children}
       <ArrowUpRight size={17} aria-hidden="true" />
     </a>
+  );
+}
+/** Where to see a product live: stores show their logo, web apps a globe. */
+export function ProductLinks({ links }: { links: Study['links'] }) {
+  return (
+    <div className="live-links">
+      {links.map((link) => (
+        <ExternalLink href={link.href} key={link.href}>
+          {link.logo ? (
+            <BrandLogo id={link.logo} />
+          ) : (
+            <Globe className="web-mark" aria-hidden="true" />
+          )}
+          {link.label}
+        </ExternalLink>
+      ))}
+    </div>
   );
 }
 const navigationSectionIds = [

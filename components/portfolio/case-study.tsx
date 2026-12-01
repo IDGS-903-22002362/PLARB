@@ -1,5 +1,5 @@
 'use client';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import TransitionLink from './transition-link';
 import {
@@ -7,17 +7,22 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  CircleCheckBig,
   ChevronDown,
   ShieldCheck,
+  UserRound,
+  Users,
 } from 'lucide-react';
 import { c, type Copy, type Decision, type Study } from '@/lib/projects';
 import { usePreferences } from './preferences';
 import { uiCopy } from '@/lib/ui-copy';
-import { ExternalLink } from './shell';
+import { ProductLinks } from './shell';
 import Architecture from './architecture';
 import ProjectVisual from './project-visual';
 import { Contact } from './contact';
 import ProjectAsciiBackground from './project-ascii-background';
+import ProjectBrief, { storyParts } from './project-brief';
+import { TechList } from './tech-stack';
 function Heading({
   index,
   label,
@@ -44,14 +49,14 @@ function LoyaltyNote() {
       <span className="eyebrow">
         {t(c('BACKEND CONECTADO / LEALTAD', 'CONNECTED BACKEND / LOYALTY'))}
       </span>
-      <h3>
+      <h4>
         {t(
           c(
             'Puntos con historial y control de reintentos.',
             'Points with history and retry control.',
           ),
         )}
-      </h3>
+      </h4>
       <p>
         {t(
           c(
@@ -102,7 +107,7 @@ function Decisions({ decisions }: { decisions: Decision[] }) {
             key={decision.title.en}
             className={`case-decision ${expanded ? 'is-open' : ''}`}
           >
-            <h3>
+            <h4>
               <button
                 type="button"
                 className="case-decision-toggle"
@@ -122,7 +127,7 @@ function Decisions({ decisions }: { decisions: Decision[] }) {
                   aria-hidden="true"
                 />
               </button>
-            </h3>
+            </h4>
             <p className="case-decision-problem">{t(decision.problem)}</p>
             <div className="case-decision-detail" id={detail} hidden={!expanded}>
               <dl>
@@ -148,6 +153,29 @@ function Decisions({ decisions }: { decisions: Decision[] }) {
     </ol>
   );
 }
+/** A titled block inside the technical appendix. */
+function TechnicalBlock({
+  id,
+  index,
+  title,
+  children,
+}: {
+  id: string;
+  index: string;
+  title: Copy;
+  children: ReactNode;
+}) {
+  const { t } = usePreferences();
+  return (
+    <div className="technical-block" id={id}>
+      <h3 className="technical-heading">
+        <span aria-hidden="true">{index}</span>
+        {t(title)}
+      </h3>
+      {children}
+    </div>
+  );
+}
 export default function CaseStudy({
   project,
   next,
@@ -156,13 +184,12 @@ export default function CaseStudy({
   next: Study;
 }) {
   const { t } = usePreferences();
+  const overviewId = `${useId()}-overview`;
+  const [background, problem, solution, results] = storyParts;
   const sections = [
-    ['contexto', c('Contexto', 'Context')],
-    ['arquitectura', c('Arquitectura', 'Architecture')],
-    ['decisiones', c('Decisiones', 'Decisions')],
-    ['implementacion', c('Implementación', 'Implementation')],
-    ['resultados', c('Resultados', 'Results')],
-  ] as const;
+    ...storyParts.map((part) => [part.id, part.label] as const),
+    ['detalle-tecnico', c('Detalle técnico', 'Technical detail')] as const,
+  ];
   return (
     <main id="contenido" className="case-study-page">
       <ProjectAsciiBackground project={project} />
@@ -200,29 +227,24 @@ export default function CaseStudy({
               <dt>{t(c('Producto', 'Product'))}</dt>
               <dd>
                 {project.links.length ? (
-                  <div className="live-links">
-                    {project.links.map((link) => (
-                      <ExternalLink href={link.href} key={link.href}>
-                        {link.label}
-                      </ExternalLink>
-                    ))}
-                  </div>
+                  <ProductLinks links={project.links} />
                 ) : (
                   t(
-                    project.kind === 'pos'
-                      ? c(
-                          'Herramienta interna de Club León',
-                          'Internal Club León tool',
-                        )
-                      : c(
-                          'Proyecto documentado en el CV',
-                          'Project documented in the CV',
-                        ),
+                    c(
+                      'Proyecto documentado en el CV',
+                      'Project documented in the CV',
+                    ),
                   )
                 )}
               </dd>
             </div>
           </dl>
+        </section>
+        <section className="case-overview" aria-labelledby={overviewId}>
+          <h2 className="eyebrow case-overview-title" id={overviewId}>
+            {t(c('El caso en un vistazo', 'The case at a glance'))}
+          </h2>
+          <ProjectBrief project={project} variant="overview" />
         </section>
         <div
           className="case-hero-visual"
@@ -234,131 +256,216 @@ export default function CaseStudy({
           className="case-toc"
           aria-label={t(c('Contenido del caso', 'Case contents'))}
         >
-          {sections.map(([id, label]) => (
+          {sections.map(([id, label], index) => (
             <Link href={`#${id}`} key={id}>
+              <span aria-hidden="true">0{index + 1}</span>
               {t(label)}
             </Link>
           ))}
         </nav>
-        <section className="case-section" id="contexto">
+        <section className="case-section case-story" id={background.id}>
           <Heading
             index="01"
-            label="OVERVIEW / CONTEXT"
+            label="BACKGROUND"
             title={c(
-              'El problema y mi participación.',
-              'The problem and my contribution.',
+              'De dónde parte el proyecto.',
+              'Where the project starts.',
             )}
           />
-          <div className="case-prose-grid">
-            <div>
-              <h3>{t(c('Contexto', 'Context'))}</h3>
-              <p>{t(project.context)}</p>
-              <h3 className="prose-subheading">
-                {t(c('Problema', 'Problem'))}
+          <div className="story-grid">
+            <p className="story-lead">{t(project.background)}</p>
+            <dl className="story-facts">
+              <div>
+                <dt>
+                  <Users aria-hidden="true" />
+                  {t(c('Quién lo usa', 'Who uses it'))}
+                </dt>
+                <dd>{t(project.users)}</dd>
+              </div>
+              <div>
+                <dt>
+                  <UserRound aria-hidden="true" />
+                  {t(c('Mi rol', 'My role'))}
+                </dt>
+                <dd>{t(project.myRole)}</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section className="case-section case-story" id={problem.id}>
+          <Heading
+            index="02"
+            label="PROBLEM"
+            title={c('Qué había que resolver.', 'What needed solving.')}
+          />
+          <div className="story-grid">
+            <p className="story-lead">{t(project.problem)}</p>
+            <div className="story-panel">
+              <h3 className="story-subheading">
+                {t(c('Retos concretos', 'Specific challenges'))}
               </h3>
-              <p>{t(project.problem)}</p>
+              <ol className="challenge-list">
+                {project.challenges.map((challenge, index) => (
+                  <li key={challenge.en}>
+                    <span aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <p>{t(challenge)}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div>
-              <h3>{t(c('Mi trabajo', 'My work'))}</h3>
-              <p>{t(project.contribution)}</p>
-              <ul className="requirements-list">
-                {project.requirements.map((requirement) => (
-                  <li key={requirement.en}>
-                    <Check size={17} />
-                    {t(requirement)}
+          </div>
+        </section>
+        <section className="case-section case-story" id={solution.id}>
+          <Heading
+            index="03"
+            label="SOLUTION"
+            title={c('Qué se construyó.', 'What was built.')}
+          />
+          <div className="story-grid">
+            <p className="story-lead">{t(project.solution)}</p>
+            <div className="story-panel">
+              <h3 className="story-subheading">
+                {t(c('Qué incluye', 'What it includes'))}
+              </h3>
+              <ul className="feature-list">
+                {project.features.map((feature) => (
+                  <li key={feature.en}>
+                    <Check size={17} aria-hidden="true" />
+                    {t(feature)}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <div className="scope-grid">
-            {(
-              [
-                [
-                  c('Mi implementación', 'My implementation'),
-                  project.scope.mine,
-                ],
-                [c('Equipo y límites', 'Team and limits'), project.scope.team],
-                [
-                  c('Sistemas conectados', 'Connected systems'),
-                  project.scope.connected,
-                ],
-              ] as const
-            ).map(([label, text]) => (
-              <article key={label.en}>
-                <h3>{t(label)}</h3>
-                <p>{t(text)}</p>
-              </article>
-            ))}
+          <div className="story-stack">
+            <h3 className="story-subheading">
+              {t(c('Con qué está construido', 'What it is built with'))}
+            </h3>
+            <TechList names={project.stack} />
           </div>
         </section>
-        <section className="case-section" id="arquitectura">
-          <Heading
-            index="02"
-            label="SYSTEM ARCHITECTURE"
-            title={c('Cómo se conectan las piezas.', 'How the pieces connect.')}
-          />
-          <Architecture project={project} />
-          {project.kind === 'app' && <LoyaltyNote />}
-        </section>
-        <section className="case-section" id="decisiones">
-          <Heading
-            index="03"
-            label="ENGINEERING CHALLENGES"
-            title={c(
-              'Problemas concretos. Decisiones explícitas.',
-              'Concrete problems. Explicit decisions.',
-            )}
-          />
-          <Decisions decisions={project.decisions} />
-        </section>
-        <section className="case-section" id="implementacion">
+        <section className="case-section case-story" id={results.id}>
           <Heading
             index="04"
-            label="IMPLEMENTATION"
-            title={c('De las decisiones al código.', 'From decisions to code.')}
-          />
-          <div className="tags">
-            {project.stack.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-          <div className="implementation-steps">
-            {project.implementation.map((step, index) => (
-              <div key={step.en}>
-                <span>0{index + 1}</span>
-                <p>{t(step)}</p>
-              </div>
-            ))}
-          </div>
-          <div className="reliability">
-            <h3>
-              <ShieldCheck size={20} />
-              {t(c('Seguridad y confiabilidad', 'Security and reliability'))}
-            </h3>
-            <p>{t(project.security)}</p>
-          </div>
-        </section>
-        <section className="case-section" id="resultados">
-          <Heading
-            index="05"
-            label="RESULTS / LESSONS"
-            title={c('Qué entrega el sistema.', 'What the system delivers.')}
+            label="RESULTS"
+            title={c('Qué se logró.', 'What was achieved.')}
           />
           <div className="case-results">
             <ul className="result-list">
               {project.results.map((result) => (
                 <li key={result.en}>
-                  <Check size={19} />
+                  <CircleCheckBig size={20} aria-hidden="true" />
                   {t(result)}
                 </li>
               ))}
             </ul>
-            <div>
+            <div className="result-aside">
               <h3>{t(c('Aprendizaje', 'Lessons learned'))}</h3>
               <p>{t(project.lessons)}</p>
+              {project.links.length > 0 && (
+                <div className="result-links">
+                  <span>{t(c('Verlo en vivo', 'See it live'))}</span>
+                  <ProductLinks links={project.links} />
+                </div>
+              )}
             </div>
           </div>
+        </section>
+        <section className="case-section case-technical" id="detalle-tecnico">
+          <Heading
+            index="05"
+            label="TECHNICAL DETAIL"
+            title={c('Para perfiles técnicos.', 'For technical readers.')}
+          />
+          <p className="technical-intro">
+            {t(
+              c(
+                'La historia termina en los resultados. Esta parte es para quien quiera ver cómo funciona por dentro: arquitectura, decisiones de ingeniería e implementación.',
+                'The story ends with the results. This part is for anyone who wants to see how it works inside: architecture, engineering decisions and implementation.',
+              ),
+            )}
+          </p>
+          <TechnicalBlock
+            id="arquitectura"
+            index="5.1"
+            title={c('Cómo se conectan las piezas', 'How the pieces connect')}
+          >
+            <Architecture project={project} />
+            {project.kind === 'app' && <LoyaltyNote />}
+          </TechnicalBlock>
+          <TechnicalBlock
+            id="decisiones"
+            index="5.2"
+            title={c('Decisiones de ingeniería', 'Engineering decisions')}
+          >
+            <Decisions decisions={project.decisions} />
+          </TechnicalBlock>
+          <TechnicalBlock
+            id="implementacion"
+            index="5.3"
+            title={c('Alcance e implementación', 'Scope and implementation')}
+          >
+            <div className="scope-grid">
+              {(
+                [
+                  [
+                    c('Mi implementación', 'My implementation'),
+                    project.scope.mine,
+                  ],
+                  [
+                    c('Equipo y límites', 'Team and limits'),
+                    project.scope.team,
+                  ],
+                  [
+                    c('Sistemas conectados', 'Connected systems'),
+                    project.scope.connected,
+                  ],
+                ] as const
+              ).map(([label, text]) => (
+                <article key={label.en}>
+                  <h4>{t(label)}</h4>
+                  <p>{t(text)}</p>
+                </article>
+              ))}
+            </div>
+            <div className="technical-columns">
+              <div>
+                <h4 className="technical-subheading">
+                  {t(c('Requisitos', 'Requirements'))}
+                </h4>
+                <ul className="requirements-list">
+                  {project.requirements.map((requirement) => (
+                    <li key={requirement.en}>
+                      <Check size={17} aria-hidden="true" />
+                      {t(requirement)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="technical-subheading">
+                  {t(c('Implementación', 'Implementation'))}
+                </h4>
+                <ol className="implementation-steps">
+                  {project.implementation.map((step, index) => (
+                    <li key={step.en}>
+                      <span aria-hidden="true">0{index + 1}</span>
+                      <p>{t(step)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <div className="reliability">
+              <h4>
+                <ShieldCheck size={20} aria-hidden="true" />
+                {t(c('Seguridad y confiabilidad', 'Security and reliability'))}
+              </h4>
+              <p>{t(project.security)}</p>
+            </div>
+          </TechnicalBlock>
         </section>
         <TransitionLink
           className="next-project"

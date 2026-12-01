@@ -78,8 +78,9 @@ El sistema interno de Club León no se confunde con el POS Flask/MySQL de 2024 d
 - Tienda: https://tiendalaguarida.com/
 - App Store: https://apps.apple.com/mx/app/club-le%C3%B3n-fc/id6770619269
 - Google Play: https://play.google.com/store/apps/details?id=mx.clubleon.oficial&hl=es_MX
+- Servicio Palcos (canal VIP del POS de concesiones): https://foodmarket.clubleon.mx/servicio-palcos/
 
-Los enlaces fueron proporcionados por el propietario. Se corrigió exclusivamente la coma final y el escape accidental del enlace de Google Play. La tienda y Google Play se inspeccionaron públicamente. La herramienta web no abrió App Store; se conserva el enlace suministrado sin afirmar comprobación visual de esa ficha.
+Los enlaces fueron proporcionados por el propietario. Se corrigió exclusivamente la coma final y el escape accidental del enlace de Google Play. La tienda y Google Play se inspeccionaron públicamente. La herramienta web no abrió App Store; se conserva el enlace suministrado sin afirmar comprobación visual de esa ficha. El enlace de Servicio Palcos se agregó el 1 de diciembre de 2026; respondió 200 con el título «Servicio de palcos».
 
 ## Imágenes
 

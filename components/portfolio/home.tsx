@@ -24,12 +24,16 @@ import {
 import { profile } from '@/lib/portfolio-data';
 import { usePreferences } from './preferences';
 import { uiCopy } from '@/lib/ui-copy';
-import { CVLink, ExternalLink } from './shell';
+import { CVLink, ProductLinks } from './shell';
 import ProjectVisual from './project-visual';
 import HeroFace from './hero-face';
 import { Contact } from './contact';
 import TransitionLink from './transition-link';
+import ProjectBrief from './project-brief';
+import { TechList, TechStrip } from './tech-stack';
 import { getTypewriterSlice } from './mainframe/animationMath';
+
+const technologiesLabel = c('Tecnologías', 'Technologies');
 
 export function SectionHeading({
   index,
@@ -65,6 +69,7 @@ const capabilities = [
       'Catálogo, checkout y paneles de operación con React y Next.js. Experiencias fluidas, diseño de sistemas y Angular en comercio e IoT.',
       'Catalog, checkout and operational panels with React and Next.js. Fluid experiences, design systems and Angular in commerce and IoT.',
     ),
+    stack: ['React', 'Next.js', 'Angular', 'TypeScript'],
     ref: 'La Guarida / POS',
     href: '/projects/la-guarida',
   },
@@ -75,6 +80,7 @@ const capabilities = [
       'APIs Express, cálculo de precios, reservas de inventario, validación de pagos y contratos de IA: el modelo interpreta, el backend conserva la evidencia.',
       'Express APIs, price calculation, inventory reservations, payment validation and AI contracts: the model interprets, the backend keeps the evidence.',
     ),
+    stack: ['Node.js', 'Express', 'Stripe', 'Gemini'],
     ref: 'La Guarida',
     href: '/projects/la-guarida',
   },
@@ -85,6 +91,7 @@ const capabilities = [
       'App oficial en Flutter con calendarios y notificaciones en tiempo real. Widgets nativos de Fiera Racha en Swift y Kotlin.',
       'Official Flutter app with real-time calendars and notifications. Native Fiera Racha widgets in Swift and Kotlin.',
     ),
+    stack: ['Flutter', 'Dart', 'Swift', 'Kotlin'],
     ref: 'Club León FC',
     href: '/projects/club-leon-app',
   },
@@ -95,6 +102,13 @@ const capabilities = [
       'Reservas transaccionales en Firebase; SQL Server con Entity Framework y MySQL con SQLAlchemy para operación crítica.',
       'Transactional reservations in Firebase; SQL Server with Entity Framework and MySQL with SQLAlchemy for critical operations.',
     ),
+    stack: [
+      'Firebase',
+      'SQL Server',
+      'Entity Framework',
+      'MySQL',
+      'SQLAlchemy',
+    ],
     ref: 'Commerce & IoT / POS',
     href: '/projects/commerce-iot',
   },
@@ -105,6 +119,7 @@ const capabilities = [
       'Cloud Functions, autenticación Firebase y servicios distribuidos que conectan tienda, app móvil y operación en estadio.',
       'Cloud Functions, Firebase authentication and distributed services connecting store, mobile app and stadium operations.',
     ),
+    stack: ['Google Cloud', 'Firebase'],
     ref: 'Club León',
     href: '/projects/club-leon-app',
   },
@@ -115,6 +130,7 @@ const capabilities = [
       'Git/GitHub para versionado, GitHub Actions para integración continua y validación estricta de contratos de APIs.',
       'Git/GitHub for versioning, GitHub Actions for continuous integration and strict API contract validation.',
     ),
+    stack: ['Git', 'GitHub', 'GitHub Actions', 'Zod'],
     ref: c('Herramientas de trabajo', 'Working tools'),
     href: '#stack',
   },
@@ -442,8 +458,8 @@ export default function Home() {
             'Live systems, commerce and operations.',
           )}
           description={c(
-            'Tres sistemas de Club León en producción, donde soy Tech Lead Full-Stack, y un proyecto previo de integración. Cada caso muestra mi participación y sus decisiones de arquitectura.',
-            'Three Club León production systems where I am the Full-Stack Tech Lead, and a previous integration project. Each case explains my contribution and its architecture decisions.',
+            'Tres sistemas de Club León en producción, donde soy Tech Lead Full-Stack, y un proyecto previo. Cada caso se cuenta igual: antecedentes, problema, solución y resultados.',
+            'Three Club León production systems where I am the Full-Stack Tech Lead, and a previous project. Every case follows the same structure: background, problem, solution and results.',
           )}
         />
         <ul className="project-grid">
@@ -457,12 +473,12 @@ export default function Home() {
                 <ProjectVisual kind={project.kind} />
                 <div className="project-card-body">
                   <h3>{title}</h3>
-                  <p className="project-card-summary">{t(project.summary)}</p>
-                  <div className="tags">
-                    {project.stack.slice(0, 4).map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
+                  <ProjectBrief project={project} variant="card" />
+                  <TechList
+                    names={project.stack.slice(0, 4)}
+                    label={technologiesLabel}
+                    className="project-card-stack"
+                  />
                   <div className="project-card-footer">
                     <span
                       className={`status ${project.kind === 'iot' ? 'historical' : ''}`}
@@ -471,13 +487,7 @@ export default function Home() {
                       {t(project.status)}
                     </span>
                     {project.links.length > 0 && (
-                      <div className="live-links">
-                        {project.links.map((link) => (
-                          <ExternalLink key={link.href} href={link.href}>
-                            {link.label}
-                          </ExternalLink>
-                        ))}
-                      </div>
+                      <ProductLinks links={project.links} />
                     )}
                     <TransitionLink
                       className="project-card-link"
@@ -504,20 +514,25 @@ export default function Home() {
           )}
         />
         <div className="capability-grid">
-          {capabilities.map(({ icon: Icon, title, text, ref, href }, i) => (
-            <article key={i}>
-              <div className="capability-top">
-                <Icon size={23} strokeWidth={1.5} />
-                <span>0{i + 1}</span>
-              </div>
-              <h3>{typeof title === 'string' ? t(uiCopy(title)) : t(title)}</h3>
-              <p>{t(text)}</p>
-              <Link href={href}>
-                {typeof ref === 'string' ? ref : t(ref)}
-                <ArrowUpRight size={15} />
-              </Link>
-            </article>
-          ))}
+          {capabilities.map(
+            ({ icon: Icon, title, text, stack, ref, href }, i) => (
+              <article key={i}>
+                <div className="capability-top">
+                  <Icon size={23} strokeWidth={1.5} />
+                  <span>0{i + 1}</span>
+                </div>
+                <h3>
+                  {typeof title === 'string' ? t(uiCopy(title)) : t(title)}
+                </h3>
+                <p>{t(text)}</p>
+                <TechStrip names={stack} label={technologiesLabel} />
+                <Link href={href}>
+                  {typeof ref === 'string' ? ref : t(ref)}
+                  <ArrowUpRight size={15} />
+                </Link>
+              </article>
+            ),
+          )}
         </div>
       </section>
       <section className="section experience-section shell" id="experiencia">
@@ -547,6 +562,17 @@ export default function Home() {
                   ),
                 )}
               </p>
+              <TechStrip
+                names={[
+                  'Flutter',
+                  'Next.js',
+                  'Node.js',
+                  'Firebase',
+                  'Google Cloud',
+                  'GitHub Actions',
+                ]}
+                label={technologiesLabel}
+              />
               <div className="timeline-links">
                 {studies.slice(0, 3).map((project) => (
                   <Link href={`/projects/${project.slug}`} key={project.slug}>
@@ -572,6 +598,17 @@ export default function Home() {
                   ),
                 )}
               </p>
+              <TechStrip
+                names={[
+                  'C#',
+                  '.NET',
+                  'Angular',
+                  'SQL Server',
+                  'Kotlin',
+                  'Firebase',
+                ]}
+                label={technologiesLabel}
+              />
               <Link className="text-link" href="/projects/commerce-iot">
                 {t(c('Ver integración', 'View integration'))}
                 <ArrowUpRight size={16} />
@@ -593,6 +630,16 @@ export default function Home() {
                   ),
                 )}
               </p>
+              <TechStrip
+                names={[
+                  'Python',
+                  'Flask',
+                  'MySQL',
+                  'SQLAlchemy',
+                  'Tailwind CSS',
+                ]}
+                label={technologiesLabel}
+              />
               <span className="timeline-note">
                 {t(
                   c(
@@ -619,13 +666,7 @@ export default function Home() {
           {technologyGroups.map((group) => (
             <div key={group.title.en}>
               <h3>{t(group.title)}</h3>
-              <div>
-                {group.items.map((item) => (
-                  <span key={item}>
-                    {item === 'CI/CD básico' ? t(c(item, 'Basic CI/CD')) : item}
-                  </span>
-                ))}
-              </div>
+              <TechList names={group.items} className="stack-list" />
             </div>
           ))}
         </div>

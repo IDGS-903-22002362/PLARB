@@ -75,14 +75,76 @@
   line-height: 1.1;
   text-wrap: balance;
 }
-.project-card-summary {
-  margin-top: 12px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 62ch;
+/* Background, problem, solution, results: the same four parts on every card
+   and at the top of every case, each with its own accent. */
+.project-brief {
+  margin: 0;
 }
-.project-card .tags {
+.project-brief dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--brief-accent);
+}
+.project-brief dt svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.project-brief dd {
+  margin: 0;
+  color: var(--muted);
+}
+.brief-background {
+  --brief-accent: var(--subtle);
+}
+.brief-problem {
+  --brief-accent: var(--amber);
+}
+.brief-solution {
+  --brief-accent: var(--blue);
+}
+.brief-results {
+  --brief-accent: var(--success);
+}
+.project-brief.is-card {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.is-card .brief-part {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding-block: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.is-card dt {
+  min-height: 23px;
+}
+.is-card dd {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+/* Narrow cards put each label above its sentence instead of squeezing it. */
+.project-card-body {
+  container-type: inline-size;
+}
+@container (max-width: 500px) {
+  .is-card .brief-part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .is-card dt {
+    min-height: 0;
+  }
+}
+.project-card .project-card-stack {
   margin-top: 18px;
 }
 .project-card-footer {
@@ -144,21 +206,6 @@
   .project-card-link {
     margin-left: 0;
   }
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 19px;
-}
-.tags > span {
-  font-size: 11px;
-  line-height: 1.4;
-  border: 1px solid var(--line);
-  border-radius: 9999px;
-  padding: 5px 12px;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.03);
 }
 .status {
   display: inline-flex;

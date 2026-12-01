@@ -55,6 +55,48 @@ describe('Case studies', () => {
       ).toBeTruthy();
     },
   );
+  it.each(studies)(
+    '$slug tells background, problem, solution and results in order',
+    (project) => {
+      render(
+        <SiteShell>
+          <CaseStudy project={project} next={studies[0]} />
+        </SiteShell>,
+      );
+      const overview = screen.getByRole('region', {
+        name: 'El caso en un vistazo',
+      });
+      expect(
+        within(overview)
+          .getAllByRole('term')
+          .map((term) => term.textContent),
+      ).toEqual(['01Antecedentes', '02Problema', '03Solución', '04Resultados']);
+      expect(within(overview).getByText(project.brief.results.es)).toBeTruthy();
+      const sections = [
+        'antecedentes',
+        'problema',
+        'solucion',
+        'resultados',
+        'detalle-tecnico',
+      ].map((id) => document.getElementById(id)!);
+      for (let i = 1; i < sections.length; i++)
+        expect(
+          sections[i - 1].compareDocumentPosition(sections[i]) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+      expect(sections[1].textContent).toContain(project.challenges[0].es);
+      expect(sections[2].textContent).toContain(project.features[0].es);
+      for (const result of project.results)
+        expect(sections[3].textContent).toContain(result.es);
+      for (const name of project.stack)
+        expect(
+          within(
+            screen.getByRole('heading', { name: 'Con qué está construido' })
+              .parentElement!,
+          ).getByText(name),
+        ).toBeTruthy();
+    },
+  );
   it('updates architecture detail by keyboard activation', async () => {
     const user = userEvent.setup();
     render(
@@ -86,8 +128,9 @@ describe('Case studies', () => {
       screen.getByRole('button', { name: 'Switch to English' }),
     );
     expect(
-      screen.getByRole('heading', { name: 'The problem and my contribution.' }),
+      screen.getByRole('heading', { name: 'What needed solving.' }),
     ).toBeTruthy();
+    expect(screen.getByText(studies[0].brief.problem.en)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Back to work' })).toBeTruthy();
     expect(document.documentElement.lang).toBe('en');
   });

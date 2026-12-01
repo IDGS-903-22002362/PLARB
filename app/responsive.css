@@ -80,10 +80,6 @@
   .contact-section h2 {
     font-size: 40px;
   }
-  .case-prose-grid,
-  .scope-grid {
-    margin-left: 0;
-  }
   .case-section-heading {
     grid-template-columns: 180px 1fr;
     gap: 25px;
@@ -207,9 +203,6 @@
   .section-heading h2 {
     font-size: 40px;
   }
-  .tags > span {
-    font-size: 12px;
-  }
   .status {
     font-size: 11px;
   }
@@ -285,12 +278,6 @@
   }
   .case-section-heading > .eyebrow {
     padding: 0;
-  }
-  .case-prose-grid {
-    gap: 35px;
-  }
-  .implementation-steps {
-    gap: 25px;
   }
   .case-results {
     gap: 35px;
@@ -497,9 +484,6 @@
     font-size: 12px;
     min-height: 28px;
   }
-  .tags > span {
-    font-size: 10px;
-  }
   .capabilities-section {
     padding-top: 0;
   }
@@ -609,10 +593,6 @@
   }
   .stack-groups h3 {
     font-size: 18px;
-  }
-  .stack-groups > div > div {
-    font-size: 14px;
-    gap: 9px 17px;
   }
   .public-work {
     padding: 28px 24px;
@@ -759,27 +739,12 @@
   .case-section-heading h2 {
     font-size: 30px;
   }
-  .case-prose-grid,
   .scope-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .case-prose-grid p {
-    font-size: 15px;
-  }
-  .case-prose-grid h3 {
-    font-size: 19px;
+    gap: 16px;
   }
   .requirements-list li {
     font-size: 14px;
-  }
-  .implementation-steps {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    margin-top: 25px;
-  }
-  .implementation-steps p {
-    font-size: 15px;
   }
   .reliability {
     padding: 23px 22px;
@@ -906,9 +871,6 @@
 .status {
   font-size: 12px;
 }
-.tags > span {
-  font-size: 12px;
-}
 .case-toc {
   font-size: 14px;
 }
@@ -950,7 +912,7 @@
   .capability-grid p,
   .timeline p,
   .about-section > div > p,
-  .case-prose-grid p,
+  .story-lead,
   .reliability p,
   .case-results p {
     font-size: 16px;
@@ -961,9 +923,6 @@
   }
   .contact-links > div > a {
     font-size: 12px;
-  }
-  .tags > span {
-    font-size: 11px;
   }
 }
 @media (max-width: 600px) {

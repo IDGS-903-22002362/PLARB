@@ -37,7 +37,7 @@ Los casos incluyen contexto, problema, participación, requisitos, arquitectura 
 - components/portfolio/system-scene.tsx: carga progresiva y alternativa HTML del 3D.
 - components/portfolio/system-scene-engine.ts: geometría Three.js y render bajo demanda.
 - app/portfolio.css, projects.css, case-studies.css, responsive.css: tokens, sistema visual y adaptaciones.
-- public/Luis-Alberto-Rosas-CV.pdf: copia exacta del PDF entregado por el propietario.
+- public/Luis-Alberto-Rosas-CV.pdf: CV actualizado (dic. 2026) sobre el diseño del PDF entregado por el propietario; se regenera con `python work/cv/build.py` (carpeta local, fuera de git).
 - public/projects/: campañas y capturas oficiales locales.
 - public/social-preview.png: imagen OpenGraph generada para esta presentación.
 

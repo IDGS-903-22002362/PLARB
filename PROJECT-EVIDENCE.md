@@ -15,6 +15,20 @@ Fuente: Luis_Alberto_Rosas_CV (6).pdf, entregado por el propietario, leído y re
 
 El PDF de public es una copia exacta del original. El QR no proporcionó un perfil verificable de GitHub/LinkedIn, por lo que no se infirieron handles.
 
+## Rol en Club León y arquitectura cloud
+
+Actualización: 30 de noviembre de 2026.
+
+- Rol en los tres sistemas: Tech Lead Full-Stack (Arquitectura & Cloud), confirmado por el propietario. La participación de cada caso se redactó desde ese rol: dirección técnica, arquitectura, nube e implementación de las piezas críticas. No se atribuyen tamaño de equipo, personas a cargo ni métricas.
+- TiendaFrontCL/STACK.md y firebase.json: Next.js en Firebase App Hosting, BFF en Route Handlers hacia Cloud Functions, Firestore con reglas e índices, App Check, CSP, CSRF y Sentry. La identidad de la tienda usa el mismo proyecto de autenticación que la app oficial.
+- BackendCL/functions/src/index.ts: API Express en Cloud Functions v2 con secretos inyectados en tiempo de ejecución; procesamiento de eventos de pago, worker de try-on, pipeline de notificaciones y conciliación programada de Aplazo.
+- BackendCL/.github/workflows/deploy-functions.yml: despliegue en lotes con reintentos, horario de silencio y zona horaria de notificaciones, y cuenta de servicio dedicada para el worker de try-on.
+- BackendCL/functions/src/liga-mx.cron.ts y FrontClubLeon/lib/src/services/opta_firestore_service.dart: sincronización programada de datos deportivos y lectura desde Firestore en la app.
+- PuntoVentaConcesionBackend/firebase.json y .github/workflows/backend-ci.yml: proyecto propio con base Firestore dedicada, compilación en cada PR y despliegue desde main; el endpoint de salud expone el commit desplegado.
+- PuntoVentaConcesionBackend/MIGRACION_RBAC.md y PuntoVentaConcesion/PRODUCT.md: roles de superadministrador, administrador de concesión y vendedor; alcance por concesión y sucursal; movimientos de inventario.
+
+Límites: el código y la configuración demuestran capacidades; los registros revisados no certifican qué funciones programadas están desplegadas hoy. La caducidad automática de pedidos de recolección está deshabilitada y no se menciona. Identificadores de proyecto, cuentas de servicio y URLs internas no se publican.
+
 ## Club León FC
 
 - FrontClubLeon/lib/src/providers/calendar_provider.dart:98–173: caché por división/club y descarte de respuestas antiguas mediante requestId.
@@ -86,3 +100,5 @@ Marcas y campañas pertenecen a sus titulares. No se copiaron credenciales, regi
 Archivo: public/social-preview.png, 1733 × 907. Herramienta integrada imagegen. Inspeccionada antes de integrarla. Prompt:
 
 Create ONE polished landscape editorial OpenGraph card, approximately 1.91:1. Deep navy #07111F. Left: precise white sans-serif typography with strong hierarchy, exact text “Luis Alberto Rosas”, “SOFTWARE ENGINEER”, “Web • Mobile • Cloud”. Right: restrained isometric software layers and connected square nodes, blue #4C8DFF and cyan #39D0C8, dimensional lighting and soft shadows. Generous safe margins, sophisticated editorial product design, crisp contrast. No additional text, logos, watermark, portrait, code, hacker imagery, excessive glow or clutter.
+
+Edición del 30 de noviembre de 2026: el subtítulo “SOFTWARE ENGINEER” se sustituyó por “TECH LEAD FULL-STACK” con Pillow, usando DM Sans 650 con el tamaño, el color y el espaciado medidos sobre el original. El resto de la imagen no cambió; la versión anterior se conserva en el historial de git.

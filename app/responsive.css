@@ -6,8 +6,8 @@
     height: 630px;
   }
   .hero-headline {
-    font-size: 64px;
-    white-space: nowrap;
+    font-size: 27px;
+    white-space: normal;
   }
   .hero-description {
     font-size: 18px;
@@ -36,8 +36,8 @@
     height: 520px;
   }
   .hero-headline {
-    font-size: clamp(2rem, 4.6vw, 3.5rem);
-    white-space: nowrap;
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    white-space: normal;
   }
   .hero-description {
     font-size: 16px;
@@ -67,44 +67,12 @@
   .scene-viewport {
     inset: 35px -28px 40px;
   }
-  .project-copy {
-    padding: 34px;
-  }
-  .project-copy h3 {
-    font-size: 37px;
-  }
-  .app-visual {
-    height: 560px;
-  }
-  .app-screens {
-    gap: 14px;
-    padding-inline: 22px;
-  }
-  .store-campaign {
-    height: 225px;
-  }
-  .project-published {
-    flex-direction: column;
-  }
   .section-heading {
     gap: 30px;
   }
   .section-heading > p {
     max-width: 290px;
     font-size: 15px;
-  }
-  .engineering-grid {
-    gap: 30px;
-    grid-template-columns: 1.2fr 1fr;
-  }
-  .graph-node > strong {
-    font-size: 12px;
-  }
-  .graph-node > span {
-    font-size: 9px;
-  }
-  .diagram-top > span:last-child {
-    display: none;
   }
   .about-section {
     gap: 55px;
@@ -115,14 +83,6 @@
   .case-prose-grid,
   .scope-grid {
     margin-left: 0;
-  }
-  .system-reassembly {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .reassembly-stack {
-    padding: 8px 4% 0 0;
-    transform: perspective(900px) rotateX(10deg) rotateY(-10deg);
   }
   .case-section-heading {
     grid-template-columns: 180px 1fr;
@@ -160,8 +120,8 @@
     padding-block: 45px 40px;
   }
   .hero-headline {
-    font-size: clamp(1.85rem, 4.6vw, 3rem);
-    white-space: nowrap;
+    font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+    white-space: normal;
   }
   .hero-description {
     font-size: 15px;
@@ -247,137 +207,11 @@
   .section-heading h2 {
     font-size: 40px;
   }
-  .work-app,
-  .work-store {
-    grid-template-columns: 1fr;
-  }
-  .work-app .product-visual {
-    grid-row: 1;
-  }
-  .work-store .project-copy {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .work-store .product-visual {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .app-visual {
-    height: 470px;
-  }
-  .app-screens img {
-    max-width: 195px;
-  }
-  .app-screens {
-    gap: 34px;
-    padding-block: 35px 50px;
-  }
-  .project-copy {
-    padding: 32px;
-  }
-  .project-copy h3 {
-    font-size: 39px;
-  }
-  .project-copy > p:not(.project-subtitle) {
-    font-size: 16px;
-  }
-  .project-role {
-    font-size: 14px;
-  }
-  .project-role > span {
-    font-size: 10px;
-  }
-  .project-published {
-    flex-direction: row;
-  }
-  .project-subtitle {
-    font-size: 19px;
-  }
   .tags > span {
     font-size: 12px;
   }
   .status {
     font-size: 11px;
-  }
-  .store-visual {
-    height: 430px;
-  }
-  .browser-device {
-    max-width: 510px;
-  }
-  .store-campaign {
-    height: 250px;
-  }
-  .store-layer {
-    bottom: 53px;
-    left: 15%;
-    right: 10%;
-  }
-  .layer-two {
-    bottom: 31px;
-    left: 17%;
-  }
-  .work-pos .project-copy,
-  .work-iot .project-copy {
-    padding: 25px;
-  }
-  .work-pos .project-copy h3,
-  .work-iot .project-copy h3 {
-    font-size: 29px;
-  }
-  .work-pos .project-copy > p:not(.project-subtitle),
-  .work-iot .project-copy > p:not(.project-subtitle) {
-    font-size: 15px;
-  }
-  .work-pos .project-subtitle,
-  .work-iot .project-subtitle {
-    font-size: 17px;
-  }
-  .work-pos .project-meta,
-  .work-iot .project-meta {
-    gap: 10px;
-  }
-  .work-pos .project-meta .eyebrow,
-  .work-iot .project-meta .eyebrow {
-    font-size: 9px;
-  }
-  .pos-visual {
-    padding: 22px;
-  }
-  .operation-top {
-    font-size: 9px;
-  }
-  .operation-live {
-    display: none;
-  }
-  .operation-route {
-    gap: 20px;
-  }
-  .operation-main {
-    width: 85px;
-  }
-  .operation-receipt {
-    width: 100%;
-  }
-  .iot-visual {
-    padding: 22px 17px;
-  }
-  .iot-node {
-    padding: 8px;
-    font-size: 9px;
-  }
-  .iot-node > span {
-    font-size: 8px;
-  }
-  .iot-core {
-    width: 65px;
-    height: 65px;
-    left: 39%;
-    top: 43%;
-  }
-  .node-mobile {
-    left: 36%;
-    bottom: 9%;
   }
   .capabilities-section {
     padding-top: 0;
@@ -398,30 +232,8 @@
   .timeline-title h3 {
     font-size: 27px;
   }
-  .engineering-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .graph-surface {
-    height: 360px;
-  }
-  .graph-dense {
-    height: 440px;
-  }
-  .graph-node > strong {
-    font-size: 14px;
-  }
-  .graph-node > span {
-    font-size: 11px;
-  }
-  .graph-node svg {
-    width: 18px;
-  }
   .decision-panel dl {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 15px;
+    gap: 24px 36px;
   }
   .decision-panel dd {
     font-size: 14px;
@@ -467,12 +279,6 @@
   .case-meta > div:last-child {
     grid-column: 1/-1;
   }
-  .case-architecture {
-    grid-template-columns: 1fr;
-  }
-  .case-architecture > p {
-    order: -1;
-  }
   .case-section-heading {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -483,42 +289,11 @@
   .case-prose-grid {
     gap: 35px;
   }
-  .challenge {
-    grid-template-columns: 1fr;
-  }
-  .challenge-intro {
-    padding: 30px;
-  }
-  .challenge-body {
-    padding: 30px;
-  }
-  .case-hero-visual .product-visual {
-    height: 480px;
-  }
-  .case-hero-visual .app-screens {
-    gap: 25px;
-  }
-  .case-hero-visual .app-screens img {
-    width: 27%;
-  }
   .implementation-steps {
     gap: 25px;
   }
   .case-results {
     gap: 35px;
-  }
-  .case-hero-visual .store-visual {
-    height: 450px;
-  }
-  .case-hero-visual .store-campaign {
-    height: 260px;
-  }
-  .case-hero-visual .store-layer {
-    bottom: 60px;
-    left: 10%;
-  }
-  .case-hero-visual .layer-two {
-    bottom: 35px;
   }
 }
 @media (max-width: 600px) {
@@ -587,14 +362,14 @@
     gap: 2px;
   }
   .hero-kicker {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    line-height: 1.15;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    line-height: 1.26;
   }
   .hero-headline {
-    font-size: clamp(1.65rem, 7.8vw, 2.4rem);
-    line-height: 1.0;
-    white-space: nowrap;
+    font-size: 18px;
+    line-height: 1.28;
+    white-space: normal;
     margin-top: 0;
   }
   .hero-description {
@@ -718,178 +493,12 @@
   .section-number {
     margin-right: 3px;
   }
-  .selected-projects {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .work-project {
-    grid-column: 1;
-  }
-  .project-copy {
-    padding: 26px 22px;
-  }
-  .project-copy h3 {
-    font-size: 36px;
-  }
-  .project-meta {
-    gap: 13px;
-    margin-bottom: 16px;
-  }
-  .project-meta .eyebrow {
-    font-size: 9px;
-    line-height: 1.7;
-  }
-  .project-index {
-    font-size: 20px;
-  }
-  .project-subtitle {
-    font-size: 18px;
-  }
-  .project-copy > p:not(.project-subtitle) {
-    font-size: 15px;
-  }
-  .project-role {
-    font-size: 13px;
-  }
-  .project-role > span {
-    font-size: 9px;
-  }
-  .project-published {
-    flex-direction: column;
-    gap: 15px;
-  }
   .external-link {
     font-size: 12px;
     min-height: 28px;
   }
-  .case-link {
-    font-size: 13px;
-  }
   .tags > span {
     font-size: 10px;
-  }
-  .app-visual {
-    height: 375px;
-  }
-  .app-screens {
-    gap: 14px;
-    padding: 35px 22px 48px;
-  }
-  .app-screens img {
-    width: 44%;
-    max-width: 160px;
-    border-radius: 9px;
-  }
-  .app-orbit {
-    width: 320px;
-    height: 320px;
-  }
-  .app-visual figcaption {
-    font-size: 9px;
-    bottom: 14px;
-  }
-  .store-visual {
-    height: 315px;
-  }
-  .browser-device {
-    width: 87%;
-  }
-  .browser-bar {
-    height: 25px;
-    font-size: 8px;
-    gap: 5px;
-  }
-  .browser-dots {
-    gap: 3px !important;
-  }
-  .browser-dots i {
-    height: 3px;
-    width: 3px;
-  }
-  .browser-bar > span {
-    gap: 4px;
-  }
-  .store-campaign {
-    height: 168px;
-  }
-  .store-brand {
-    font-size: 24px;
-    left: 16px;
-    bottom: 18px;
-  }
-  .store-brand span {
-    font-size: 6px;
-  }
-  .store-modules {
-    font-size: 6px;
-    height: 29px;
-  }
-  .store-layer {
-    height: 44px;
-    bottom: 57px;
-    left: 10%;
-    right: 5%;
-    padding: 10px 15px;
-    font-size: 8px;
-  }
-  .layer-two {
-    bottom: 38px;
-    left: 13%;
-    right: 3%;
-  }
-  .store-visual figcaption {
-    font-size: 8px;
-    bottom: 13px;
-    left: 10px;
-    right: 10px;
-  }
-  .work-pos .project-copy h3,
-  .work-iot .project-copy h3 {
-    font-size: 32px;
-  }
-  .work-pos .project-copy,
-  .work-iot .project-copy {
-    padding: 26px 22px;
-  }
-  .work-pos .product-visual,
-  .work-iot .product-visual {
-    height: 320px;
-  }
-  .work-pos .project-subtitle,
-  .work-iot .project-subtitle {
-    font-size: 18px;
-  }
-  .operation-top {
-    font-size: 9px;
-  }
-  .operation-live {
-    display: flex;
-  }
-  .operation-route {
-    gap: 25px;
-  }
-  .operation-main {
-    width: 85px;
-    height: 75px;
-  }
-  .operation-receipt {
-    width: 90%;
-    font-size: 11px;
-  }
-  .iot-orbit {
-    max-width: 350px;
-  }
-  .iot-core {
-    left: 40%;
-    top: 42%;
-  }
-  .node-mobile {
-    bottom: 7%;
-    left: 37%;
-  }
-  .iot-node {
-    font-size: 10px;
-    padding: 9px 12px;
   }
   .capabilities-section {
     padding-top: 0;
@@ -973,58 +582,18 @@
     font-size: 9px;
     line-height: 1.8;
   }
-  .graph-surface {
-    height: 310px;
-    margin-top: 28px;
-  }
-  .graph-dense {
-    height: 400px;
-  }
-  .graph-node {
-    width: 29%;
-    padding: 10px 4px;
-    min-height: 77px;
-  }
-  .graph-dense .graph-node {
-    width: 24%;
-    min-height: 72px;
-  }
-  .graph-node > strong {
-    font-size: 11px;
-  }
-  .graph-node > span {
-    font-size: 9px;
-  }
-  .graph-node svg {
-    height: 15px;
-    width: 15px;
-  }
-  .diagram-top {
-    padding: 16px;
-  }
-  .diagram-top .eyebrow {
-    font-size: 9px;
-  }
-  .graph-detail {
-    padding: 18px 16px;
-    min-height: 130px;
-  }
-  .graph-detail p {
-    font-size: 13px;
-  }
-  .graph-detail strong {
-    font-size: 12px;
-  }
   .decision-panel {
     padding: 0;
   }
   .decision-panel h3 {
     font-size: 29px;
-    margin-top: 17px;
   }
   .decision-panel dl {
     display: block;
     margin-bottom: 23px;
+  }
+  .decision-outcome {
+    font-size: 14px;
   }
   .decision-panel dd {
     font-size: 15px;
@@ -1175,48 +744,6 @@
   .case-meta dd {
     font-size: 13px;
   }
-  .case-hero-visual .product-visual {
-    height: 355px;
-  }
-  .case-hero-visual .app-screens {
-    gap: 15px;
-    padding: 30px 20px 50px;
-    justify-content: flex-start;
-    overflow-x: auto;
-  }
-  .case-hero-visual .app-screens img {
-    width: 45%;
-    min-width: 140px;
-    max-width: 160px;
-    transform: none !important;
-  }
-  .case-hero-visual .store-visual {
-    height: 315px;
-  }
-  .case-hero-visual .store-campaign {
-    height: 168px;
-  }
-  .case-hero-visual .store-layer {
-    bottom: 57px;
-    left: 10%;
-  }
-  .case-hero-visual .layer-two {
-    bottom: 38px;
-    left: 13%;
-  }
-  .case-hero-visual .pos-visual {
-    padding: 25px;
-  }
-  .case-hero-visual .operation-route {
-    gap: 30px;
-  }
-  .case-hero-visual .operation-main {
-    width: 100px;
-    height: 95px;
-  }
-  .case-hero-visual .iot-visual {
-    height: 355px;
-  }
   .case-toc {
     gap: 13px 20px;
     padding-block: 22px;
@@ -1244,34 +771,6 @@
     font-size: 19px;
   }
   .requirements-list li {
-    font-size: 14px;
-  }
-  .case-architecture {
-    gap: 28px;
-  }
-  .case-architecture > p {
-    font-size: 15px;
-  }
-  .case-architecture .graph-surface {
-    height: 310px;
-  }
-  .case-architecture .graph-dense {
-    height: 400px;
-  }
-  .challenge-intro,
-  .challenge-body {
-    padding: 25px 22px;
-  }
-  .challenge h3 {
-    font-size: 28px;
-  }
-  .challenge-intro > p {
-    font-size: 15px;
-  }
-  .challenge-body dd {
-    font-size: 14px;
-  }
-  .challenge-outcome p {
     font-size: 14px;
   }
   .implementation-steps {
@@ -1308,26 +807,6 @@
   .next-project > svg {
     height: 36px;
     width: 36px;
-  }
-  .commerce-stages {
-    height: 295px;
-    margin-top: 10px;
-  }
-  .commerce-plane {
-    width: 86%;
-    left: 7%;
-    height: 80px;
-    top: calc(25px + var(--layer)*35px);
-    padding: 15px 20px;
-  }
-  .commerce-plane > span {
-    font-size: 10px;
-  }
-  .commerce-plane > small {
-    font-size: 9px;
-  }
-  .commerce-caption {
-    font-size: 12px;
   }
   .loyalty-section {
     padding: 25px 22px;
@@ -1378,13 +857,6 @@
   .system-scene {
     height: 350px;
   }
-  .app-visual {
-    height: 330px;
-  }
-  .app-screens {
-    padding-inline: 17px;
-    gap: 12px;
-  }
   .capability-grid {
     grid-template-columns: 1fr;
   }
@@ -1399,15 +871,6 @@
   }
   .contact-email {
     font-size: 14px;
-  }
-  .graph-node > strong {
-    font-size: 10px;
-  }
-  .graph-node > span {
-    font-size: 8px;
-  }
-  .graph-node {
-    padding: 8px 3px;
   }
   .about-section h2 {
     font-size: 33px;
@@ -1436,47 +899,12 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .app-screens img,
-  .browser-device,
-  .store-layer {
-    transform: none !important;
-  }
-  .commerce-plane {
-    transform: none !important;
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    height: auto;
-    margin-top: 12px;
-    box-shadow: none;
-  }
-  .commerce-stages {
-    height: auto;
-  }
-  .reassembly-stack,
-  .reassembly-layer,
   .fallback-layer {
     transform: none !important;
   }
 }
-.graph-node > strong {
-  font-size: 14px;
-}
-.graph-node > span {
-  font-size: 12px;
-}
-.graph-detail strong {
-  font-size: 14px;
-}
-.graph-detail p {
-  font-size: 14px;
-}
 .status {
   font-size: 12px;
-}
-.project-role {
-  font-size: 14px;
 }
 .tags > span {
   font-size: 12px;
@@ -1490,7 +918,6 @@
 .case-meta dd {
   font-size: 15px;
 }
-.project-copy > p:not(.project-subtitle),
 .capability-grid p {
   font-size: 16px;
 }
@@ -1514,50 +941,16 @@
   font-size: 14px;
 }
 @media (max-width: 600px) {
-  .graph-surface,
-  .case-architecture .graph-surface {
-    height: 380px;
-  }
-  .graph-dense,
-  .case-architecture .graph-dense {
-    height: 460px;
-  }
-  .graph-node {
-    min-height: 96px;
-    padding: 9px 5px;
-  }
-  .graph-dense .graph-node {
-    width: 26%;
-    min-height: 86px;
-  }
-  .graph-node > strong {
-    font-size: 12px;
-  }
-  .graph-node > span {
-    font-size: 12px;
-  }
-  .graph-detail p {
-    font-size: 14px;
-  }
   .case-toc {
     font-size: 12px;
   }
   .case-meta dd {
     font-size: 14px;
   }
-  .project-role {
-    font-size: 13px;
-  }
-  .project-copy > p:not(.project-subtitle),
-  .work-pos .project-copy > p:not(.project-subtitle),
-  .work-iot .project-copy > p:not(.project-subtitle),
   .capability-grid p,
   .timeline p,
   .about-section > div > p,
   .case-prose-grid p,
-  .case-architecture > p,
-  .challenge-intro > p,
-  .challenge-body dd,
   .reliability p,
   .case-results p {
     font-size: 16px;
@@ -1571,40 +964,6 @@
   }
   .tags > span {
     font-size: 11px;
-  }
-}
-@media (max-width: 600px) {
-  .commerce-stages {
-    height: 370px;
-  }
-  .commerce-plane {
-    height: calc(80px - var(--separation)*18px);
-    top: calc(20px + var(--layer)* (28px + var(--separation)*39px));
-    width: 90%;
-    left: 5%;
-  }
-  .commerce-plane > small {
-    font-size: 11px;
-  }
-  .commerce-plane > span {
-    font-size: 11px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .commerce-plane {
-    position: relative;
-    inset: auto;
-    transform: none !important;
-    height: auto;
-    width: 100%;
-    margin-top: 12px;
-    box-shadow: none;
-  }
-  .commerce-stages {
-    height: auto;
-  }
-  .commerce-stages:before {
-    display: none;
   }
 }
 @media (max-width: 600px) {

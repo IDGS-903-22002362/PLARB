@@ -9,13 +9,20 @@ export type Decision = {
   tradeoff: Copy;
   outcome: Copy;
 };
+/** A component of the system map; its position in `nodes` is its column. */
 export type SystemNode = {
   id: string;
   title: string;
   label: Copy;
   detail: Copy;
-  x: number;
-  y: number;
+};
+/** One numbered step of the system flow, read in array order. */
+export type FlowStep = {
+  from: string;
+  to: string;
+  label: Copy;
+  /** Background or read-only interaction, drawn apart from the main flow. */
+  side?: boolean;
 };
 export type Scope = {
   product: Copy;
@@ -43,7 +50,7 @@ export type Study = {
   stack: string[];
   links: { label: string; href: string }[];
   nodes: SystemNode[];
-  edges: [string, string][];
+  flow: FlowStep[];
   architecture: Copy;
   decisions: Decision[];
   implementation: Copy[];
@@ -56,15 +63,24 @@ const node = (
   title: string,
   label: Copy,
   detail: Copy,
-  x: number,
-  y: number,
-): SystemNode => ({ id, title, label, detail, x, y });
+): SystemNode => ({ id, title, label, detail });
+const step = (
+  from: string,
+  to: string,
+  label: Copy,
+  side = false,
+): FlowStep => ({ from, to, label, ...(side ? { side } : {}) });
 export const publicLinks = {
   store: 'https://tiendalaguarida.com/',
   apple: 'https://apps.apple.com/mx/app/club-le%C3%B3n-fc/id6770619269',
   android:
     'https://play.google.com/store/apps/details?id=mx.clubleon.oficial&hl=es_MX',
 };
+/** Rol en los tres sistemas de Club León; una sola fuente para casos y experiencia. */
+export const clubLeonRole = c(
+  'Tech Lead Full-Stack (Arquitectura & Cloud)',
+  'Full-Stack Tech Lead (Architecture & Cloud)',
+);
 export const studies: Study[] = [
   {
     slug: 'club-leon-app',
@@ -78,29 +94,26 @@ export const studies: Study[] = [
     category: 'MOBILE / NATIVE INTEGRATIONS',
     status: c('App publicada', 'Published app'),
     period: c('Club León · Actualidad', 'Club León · Current'),
-    role: c(
-      'Desarrollo móvil e integración de servicios',
-      'Mobile development & service integration',
-    ),
+    role: clubLeonRole,
     summary: c(
-      'La app oficial para iOS y Android. Calendarios, Fiera Racha, notificaciones y acceso a La Guarida en una experiencia Flutter.',
-      'The official iOS and Android app. Match calendars, Fiera Racha, notifications and access to La Guarida in a Flutter experience.',
+      'La app oficial para iOS y Android. Calendarios, Fiera Racha, notificaciones y acceso a La Guarida sobre Flutter y un backend cloud compartido con el ecosistema del club.',
+      'The official iOS and Android app. Calendars, Fiera Racha, notifications and access to La Guarida, built on Flutter and a cloud backend shared with the club’s ecosystem.',
     ),
     context: c(
-      'La afición sigue equipos, consulta partidos y compra productos del club desde el teléfono. La aplicación reúne esos recorridos y conecta con servicios existentes de Club León.',
-      'Supporters follow teams, check matches and shop on their phones. The app brings these journeys together and connects existing Club León services.',
+      'La afición sigue equipos, consulta partidos y compra productos del club desde el teléfono. La app reúne esos recorridos y comparte identidad y backend con La Guarida, así que cada decisión de arquitectura en la app repercute en el resto del ecosistema.',
+      'Supporters follow teams, check matches and shop from their phones. The app brings these journeys together and shares identity and backend with La Guarida, so every architecture decision in the app reaches the rest of the ecosystem.',
     ),
     problem: c(
-      'Mantener el calendario correcto al cambiar de categoría, abrir el destino de una notificación y llevar la racha diaria a la pantalla de inicio exige coordinar estado, servicios y código nativo.',
-      'Keeping the right calendar when switching teams, opening notification destinations and bringing a daily streak to the home screen requires coordinated state, services and native code.',
+      'Mantener el calendario correcto al cambiar de categoría, abrir el destino exacto de una notificación y llevar la racha diaria a la pantalla de inicio exige coordinar estado, servicios en la nube y código nativo en dos plataformas.',
+      'Keeping the right calendar when switching teams, opening the exact destination of a notification and bringing a daily streak to the home screen requires coordinating state, cloud services and native code on two platforms.',
     ),
     contribution: c(
-      'Desarrollo en Flutter y Dart; integración de notificaciones, navegación y tienda. Sincronización de Fiera Racha con widgets implementados en Swift/WidgetKit y Kotlin/RemoteViews.',
-      'Flutter and Dart development; notification, navigation and store integration. Fiera Racha synchronization with Swift/WidgetKit and Kotlin/RemoteViews widgets.',
+      'Como Tech Lead defino la arquitectura de la app y sus contratos con el backend: Flutter y Provider para interfaz y estado; Firebase para identidad, datos y mensajería; Cloud Functions para sincronizar datos deportivos y orquestar notificaciones. Sigo implementando las piezas críticas, del estado de calendarios a los widgets de Fiera Racha en Swift/WidgetKit y Kotlin/RemoteViews.',
+      'As Tech Lead I define the app’s architecture and its contracts with the backend: Flutter and Provider for interface and state; Firebase for identity, data and messaging; Cloud Functions to synchronize sports data and orchestrate notifications. I still implement the critical pieces, from calendar state to the Fiera Racha widgets in Swift/WidgetKit and Kotlin/RemoteViews.',
     ),
     systems: c(
-      'App Flutter, widgets nativos, Firebase y acceso a La Guarida.',
-      'Flutter app, native widgets, Firebase and access to La Guarida.',
+      'App Flutter, widgets nativos, Firebase, Cloud Functions y acceso a La Guarida.',
+      'Flutter app, native widgets, Firebase, Cloud Functions and access to La Guarida.',
     ),
     scope: {
       product: c(
@@ -108,16 +121,16 @@ export const studies: Study[] = [
         'Club León’s official iOS and Android app: calendars, Fiera Racha, notifications and an entry to the store.',
       ),
       team: c(
-        'El producto vive en el ecosistema digital del club. No atribuyo diseño de marca, operación de contenidos ni el backend de lealtad como trabajo exclusivo de la app.',
-        'The product lives in the club’s digital ecosystem. I do not claim brand design, content operations or the loyalty backend as exclusive app work.',
+        'Lidero la dirección técnica: arquitectura, contratos entre app y backend, criterios de calidad y decisiones de plataforma. Diseño de marca y operación de contenidos son de otras áreas del club; el motor de lealtad lo presento como backend de ecosistema, no como una pantalla de la app.',
+        'I lead the technical direction: architecture, app-to-backend contracts, quality criteria and platform decisions. Brand design and content operations belong to other club areas; I present the loyalty engine as an ecosystem backend, not as an app screen.',
       ),
       mine: c(
-        'Implementé la experiencia Flutter, el estado de calendarios, las rutas desde notificaciones y la sincronización de widgets de Fiera Racha en Swift y Kotlin.',
-        'I implemented the Flutter experience, calendar state, notification routes and Fiera Racha widget synchronization in Swift and Kotlin.',
+        'Definí qué se comparte en Flutter y qué se resuelve en nativo, el modelo de estado y caché de los calendarios y el enrutamiento desde notificaciones y widgets. Implementé ese estado, las rutas de notificación y la sincronización de Fiera Racha con WidgetKit y RemoteViews.',
+        'I defined what is shared in Flutter and what is solved natively, the calendar state and cache model, and routing from notifications and widgets. I implemented that state, the notification routes and Fiera Racha synchronization with WidgetKit and RemoteViews.',
       ),
       connected: c(
-        'La Guarida es un sistema de comercio aparte. El motor de puntos es un backend de ecosistema: no es una pantalla que yo haya presentado como feature de la app.',
-        'La Guarida is a separate commerce system. The points engine is an ecosystem backend: it is not a screen I present as an app feature I built.',
+        'La app comparte identidad con La Guarida y consume el backend en Cloud Functions: datos deportivos sincronizados en Firestore y notificaciones por evento o programadas. La compra y el pago se resuelven en la tienda, no en la app.',
+        'The app shares identity with La Guarida and consumes the Cloud Functions backend: sports data synchronized into Firestore and event-driven or scheduled notifications. Purchases and payments are resolved in the store, not in the app.',
       ),
     },
     requirements: [
@@ -133,11 +146,17 @@ export const studies: Study[] = [
         'Abrir rutas concretas desde notificaciones y widgets.',
         'Open specific routes from notifications and widgets.',
       ),
+      c(
+        'Enviar notificaciones con zona horaria y horario de silencio definidos en el backend.',
+        'Send notifications with time zone and quiet hours defined in the backend.',
+      ),
     ],
     stack: [
       'Flutter',
       'Dart',
       'Firebase',
+      'Cloud Functions',
+      'Firestore',
       'Swift / WidgetKit',
       'Kotlin / RemoteViews',
     ],
@@ -146,8 +165,8 @@ export const studies: Study[] = [
       { label: 'Google Play', href: publicLinks.android },
     ],
     architecture: c(
-      'Flutter organiza la interfaz y los proveedores de estado. Los servicios conectan calendario, notificaciones y tienda; los widgets mantienen una integración específica para cada plataforma.',
-      'Flutter organizes the interface and state providers. Services connect calendars, notifications and the store; widgets retain a platform-specific implementation.',
+      'Flutter organiza la interfaz y los proveedores de estado; el código nativo se limita a los widgets. En la nube, Cloud Functions programadas sincronizan datos deportivos en Firestore y orquestan las notificaciones, de modo que la app consume un modelo propio y estable en lugar de llamar a terceros desde cada teléfono.',
+      'Flutter organizes the interface and state providers; native code is limited to widgets. In the cloud, scheduled Cloud Functions synchronize sports data into Firestore and orchestrate notifications, so the app consumes its own stable model instead of calling third parties from every phone.',
     ),
     nodes: [
       node(
@@ -158,19 +177,6 @@ export const studies: Study[] = [
           'Interfaz compartida para iOS y Android; navegación entre calendario, racha y tienda.',
           'Shared iOS and Android interface; navigation between calendars, streaks and the store.',
         ),
-        50,
-        13,
-      ),
-      node(
-        'state',
-        'Providers',
-        c('Estado + caché', 'State + cache'),
-        c(
-          'Caché por división y club. Un identificador de petición evita aplicar respuestas antiguas.',
-          'Cache per division and club. A request identifier prevents stale responses from being applied.',
-        ),
-        26,
-        43,
       ),
       node(
         'native',
@@ -180,30 +186,42 @@ export const studies: Study[] = [
           'home_widget sincroniza la racha y enlaza de vuelta a la aplicación.',
           'home_widget synchronizes the streak and links back into the application.',
         ),
-        74,
-        43,
       ),
       node(
-        'content',
-        'APIs',
-        c('Calendarios', 'Calendars'),
+        'state',
+        'Providers',
+        c('Estado + caché', 'State + cache'),
         c(
-          'Contenido masculino y femenil con refresco al recuperar conectividad.',
-          'Men’s and women’s content refreshed when connectivity is available again.',
+          'Caché por división y club. Un identificador de petición evita aplicar respuestas antiguas.',
+          'Cache per division and club. A request identifier prevents stale responses from being applied.',
         ),
-        17,
-        77,
+      ),
+      node(
+        'data',
+        'Firestore',
+        c('Datos deportivos', 'Sports data'),
+        c(
+          'Calendarios y estadísticas ya sincronizados. La app los lee y refresca el contenido masculino y femenil al recuperar conectividad.',
+          'Already-synced calendars and stats. The app reads them and refreshes men’s and women’s content when connectivity returns.',
+        ),
+      ),
+      node(
+        'jobs',
+        'Cloud Functions',
+        c('Jobs programados', 'Scheduled jobs'),
+        c(
+          'Sincronizan datos de liga y estadísticas de partido con credenciales en Secret Manager, y orquestan los avisos con zona horaria y horario de silencio.',
+          'Synchronize league data and match stats with credentials in Secret Manager, and orchestrate notices with time zone and quiet hours.',
+        ),
       ),
       node(
         'firebase',
         'Firebase',
         c('Auth + mensajes', 'Auth + messages'),
         c(
-          'Identidad y notificaciones conectadas con destinos dentro del producto.',
-          'Identity and notifications connected to destinations within the product.',
+          'Identidad compartida con la tienda y notificaciones que abren un destino concreto dentro del producto.',
+          'Identity shared with the store and notifications that open a specific in-product destination.',
         ),
-        50,
-        77,
       ),
       node(
         'store',
@@ -213,16 +231,38 @@ export const studies: Study[] = [
           'Acceso web a la tienda con continuidad de sesión desde la aplicación.',
           'Web access to the store with session continuity from the app.',
         ),
-        83,
-        77,
       ),
     ],
-    edges: [
-      ['app', 'state'],
-      ['app', 'native'],
-      ['state', 'content'],
-      ['state', 'firebase'],
-      ['app', 'store'],
+    flow: [
+      step(
+        'jobs',
+        'data',
+        c('Sincroniza calendarios y estadísticas', 'Syncs calendars and stats'),
+        true,
+      ),
+      step('app', 'firebase', c('Inicia sesión', 'Signs in')),
+      step(
+        'app',
+        'state',
+        c('Pide el calendario de la división', 'Asks for the division calendar'),
+      ),
+      step(
+        'state',
+        'data',
+        c('Lee datos ya sincronizados', 'Reads already-synced data'),
+      ),
+      step('jobs', 'firebase', c('Programa avisos', 'Schedules notices'), true),
+      step(
+        'firebase',
+        'app',
+        c('Abre el destino exacto', 'Opens the exact destination'),
+      ),
+      step('app', 'native', c('Sincroniza la racha', 'Syncs the streak')),
+      step(
+        'app',
+        'store',
+        c('Abre la tienda con la sesión', 'Opens the store with the session'),
+      ),
     ],
     decisions: [
       {
@@ -277,6 +317,32 @@ export const studies: Study[] = [
           'The widget displays the streak and restores navigation to it.',
         ),
       },
+      {
+        title: c(
+          'Los datos deportivos llegan ya sincronizados.',
+          'Sports data arrives already synchronized.',
+        ),
+        problem: c(
+          'Consultar a los proveedores de datos deportivos desde cada teléfono expondría credenciales, multiplicaría llamadas y ataría la app a la disponibilidad de terceros.',
+          'Querying sports-data providers from every phone would expose credentials, multiply calls and tie the app to third-party availability.',
+        ),
+        decision: c(
+          'Sincronizar calendarios y estadísticas con Cloud Functions programadas, con credenciales en Secret Manager, y servir a la app desde Firestore.',
+          'Synchronize calendars and stats with scheduled Cloud Functions, keep credentials in Secret Manager and serve the app from Firestore.',
+        ),
+        reason: c(
+          'El backend controla credenciales y ritmo de consultas; la app lee un modelo propio, estable y cacheable.',
+          'The backend controls credentials and request pacing; the app reads its own stable, cacheable model.',
+        ),
+        tradeoff: c(
+          'La frescura de los datos depende del intervalo de sincronización, y el modelo intermedio requiere mantenimiento propio.',
+          'Data freshness depends on the sync interval, and the intermediate model needs its own maintenance.',
+        ),
+        outcome: c(
+          'Calendario y clasificación leen datos propios en Firestore; las credenciales de los proveedores permanecen en el backend.',
+          'Calendar and standings read first-party data in Firestore; provider credentials stay in the backend.',
+        ),
+      },
     ],
     implementation: [
       c(
@@ -284,17 +350,21 @@ export const studies: Study[] = [
         'State providers and persisted calendar cache.',
       ),
       c(
-        'Notificaciones con destinos de producto, pedidos y carrito.',
-        'Notifications with product, order and cart destinations.',
+        'Notificaciones por evento con destinos de producto, pedidos y carrito, y recordatorios de racha.',
+        'Event-driven notifications with product, order and cart destinations, plus streak reminders.',
       ),
       c(
         'Servicio Flutter de sincronización y widgets nativos de Fiera Racha.',
         'Flutter synchronization service and native Fiera Racha widgets.',
       ),
+      c(
+        'Jobs programados en Cloud Functions que sincronizan datos de liga y estadísticas de partido en Firestore.',
+        'Scheduled Cloud Functions jobs that synchronize league data and match stats into Firestore.',
+      ),
     ],
     security: c(
-      'La sesión y las rutas de usuario se integran con autenticación. La estrategia de caché controla respuestas fuera de orden; no se presenta como funcionamiento completo sin conexión.',
-      'Session and user routes integrate with authentication. The cache strategy handles out-of-order responses; it is not a claim of full offline operation.',
+      'Identidad con Firebase Auth compartida con la tienda, acceso a datos acotado por reglas de Firestore y credenciales de proveedores fuera de la app. La estrategia de caché controla respuestas fuera de orden; no se presenta como funcionamiento completo sin conexión.',
+      'Firebase Auth identity shared with the store, data access bounded by Firestore rules and provider credentials kept out of the app. The cache strategy handles out-of-order responses; it is not a claim of full offline operation.',
     ),
     results: [
       c(
@@ -309,10 +379,14 @@ export const studies: Study[] = [
         'Widgets con implementaciones específicas para ambos sistemas.',
         'Widgets with implementations for both operating systems.',
       ),
+      c(
+        'Datos deportivos y notificaciones resueltos en la nube para ambas plataformas.',
+        'Sports data and notifications resolved in the cloud for both platforms.',
+      ),
     ],
     lessons: c(
-      'Una base compartida no elimina las diferencias entre plataformas. Delimitar el estado y las integraciones nativas hace explícito qué se comparte y qué se mantiene por separado.',
-      'A shared codebase does not eliminate platform differences. Defining state boundaries and native integrations makes shared and separately maintained behavior explicit.',
+      'Una base compartida no elimina las diferencias entre plataformas. Como Tech Lead, la decisión clave es dónde vive cada responsabilidad: la interfaz en Flutter, lo propio de cada sistema operativo en nativo y los datos y horarios en la nube.',
+      'A shared codebase does not eliminate platform differences. As Tech Lead, the key decision is where each responsibility lives: the interface in Flutter, what belongs to each operating system in native code, and data and schedules in the cloud.',
     ),
   },
   {
@@ -327,26 +401,26 @@ export const studies: Study[] = [
     ),
     status: c('En producción', 'In production'),
     period: c('Club León · Actualidad', 'Club León · Current'),
-    role: c('Desarrollo full stack', 'Full-stack development'),
+    role: clubLeonRole,
     summary: c(
-      'La tienda oficial de Club León. Catálogo por talla, checkout con Stripe y Aplazo, reservas de inventario, gestión de pedidos e IA integrada para comprar y administrar.',
-      'Club León’s official store. Size-based catalog, Stripe and Aplazo checkout, inventory reservations, order management and AI integrated into shopping and administration.',
+      'La tienda oficial de Club León. Catálogo por talla, checkout con Stripe y Aplazo, reservas de inventario, gestión de pedidos e IA integrada, sobre Next.js y un backend en Cloud Functions.',
+      'Club León’s official store. Size-based catalog, Stripe and Aplazo checkout, inventory reservations, order management and integrated AI, on Next.js and a Cloud Functions backend.',
     ),
     context: c(
-      'Una tienda de mercancía oficial tiene que coordinar variantes, descuentos, disponibilidad, cobro y entrega. Sobre esa operación integré asistencia de compra, un probador virtual y analítica administrativa sin convertir la IA en la fuente de verdad.',
-      'An official merchandise store coordinates variants, discounts, availability, payment and delivery. On top of that operation I integrated shopping assistance, virtual try-on and administrative analytics without making AI the source of truth.',
+      'Una tienda de mercancía oficial coordina variantes, descuentos, disponibilidad, cobro y entrega. Como Tech Lead definí cómo se reparte esa operación entre frontend, BFF y servicios en la nube, y cómo entra la IA —asistente de compra, probador virtual y analítica administrativa— sin convertirse en la fuente de verdad.',
+      'An official merchandise store coordinates variants, discounts, availability, payment and delivery. As Tech Lead I defined how that operation is split across frontend, BFF and cloud services, and how AI —shopping assistant, virtual try-on and administrative analytics— comes in without becoming the source of truth.',
     ),
     problem: c(
       'Dos compras pueden competir por la última talla. Un pago puede confirmarse más tarde o reenviar su evento. El precio y el inventario deben conservar su coherencia durante todo el recorrido.',
       'Two checkouts can compete for the last size. A payment can be confirmed later or resend its event. Pricing and inventory must stay consistent throughout the journey.',
     ),
     contribution: c(
-      'Frontend Next.js y TypeScript; APIs Express, lógica de checkout y servicios Firebase. Integración de pagos, reservas por variante, herramientas de administración y flujos de IA con Gemini y Vertex AI.',
-      'Next.js and TypeScript frontend; Express APIs, checkout logic and Firebase services. Payment integration, variant reservations, administrative tools and AI workflows with Gemini and Vertex AI.',
+      'Como Tech Lead defino la arquitectura de punta a punta: storefront y panel admin en Next.js sobre Firebase App Hosting, un BFF que reenvía cada petición a la API en Cloud Functions y servicios separados para precio, reservas, pagos y órdenes. Establezco los contratos con Stripe, Aplazo, Gemini y Vertex AI, el despliegue continuo del backend y el monitoreo, y sigo implementando checkout, reservas y las superficies de IA.',
+      'As Tech Lead I define the end-to-end architecture: a Next.js storefront and admin panel on Firebase App Hosting, a BFF that forwards every request to the Cloud Functions API, and separate services for pricing, reservations, payments and orders. I set the contracts with Stripe, Aplazo, Gemini and Vertex AI, continuous backend deployment and monitoring, and I keep implementing checkout, reservations and the AI surfaces.',
     ),
     systems: c(
-      'Storefront, API, pagos, inventario y superficies de IA.',
-      'Storefront, API, payments, inventory and AI surfaces.',
+      'Storefront y admin, BFF, API en Cloud Functions, pagos, inventario, jobs programados e IA.',
+      'Storefront and admin, BFF, Cloud Functions API, payments, inventory, scheduled jobs and AI.',
     ),
     scope: {
       product: c(
@@ -354,16 +428,16 @@ export const studies: Study[] = [
         'The official store: catalog, checkout, orders, inventory and shopping or admin assistance.',
       ),
       team: c(
-        'Trabajo full stack sobre la tienda y su backend. No presento campaña, fotografía de producto ni operación comercial del club como implementación mía.',
-        'I work full stack on the store and its backend. I do not present campaign work, product photography or club commercial operations as my implementation.',
+        'Lidero la arquitectura y la dirección técnica de la tienda y su backend, y participo como desarrollador full-stack en las piezas críticas. Campaña, fotografía de producto y operación comercial del club son de otras áreas y no las presento como trabajo mío.',
+        'I lead the architecture and technical direction of the store and its backend, and work hands-on as a full-stack developer on the critical pieces. Campaigns, product photography and the club’s commercial operations belong to other areas, and I do not present them as my work.',
       ),
       mine: c(
-        'Implementé contratos de checkout, reservas, validación de pagos y las tres superficies de IA: asistente de compra, try-on y analítica administrativa con evidencia reconciliada.',
-        'I implemented checkout contracts, reservations, payment validation and the three AI surfaces: shopping assistant, try-on and administrative analytics with reconciled evidence.',
+        'Diseñé el reparto entre App Hosting, BFF y Cloud Functions, los contratos de checkout, las reservas por variante y la validación de eventos de pago. En IA definí e implementé las tres superficies —asistente de compra, try-on y analítica administrativa— con cuenta de servicio dedicada, límites de uso y evidencia reconciliada en el backend.',
+        'I designed the split between App Hosting, the BFF and Cloud Functions, the checkout contracts, variant reservations and payment-event validation. For AI I defined and implemented the three surfaces —shopping assistant, try-on and administrative analytics— with a dedicated service account, usage limits and backend-reconciled evidence.',
       ),
       connected: c(
-        'Stripe y Aplazo confirman cobros. Gemini y Vertex interpretan; no confirman órdenes. La app puede abrir la tienda, pero el pago y el inventario se resuelven aquí.',
-        'Stripe and Aplazo confirm charges. Gemini and Vertex interpret; they do not confirm orders. The app can open the store, but payment and inventory are resolved here.',
+        'Stripe y Aplazo confirman cobros; Gemini y Vertex interpretan, pero no confirman órdenes. La identidad es la misma de la app oficial: la app puede abrir la tienda, pero el pago y el inventario se resuelven aquí.',
+        'Stripe and Aplazo confirm charges; Gemini and Vertex interpret but do not confirm orders. Identity is shared with the official app: the app can open the store, but payment and inventory are resolved here.',
       ),
     },
     requirements: [
@@ -383,24 +457,31 @@ export const studies: Study[] = [
         'La IA interpreta catálogo, try-on y analítica; el backend conserva evidencia y no deja que el modelo confirme un cobro.',
         'AI interprets catalog, try-on and analytics; the backend keeps evidence and does not let the model confirm a charge.',
       ),
+      c(
+        'Conciliar en segundo plano los pagos que se confirman tarde.',
+        'Reconcile late-confirmed payments in the background.',
+      ),
     ],
     stack: [
       'Next.js',
-      'React',
       'TypeScript',
+      'Cloud Functions',
+      'Firestore',
+      'Firebase App Hosting',
       'Node.js / Express',
-      'Firebase',
       'Stripe',
       'Aplazo',
       'Zod',
       'Gemini',
       'Vertex AI',
       'Firebase Storage',
+      'GitHub Actions',
+      'Sentry',
     ],
     links: [{ label: 'La Guarida', href: publicLinks.store }],
     architecture: c(
-      'El frontend solicita el checkout. La API calcula el precio y reserva inventario. Los eventos de pago validados llevan la orden a su siguiente estado; el stock se confirma o se libera según el resultado. Gemini y Vertex se conectan desde la API como un lado de interpretación, no como confirmación de cobro.',
-      'The frontend requests checkout. The API calculates pricing and reserves inventory. Validated payment events advance the order; stock is confirmed or released according to the outcome. Gemini and Vertex connect from the API as an interpretation side path, not as payment confirmation.',
+      'Storefront y panel admin corren en Firebase App Hosting; su BFF reenvía cada petición a la API en Cloud Functions con el token de Firebase. La API calcula el precio y reserva inventario en Firestore; los eventos de pago validados llevan la orden a su siguiente estado, el stock se confirma o se libera según el resultado y un job programado concilia los pagos que llegan tarde. Gemini y Vertex se conectan desde la API como un lado de interpretación, no como confirmación de cobro.',
+      'The storefront and admin panel run on Firebase App Hosting; their BFF forwards every request to the Cloud Functions API with the Firebase token. The API calculates pricing and reserves inventory in Firestore; validated payment events advance the order, stock is confirmed or released according to the outcome, and a scheduled job reconciles late payments. Gemini and Vertex connect from the API as an interpretation side path, not as payment confirmation.',
     ),
     nodes: [
       node(
@@ -408,44 +489,27 @@ export const studies: Study[] = [
         'Next.js',
         c('Catálogo + checkout', 'Catalog + checkout'),
         c(
-          'Interfaz de productos, variantes, carrito y opciones de entrega.',
-          'Products, variants, cart and delivery options.',
+          'Productos, variantes, carrito, entrega y panel admin en Firebase App Hosting; un BFF reenvía a la API con el token de sesión.',
+          'Products, variants, cart, delivery and admin panel on Firebase App Hosting; a BFF forwards to the API with the session token.',
         ),
-        22,
-        15,
       ),
       node(
         'api',
-        'Express API',
+        'Cloud Functions',
         c('Reglas de negocio', 'Business rules'),
         c(
-          'Valida entradas y construye el precio y los snapshots del checkout en servidor.',
-          'Validates inputs and builds checkout pricing and snapshots on the server.',
+          'API Express que valida entradas y construye en servidor el precio y los snapshots del checkout; los secretos se inyectan en tiempo de ejecución.',
+          'Express API that validates inputs and builds checkout pricing and snapshots on the server; secrets are injected at runtime.',
         ),
-        22,
-        50,
-      ),
-      node(
-        'pay',
-        'Stripe · Aplazo',
-        c('Pagos', 'Payments'),
-        c(
-          'Los proveedores envían eventos; el backend comprueba firma o validación del proveedor e importes.',
-          'Providers send events; the backend checks signatures or provider validation and amounts.',
-        ),
-        78,
-        50,
       ),
       node(
         'stock',
         'Inventory',
         c('Reservas por variante', 'Variant reservations'),
         c(
-          'Transacciones para reservar, confirmar, liberar y caducar existencias.',
-          'Transactions to reserve, confirm, release and expire stock.',
+          'Transacciones en Firestore para reservar, confirmar, liberar y caducar existencias.',
+          'Firestore transactions to reserve, confirm, release and expire stock.',
         ),
-        16,
-        85,
       ),
       node(
         'orders',
@@ -455,40 +519,71 @@ export const studies: Study[] = [
           'La orden conserva la relación con el pago y los artículos reservados.',
           'Orders retain their relationship to payment and reserved items.',
         ),
-        50,
-        85,
+      ),
+      node(
+        'pay',
+        'Stripe · Aplazo',
+        c('Pagos', 'Payments'),
+        c(
+          'Los proveedores envían eventos; el backend comprueba firma o validación del proveedor e importes.',
+          'Providers send events; the backend checks signatures or provider validation and amounts.',
+        ),
       ),
       node(
         'events',
         'Webhooks',
         c('Validación + reintentos', 'Validation + retries'),
         c(
-          'Comprueba importes e identifica eventos repetidos antes de aplicar su resultado.',
-          'Checks amounts and identifies repeated events before applying their result.',
+          'Comprueba importes e identifica eventos repetidos antes de aplicar su resultado; los pagos tardíos se concilian con un job programado.',
+          'Checks amounts and identifies repeated events before applying their result; late payments are reconciled by a scheduled job.',
         ),
-        84,
-        85,
       ),
       node(
         'ai',
         'Gemini · Vertex',
         c('IA aplicada', 'Applied AI'),
         c(
-          'Asistente de compra, try-on y analítica administrativa. El modelo interpreta; no confirma pagos ni altera inventario.',
-          'Shopping assistant, try-on and administrative analytics. The model interprets; it does not confirm payments or change inventory.',
+          'Asistente de compra, try-on y analítica administrativa. El modelo interpreta; no confirma pagos ni altera inventario. El try-on corre como job asíncrono con cuenta de servicio dedicada.',
+          'Shopping assistant, try-on and administrative analytics. The model interprets; it does not confirm payments or change inventory. Try-on runs as an async job with a dedicated service account.',
         ),
-        78,
-        15,
       ),
     ],
-    edges: [
-      ['web', 'api'],
-      ['api', 'pay'],
-      ['api', 'stock'],
-      ['api', 'orders'],
-      ['api', 'ai'],
-      ['pay', 'events'],
-      ['events', 'orders'],
+    flow: [
+      step('web', 'api', c('Pide el checkout con token', 'Requests checkout with a token')),
+      step('api', 'stock', c('Reserva la variante', 'Reserves the variant')),
+      step(
+        'api',
+        'orders',
+        c('Registra la orden con su snapshot', 'Records the order with its snapshot'),
+      ),
+      step(
+        'api',
+        'pay',
+        c(
+          'Crea el cobro con el importe del servidor',
+          'Creates the charge with the server amount',
+        ),
+      ),
+      step('pay', 'events', c('Envía el evento firmado', 'Sends the signed event')),
+      step(
+        'events',
+        'orders',
+        c(
+          'Valida el importe y avanza el estado',
+          'Validates the amount and advances the state',
+        ),
+      ),
+      step(
+        'events',
+        'stock',
+        c('Confirma o libera la reserva', 'Confirms or releases the reservation'),
+      ),
+      step(
+        'api',
+        'ai',
+        c('Pide interpretación de solo lectura', 'Asks for read-only interpretation'),
+        true,
+      ),
     ],
     decisions: [
       {
@@ -613,10 +708,18 @@ export const studies: Study[] = [
         'IA aplicada al comercio: asistente de compra, try-on con consentimiento, analítica administrativa con gráficas reconciliadas y decision intelligence de solo lectura.',
         'Applied AI for commerce: shopping assistant, consent-based try-on, administrative analytics with reconciled charts and read-only decision intelligence.',
       ),
+      c(
+        'Procesamiento de eventos de pago en segundo plano y conciliación programada de pagos de Aplazo.',
+        'Background payment-event processing and scheduled reconciliation of Aplazo payments.',
+      ),
+      c(
+        'Despliegue del backend con GitHub Actions en lotes con reintentos, secretos en Secret Manager y monitoreo con Sentry.',
+        'Backend deployment with GitHub Actions in batches with retries, secrets in Secret Manager and monitoring with Sentry.',
+      ),
     ],
     security: c(
-      'Validación Zod, autorización de operaciones y verificación de eventos de pago. Las pruebas existentes cubren concurrencia por última unidad, carrito atómico, webhook duplicado y caducidad de reservas.',
-      'Zod validation, operation authorization and payment event verification. Existing tests cover last-unit concurrency, atomic carts, duplicate webhooks and reservation expiry.',
+      'Validación Zod, autorización de operaciones y verificación de eventos de pago. En la nube: App Check, CSP y protección CSRF en el frontend; secretos fuera del código; cuenta de servicio dedicada para el try-on, URLs firmadas con caducidad y límites de uso en la IA. Las pruebas existentes cubren concurrencia por última unidad, carrito atómico, webhook duplicado y caducidad de reservas.',
+      'Zod validation, operation authorization and payment event verification. In the cloud: App Check, CSP and CSRF protection in the frontend; secrets kept out of the code; a dedicated service account for try-on, expiring signed URLs and usage limits on AI. Existing tests cover last-unit concurrency, atomic carts, duplicate webhooks and reservation expiry.',
     ),
     results: [
       c(
@@ -635,10 +738,14 @@ export const studies: Study[] = [
         'Las tres superficies de IA están implementadas; la evidencia del backend, no el modelo, determina KPIs, gráficas y bloques de decisión.',
         'The three AI surfaces are implemented; backend evidence, not the model, determines KPIs, charts and decision blocks.',
       ),
+      c(
+        'Backend con despliegue automatizado desde el repositorio y conciliación programada de pagos.',
+        'Backend with automated deployment from the repository and scheduled payment reconciliation.',
+      ),
     ],
     lessons: c(
-      'El checkout también incluye reintentos, esperas y cancelaciones. La misma disciplina aplica a la IA: el modelo interpreta, pero permisos, inventario, pagos y métricas siguen siendo responsabilidad de servicios verificables.',
-      'Checkout includes retries, delays and cancellations. The same discipline applies to AI: the model interprets, but permissions, inventory, payments and metrics remain the responsibility of verifiable services.',
+      'El checkout también incluye reintentos, esperas y cancelaciones, y la arquitectura debe asumirlos desde el diseño, no como parches. La misma disciplina aplica a la IA: el modelo interpreta, pero permisos, inventario, pagos y métricas siguen siendo responsabilidad de servicios verificables.',
+      'Checkout includes retries, delays and cancellations, and the architecture has to assume them by design, not as patches. The same discipline applies to AI: the model interprets, but permissions, inventory, payments and metrics remain the responsibility of verifiable services.',
     ),
   },
   {
@@ -656,26 +763,26 @@ export const studies: Study[] = [
       'Internal system · In production',
     ),
     period: c('Club León · Actualidad', 'Club León · Current'),
-    role: c('Desarrollo full stack', 'Full-stack development'),
+    role: clubLeonRole,
     summary: c(
-      'Punto de venta para la operación de concesiones: productos y combos, inventario, cortes por conteo y pedidos VIP.',
-      'Point of sale for concession operations: products and combos, inventory, count-based cash reconciliation and VIP orders.',
+      'Punto de venta para la operación de concesiones del estadio: productos y combos, inventario por jornada, cortes por conteo y pedidos VIP, con acceso por rol y backend propio en Cloud Functions.',
+      'Point of sale for stadium concession operations: products and combos, match-day inventory, count-based cash reconciliation and VIP orders, with role-based access and its own Cloud Functions backend.',
     ),
     context: c(
-      'Las concesiones necesitan registrar ventas y conciliar existencias por operación. Los pedidos VIP añaden un canal de compra conectado con el inventario del punto de venta.',
-      'Concessions need sales records and stock reconciliation per operation. VIP orders add a purchasing channel connected to point-of-sale inventory.',
+      'Vendedores, administradores de concesión y superadministradores operan el sistema en cada jornada de estadio. Necesitan registrar ventas, conciliar existencias y cerrar caja sin duplicar operaciones; los pedidos VIP añaden un canal de compra conectado con el inventario del punto de venta.',
+      'Sellers, concession admins and super admins operate the system on every stadium match day. They need to record sales, reconcile stock and close cash without duplicating operations; VIP orders add a purchasing channel connected to point-of-sale inventory.',
     ),
     problem: c(
-      'Un pedido online pagado no debe duplicar la venta ni confirmarse cuando su reserva dejó de ser válida.',
-      'A paid online order must not duplicate a sale or be confirmed after its reservation becomes invalid.',
+      'Cada rol debe ver y operar solo su concesión y sucursal, y un pedido online pagado no debe duplicar la venta ni confirmarse cuando su reserva dejó de ser válida.',
+      'Each role must see and operate only its own concession and branch, and a paid online order must not duplicate a sale or be confirmed after its reservation becomes invalid.',
     ),
     contribution: c(
-      'Interfaces Next.js/React, APIs Express y servicios Firebase para ventas, productos, inventario y cortes. Integración del módulo VIP con pago y estados de pedido.',
-      'Next.js/React interfaces, Express APIs and Firebase services for sales, products, inventory and reconciliation. VIP module integration with payment and order states.',
+      'Como Tech Lead defino la arquitectura del sistema: un proyecto cloud propio con base de datos Firestore dedicada, una API Express en Cloud Functions de segunda generación y un modelo de acceso por rol con alcance por concesión y sucursal. Dirigí la migración de los datos existentes a ese modelo, establecí la integración continua que compila cada cambio antes de desplegar y sigo implementando ventas, inventario, cortes y el módulo VIP.',
+      'As Tech Lead I define the system architecture: a dedicated cloud project with its own Firestore database, an Express API on second-generation Cloud Functions and a role-based access model scoped by concession and branch. I led the migration of existing data to that model, set up continuous integration that builds every change before deployment, and keep implementing sales, inventory, cash closing and the VIP module.',
     ),
     systems: c(
-      'POS web, API con roles, inventario, cortes y canal VIP.',
-      'POS web, role-based API, inventory, cash closing and VIP channel.',
+      'POS web, API en Cloud Functions con roles, inventario por jornada, cortes y canal VIP.',
+      'POS web, role-based Cloud Functions API, match-day inventory, cash closing and VIP channel.',
     ),
     scope: {
       product: c(
@@ -683,26 +790,26 @@ export const studies: Study[] = [
         'Internal concessions point of sale: sales, stock, cash closing and VIP orders.',
       ),
       team: c(
-        'El personal de concesiones opera el sistema. No presento este POS como el punto de venta Flask de 2024 ni como la tienda pública.',
-        'Concession staff operate the system. I do not present this POS as the 2024 Flask point of sale or as the public store.',
+        'Lidero la arquitectura y la dirección técnica; el personal de concesiones opera el sistema en cada jornada. No presento este POS como el punto de venta Flask de 2024 ni como la tienda pública.',
+        'I lead the architecture and technical direction; concession staff operate the system on each match day. I do not present this POS as the 2024 Flask point of sale or as the public store.',
       ),
       mine: c(
-        'Implementé la operación de ventas, productos, combos, inventario, cortes por conteo y el módulo VIP con estados de pedido.',
-        'I implemented sales, products, combos, inventory, count-based cash closing and the VIP module with order states.',
+        'Definí el modelo de roles —superadministrador, administrador de concesión y vendedor—, el alcance por concesión y sucursal y el registro de movimientos de inventario. Implementé ventas, productos, combos, inventario, cortes por conteo y el módulo VIP con estados de pedido.',
+        'I defined the role model —super admin, concession admin and seller—, the concession and branch scope and the inventory movement log. I implemented sales, products, combos, inventory, count-based cash closing and the VIP module with order states.',
       ),
       connected: c(
-        'Stripe confirma el cobro VIP. El inventario del POS es el que decide si el pedido puede continuar. La lealtad de la tienda no se atribuye a este sistema.',
-        'Stripe confirms the VIP charge. POS inventory decides whether the order can continue. Store loyalty is not attributed to this system.',
+        'Stripe confirma el cobro VIP, pero el inventario del POS decide si el pedido puede continuar. El POS vive en su propio proyecto cloud, separado de la tienda; la lealtad de la tienda no se atribuye a este sistema.',
+        'Stripe confirms the VIP charge, but POS inventory decides whether the order can continue. The POS lives in its own cloud project, separate from the store; store loyalty is not attributed to this system.',
       ),
     },
     requirements: [
       c(
-        'Separar acceso por rol y responsabilidad operativa.',
-        'Separate access by role and operational responsibility.',
+        'Acotar cada rol a su concesión y sucursal desde la API, nunca desde el cliente.',
+        'Scope each role to its concession and branch in the API, never in the client.',
       ),
       c(
-        'Relacionar ventas y movimientos de inventario.',
-        'Relate sales to inventory movements.',
+        'Registrar cada carga, ajuste y venta como movimiento de inventario.',
+        'Record every load, adjustment and sale as an inventory movement.',
       ),
       c(
         'Conciliar pagos VIP con reservas vigentes.',
@@ -711,17 +818,19 @@ export const studies: Study[] = [
     ],
     stack: [
       'Next.js',
-      'React',
       'TypeScript',
+      'Cloud Functions',
+      'Firestore',
       'Express',
-      'Firebase',
+      'Firebase Auth',
       'Zod',
       'Stripe',
+      'GitHub Actions',
     ],
     links: [],
     architecture: c(
-      'El operador trabaja en el POS; las APIs coordinan venta, inventario y corte. El canal VIP comparte disponibilidad y valida la reserva antes de confirmar el pedido.',
-      'Operators work in the POS; APIs coordinate sales, inventory and cash reconciliation. The VIP channel shares availability and validates reservations before confirming orders.',
+      'El operador trabaja en el POS web con su sesión de Firebase; la API en Cloud Functions valida rol y alcance antes de coordinar venta, inventario y corte sobre una base de datos Firestore dedicada. El canal VIP comparte disponibilidad y valida la reserva antes de confirmar el pedido.',
+      'Operators work in the POS web with their Firebase session; the Cloud Functions API validates role and scope before coordinating sales, inventory and cash closing on a dedicated Firestore database. The VIP channel shares availability and validates reservations before confirming orders.',
     ),
     nodes: [
       node(
@@ -732,41 +841,33 @@ export const studies: Study[] = [
           'Productos, combos y registro de ventas por concesión.',
           'Products, combos and sales recording per concession.',
         ),
-        50,
-        13,
-      ),
-      node(
-        'api',
-        'Express',
-        c('API + roles', 'API + roles'),
-        c(
-          'Validación y servicios de operación.',
-          'Validation and operational services.',
-        ),
-        26,
-        43,
       ),
       node(
         'vip',
         'VIP',
         c('Pedidos online', 'Online orders'),
         c(
-          'Pedido, reserva y pago vinculados con la operación del POS.',
-          'Orders, reservations and payments linked to POS operations.',
+          'Pedido, reserva y pago con Stripe vinculados con la operación del POS.',
+          'Order, reservation and Stripe payment linked to POS operations.',
         ),
-        74,
-        43,
+      ),
+      node(
+        'api',
+        'Cloud Functions',
+        c('API + roles', 'API + roles'),
+        c(
+          'API Express que valida entrada, rol y alcance por concesión y sucursal.',
+          'Express API that validates input, role and concession or branch scope.',
+        ),
       ),
       node(
         'stock',
         'Inventory',
         c('Existencias', 'Stock'),
         c(
-          'Disponibilidad y reservas por inventario.',
-          'Availability and reservations per inventory.',
+          'Inventario por jornada con movimientos de carga, ajuste y venta; disponibilidad y reservas.',
+          'Match-day inventory with load, adjustment and sale movements; availability and reservations.',
         ),
-        17,
-        77,
       ),
       node(
         'sales',
@@ -776,8 +877,6 @@ export const studies: Study[] = [
           'Registro de ventas y estados terminales para evitar duplicados.',
           'Sales records and terminal states to prevent duplicates.',
         ),
-        50,
-        77,
       ),
       node(
         'cash',
@@ -787,16 +886,45 @@ export const studies: Study[] = [
           'Conteo y conciliación de la operación.',
           'Operational counting and reconciliation.',
         ),
-        83,
-        77,
       ),
     ],
-    edges: [
-      ['pos', 'api'],
-      ['vip', 'api'],
-      ['api', 'stock'],
-      ['api', 'sales'],
-      ['sales', 'cash'],
+    flow: [
+      step(
+        'pos',
+        'api',
+        c(
+          'Registra la venta con su rol y alcance',
+          'Records the sale with its role and scope',
+        ),
+      ),
+      step(
+        'api',
+        'stock',
+        c('Descuenta y registra el movimiento', 'Deducts and logs the movement'),
+      ),
+      step(
+        'api',
+        'sales',
+        c('Guarda la venta en estado final', 'Stores the sale in a final state'),
+      ),
+      step(
+        'sales',
+        'cash',
+        c('Alimenta el corte por conteo', 'Feeds the count-based closing'),
+      ),
+      step(
+        'vip',
+        'api',
+        c('Llega el pedido pagado con Stripe', 'A paid Stripe order arrives'),
+      ),
+      step(
+        'api',
+        'stock',
+        c(
+          'Valida la reserva antes de despachar',
+          'Validates the reservation before dispatch',
+        ),
+      ),
     ],
     decisions: [
       {
@@ -809,8 +937,8 @@ export const studies: Study[] = [
           'Sales, stock and cash closing have different owners; a flat access model mixes permissions and states.',
         ),
         decision: c(
-          'Separar la operación en ventas, inventario y cortes, y restringir cada acción por rol validado en la API.',
-          'Separate operations into sales, inventory and cash closing, and restrict each action by a role validated in the API.',
+          'Separar la operación en ventas, inventario y cortes, y validar en la API el rol y el alcance por concesión y sucursal de cada acción.',
+          'Separate operations into sales, inventory and cash closing, and validate each action’s role and concession or branch scope in the API.',
         ),
         reason: c(
           'El corte y el inventario no deben depender de lo que una pantalla permita pulsar.',
@@ -851,6 +979,32 @@ export const studies: Study[] = [
           'The module relates payment, order and inventory before continuing dispatch.',
         ),
       },
+      {
+        title: c(
+          'Infraestructura propia para la operación del estadio.',
+          'Dedicated infrastructure for stadium operations.',
+        ),
+        problem: c(
+          'Compartir proyecto con la tienda mezclaría permisos, datos y despliegues de dos operaciones con ritmos distintos.',
+          'Sharing a project with the store would mix permissions, data and deployments of two operations with different rhythms.',
+        ),
+        decision: c(
+          'Desplegar el POS en su propio proyecto, con base de datos Firestore dedicada y una API de segunda generación; la CI compila cada cambio y solo despliega desde la rama principal.',
+          'Deploy the POS in its own project, with a dedicated Firestore database and a second-generation API; CI builds every change and deploys only from the main branch.',
+        ),
+        reason: c(
+          'Un despliegue o un fallo del POS no debe alcanzar al checkout de la tienda, y las reglas de acceso se diseñan para la operación de concesiones.',
+          'A POS deployment or failure should not reach the store’s checkout, and access rules are designed for concession operations.',
+        ),
+        tradeoff: c(
+          'Hay más configuración y credenciales que administrar, y compartir datos con otros sistemas exige integraciones explícitas.',
+          'There is more configuration and more credentials to manage, and sharing data with other systems requires explicit integrations.',
+        ),
+        outcome: c(
+          'Despliegues independientes y trazables: el endpoint de salud informa qué commit corre en producción.',
+          'Independent, traceable deployments: the health endpoint reports which commit runs in production.',
+        ),
+      },
     ],
     implementation: [
       c(
@@ -865,10 +1019,18 @@ export const studies: Study[] = [
         'Pedidos VIP con Stripe, reservas y estados explícitos.',
         'VIP orders with Stripe, reservations and explicit states.',
       ),
+      c(
+        'Modelo de roles por concesión y sucursal, con migración de los datos existentes.',
+        'Role model by concession and branch, with migration of existing data.',
+      ),
+      c(
+        'Integración continua: compilación en cada cambio y despliegue a Cloud Functions desde la rama principal.',
+        'Continuous integration: a build on every change and deployment to Cloud Functions from the main branch.',
+      ),
     ],
     security: c(
-      'Acceso por roles, validación de entrada y webhooks firmados. La finalización VIP comprueba estados terminales y disponibilidad antes de aplicar cambios.',
-      'Role-based access, input validation and signed webhooks. VIP finalization checks terminal states and availability before applying changes.',
+      'Acceso por roles con alcance por concesión y sucursal validado en la API, token de Firebase en cada petición, reglas de Firestore y Storage, validación de entrada y webhooks firmados. La finalización VIP comprueba estados terminales y disponibilidad antes de aplicar cambios.',
+      'Role-based access with concession and branch scope validated in the API, a Firebase token on every request, Firestore and Storage rules, input validation and signed webhooks. VIP finalization checks terminal states and availability before applying changes.',
     ),
     results: [
       c(
@@ -879,10 +1041,14 @@ export const studies: Study[] = [
         'Ventas, inventario, cortes y pedidos VIP forman parte del mismo flujo operativo.',
         'Sales, inventory, reconciliation and VIP orders belong to the same operational flow.',
       ),
+      c(
+        'Despliegues trazables: cada versión en producción se identifica por su commit.',
+        'Traceable deployments: every production version is identified by its commit.',
+      ),
     ],
     lessons: c(
-      'Una integración de pago también debe entender el cierre de inventario y la caducidad de reservas: son condiciones del negocio, no detalles de la pantalla.',
-      'A payment integration must also understand inventory closing and reservation expiry: these are business conditions, not screen details.',
+      'Una integración de pago también debe entender el cierre de inventario y la caducidad de reservas: son condiciones del negocio, no detalles de la pantalla. Y aislar la infraestructura importa tanto como el código: permisos, datos y despliegues propios evitan que un cambio en un sistema ponga en riesgo a otro.',
+      'A payment integration must also understand inventory closing and reservation expiry: these are business conditions, not screen details. Isolating infrastructure matters as much as the code: separate permissions, data and deployments keep a change in one system from putting another at risk.',
     ),
   },
   {
@@ -972,19 +1138,6 @@ export const studies: Study[] = [
           'Catálogo, carrito y administración de órdenes.',
           'Catalog, cart and order administration.',
         ),
-        26,
-        13,
-      ),
-      node(
-        'mobile',
-        'Kotlin',
-        c('Aplicación Android', 'Android app'),
-        c(
-          'Control de riego y consulta de información del dispositivo.',
-          'Irrigation control and device information.',
-        ),
-        74,
-        13,
       ),
       node(
         'api',
@@ -994,19 +1147,6 @@ export const studies: Study[] = [
           'API con JWT y persistencia mediante Entity Framework.',
           'JWT API and persistence through Entity Framework.',
         ),
-        26,
-        43,
-      ),
-      node(
-        'firebase',
-        'Firebase',
-        c('Datos móviles', 'Mobile data'),
-        c(
-          'Integración de telemetría y alertas para la aplicación.',
-          'Telemetry and alert integration for the application.',
-        ),
-        74,
-        43,
       ),
       node(
         'sql',
@@ -1016,8 +1156,24 @@ export const studies: Study[] = [
           'Persistencia relacional del sistema de comercio.',
           'Relational persistence for the commerce system.',
         ),
-        26,
-        77,
+      ),
+      node(
+        'mobile',
+        'Kotlin',
+        c('Aplicación Android', 'Android app'),
+        c(
+          'Control de riego y consulta de información del dispositivo.',
+          'Irrigation control and device information.',
+        ),
+      ),
+      node(
+        'firebase',
+        'Firebase',
+        c('Datos móviles', 'Mobile data'),
+        c(
+          'Integración de telemetría y alertas para la aplicación.',
+          'Telemetry and alert integration for the application.',
+        ),
       ),
       node(
         'iot',
@@ -1027,15 +1183,26 @@ export const studies: Study[] = [
           'Dispositivos de riego conectados con el recorrido móvil.',
           'Irrigation devices connected to the mobile journey.',
         ),
-        74,
-        77,
       ),
     ],
-    edges: [
-      ['web', 'api'],
-      ['api', 'sql'],
-      ['mobile', 'firebase'],
-      ['firebase', 'iot'],
+    flow: [
+      step(
+        'web',
+        'api',
+        c('Catálogo, carrito y órdenes con JWT', 'Catalog, cart and orders with JWT'),
+      ),
+      step(
+        'api',
+        'sql',
+        c('Persiste con Entity Framework', 'Persists with Entity Framework'),
+      ),
+      step('mobile', 'firebase', c('Envía el control de riego', 'Sends irrigation control')),
+      step('iot', 'firebase', c('Telemetría y alertas', 'Telemetry and alerts')),
+      step(
+        'firebase',
+        'mobile',
+        c('Muestra telemetría y alertas', 'Shows telemetry and alerts'),
+      ),
     ],
     decisions: [
       {

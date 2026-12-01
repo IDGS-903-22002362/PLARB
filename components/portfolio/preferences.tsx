@@ -96,12 +96,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
             locale
           ]
         : profile.name +
-          c(' — Ingeniero de software', ' — Software Engineer')[locale];
+          c(' — Tech Lead Full-Stack', ' — Full-Stack Tech Lead')[locale];
       const description =
         project?.summary[locale] ??
         c(
-          'Desarrollo web, móvil y backend. App oficial de Club León, La Guarida y POS de concesiones.',
-          'Web, mobile and backend development. Club León’s official app, La Guarida and concessions POS.',
+          'Tech Lead Full-Stack (Arquitectura & Cloud). App oficial de Club León, La Guarida y POS de concesiones: arquitectura, nube y desarrollo web, móvil y backend.',
+          'Full-Stack Tech Lead (Architecture & Cloud). Club León’s official app, La Guarida and concessions POS: architecture, cloud, and web, mobile and backend development.',
         )[locale];
       document.title = title;
       let meta = document.querySelector<HTMLMetaElement>(

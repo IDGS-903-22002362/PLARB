@@ -10,34 +10,34 @@ import { personSchema, siteOrigin } from '@/lib/metadata';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: `${profile.name} — Software Engineer`,
+  title: `${profile.name} — Tech Lead Full-Stack`,
   description:
-    'Luis Alberto Rosas Bocanegra. Software Engineer. App oficial de Club León, La Guarida —incluido el uso de IA acotada por el backend— y el POS de concesiones. React, Flutter, Node.js y Firebase.',
+    'Luis Alberto Rosas Bocanegra. Tech Lead Full-Stack (Arquitectura & Cloud) de la app oficial de Club León, La Guarida —incluido el uso de IA acotada por el backend— y el POS de concesiones. React, Flutter, Node.js, Firebase y Google Cloud.',
   robots: { index: false, follow: false },
   icons: { icon: '/favicon.svg' },
   alternates: { canonical: siteOrigin },
   openGraph: {
     type: 'website',
-    title: 'Luis Alberto Rosas — Software Engineer',
+    title: 'Luis Alberto Rosas — Tech Lead Full-Stack',
     description:
-      'App Club León, La Guarida y POS de concesiones. Desarrollo web, móvil y backend.',
+      'App Club León, La Guarida y POS de concesiones. Arquitectura, nube y desarrollo full-stack.',
     url: siteOrigin,
-    siteName: 'Luis Rosas · Software Engineer',
+    siteName: 'Luis Rosas · Tech Lead Full-Stack',
     locale: 'es_MX',
     images: [
       {
         url: '/social-preview.png',
         width: 1733,
         height: 907,
-        alt: 'Luis Alberto Rosas — Software Engineer. Web, Mobile, Cloud.',
+        alt: 'Luis Alberto Rosas — Tech Lead Full-Stack. Web, Mobile, Cloud.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Luis Alberto Rosas — Software Engineer',
+    title: 'Luis Alberto Rosas — Tech Lead Full-Stack',
     description:
-      'Desarrollo web, móvil y backend para productos en producción de Club León.',
+      'Arquitectura, nube y desarrollo full-stack para productos en producción de Club León.',
     images: ['/social-preview.png'],
   },
 };
@@ -65,7 +65,7 @@ export default function RootLayout({
               {
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
-                name: 'Luis Rosas — Software Engineer',
+                name: 'Luis Rosas — Tech Lead Full-Stack',
                 url: siteOrigin,
                 inLanguage: ['es', 'en'],
                 author: { '@id': `${siteOrigin}/#person` },

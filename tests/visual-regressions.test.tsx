@@ -83,7 +83,7 @@ describe('Responsive evidence and localization regressions', () => {
     await user.keyboard('{Escape}');
     expect(document.activeElement).toBe(trigger);
   });
-  it('switches editorial, architectural, sequence, category and metadata text together', async () => {
+  it('switches editorial, architectural, flow, category and metadata text together', async () => {
     const user = userEvent.setup();
     window.history.replaceState({}, '', '/projects/la-guarida');
     render(
@@ -91,12 +91,12 @@ describe('Responsive evidence and localization regressions', () => {
         <CaseStudy project={studies[1]} next={studies[2]} />
       </SiteShell>,
     );
-    expect(screen.getByText('DEL PRODUCTO A LA ARQUITECTURA')).toBeTruthy();
+    expect(screen.getByText('Reserva la variante')).toBeTruthy();
     expect(
       screen.getByRole('button', { name: /Inventario Reservas por variante/ }),
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
-    expect(screen.getByText('FROM PRODUCT TO ARCHITECTURE')).toBeTruthy();
+    expect(screen.getByText('Reserves the variant')).toBeTruthy();
     expect(
       screen.getByRole('button', { name: /Inventory Variant reservations/ }),
     ).toBeTruthy();
@@ -109,7 +109,7 @@ describe('Responsive evidence and localization regressions', () => {
     expect(document.documentElement.lang).toBe('en');
     await user.click(screen.getByRole('button', { name: 'Cambiar a español' }));
     expect(document.title).toContain('Caso de estudio');
-    expect(screen.getByText('DEL PRODUCTO A LA ARQUITECTURA')).toBeTruthy();
+    expect(screen.getByText('Reserva la variante')).toBeTruthy();
   });
   it('translates the not-found route in both directions', async () => {
     const user = userEvent.setup();

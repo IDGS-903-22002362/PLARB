@@ -63,17 +63,9 @@ function Navigation({ home }: { home: boolean }) {
     usePreferences();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
-  const initialSection =
-    typeof window !== 'undefined' && home
-      ? navigationSectionIds.includes(
-          window.location.hash.slice(
-            1,
-          ) as (typeof navigationSectionIds)[number],
-        )
-        ? window.location.hash.slice(1)
-        : 'proyectos'
-      : null;
-  const [active, setActive] = useState<string | null>(initialSection);
+  // Start unmarked on the server and on the hydrating client alike; the mount
+  // effect below picks the section from the hash or the scroll position.
+  const [active, setActive] = useState<string | null>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const prefix = home ? '' : '/';
@@ -283,12 +275,12 @@ function Navigation({ home }: { home: boolean }) {
           aria-label={`${profile.name}, ${t(c('inicio', 'home'))}`}
         >
           <span className="brand-symbol" aria-hidden="true">
-            lr
+            ✳︎
           </span>
           <span>
-            Luis Rosas
+            Beto® · Luis Rosas
             <span className="wordmark-role">
-              {t(uiCopy('SOFTWARE ENGINEER'))}
+              {t(uiCopy('FULL-STACK TECH LEAD'))}
             </span>
           </span>
         </a>
@@ -422,13 +414,13 @@ function Frame({ children, home }: { children: ReactNode; home: boolean }) {
       {children}
       <footer className="site-footer shell">
         <a className="footer-brand" href={home ? '#inicio' : '/'}>
-          Luis Rosas<span>© 2026</span>
+          Beto® · Luis Rosas ✳︎<span>© 2026</span>
         </a>
         <span>
           {t(
             c(
-              'Desarrollo web, móvil y backend.',
-              'Web, mobile and backend development.',
+              'Ingeniería de producto, interfaces en tiempo real y servicios en producción.',
+              'Product engineering, real-time interfaces and production services.',
             ),
           )}
         </span>

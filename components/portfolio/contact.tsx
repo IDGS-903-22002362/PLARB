@@ -19,14 +19,17 @@ export function Contact() {
         </span>
         <h2>
           {t(
-            c('Si el sistema tiene que cerrar.', 'If the system has to close.'),
+            c(
+              'Buen gusto confirmado. ¿Qué construimos?',
+              'Good taste confirmed. What are we building?',
+            ),
           )}
         </h2>
         <p>
           {t(
             c(
-              'Interfaces, servicios y datos que tienen que coincidir. Si eso es el problema, escríbeme.',
-              'Interfaces, services and data that have to agree. If that is the problem, write to me.',
+              'Interfaces en tiempo real, servicios transaccionales y datos que coinciden de extremo a extremo. Si ese es el reto, escríbeme directo.',
+              'Real-time interfaces, transactional services and data that agree end to end. If that is the challenge, write to me directly.',
             ),
           )}
         </p>

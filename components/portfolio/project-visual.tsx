@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
@@ -118,7 +119,7 @@ function MediaStage({
   direction: number;
   lightbox?: boolean;
 }) {
-  const { paused, t } = usePreferences();
+  const { paused } = usePreferences();
   const media = useRef<HTMLDivElement>(null);
   const portrait = item.width < item.height;
   useEffect(() => {
@@ -150,16 +151,6 @@ function MediaStage({
     <div
       className={`${lightbox ? 'lightbox-stage' : 'gallery-stage'} ${portrait ? 'portrait-stage' : 'landscape-stage'}`}
     >
-      {!lightbox && (
-        <span className="gallery-format">
-          {portrait
-            ? t(c('Pantalla móvil', 'Mobile screen'))
-            : t(c('Vista de escritorio', 'Desktop view'))}
-          <span>
-            {item.width} × {item.height}
-          </span>
-        </span>
-      )}
       <div
         className="gallery-media"
         ref={media}
@@ -289,12 +280,6 @@ export default function ProjectVisual({
             </div>
           ))}
         </div>
-        <figcaption>
-          <span>{t(c('Producto en pantalla', 'Product in focus'))}</span>
-          <span>
-            {items.length} {t(c('vistas', 'views'))}
-          </span>
-        </figcaption>
       </figure>
     );
   return (
@@ -302,13 +287,6 @@ export default function ProjectVisual({
       className={`project-gallery gallery-${kind}`}
       aria-label={t(c('Galería del proyecto', 'Project gallery'))}
     >
-      <div className="gallery-heading">
-        <span>{t(c('Dentro del producto', 'Inside the product'))}</span>
-        <span>
-          {String(selected + 1).padStart(2, '0')} /{' '}
-          {String(items.length).padStart(2, '0')}
-        </span>
-      </div>
       {!open ? (
         <MediaStage item={item} direction={selection.direction} />
       ) : (
@@ -322,6 +300,10 @@ export default function ProjectVisual({
           {t(item.caption)}
         </p>
         <div className="gallery-controls">
+          <span className="gallery-count">
+            {String(selected + 1).padStart(2, '0')} /{' '}
+            {String(items.length).padStart(2, '0')}
+          </span>
           {controls}
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger
@@ -377,16 +359,16 @@ export default function ProjectVisual({
         ref={thumbnails}
         aria-label={t(c('Seleccionar una vista', 'Select a view'))}
       >
-        {sections.map((group) => (
-          <div className="gallery-thumb-group" key={group.section}>
-            {sections.length > 1 && (
-              <span className="gallery-thumb-heading">
-                {group.section === 'admin'
-                  ? t(c('Administración', 'Admin'))
-                  : t(c('General', 'General'))}
-              </span>
-            )}
-            <div className="gallery-thumb-list">
+        <div className="gallery-thumb-list">
+          {sections.map((group) => (
+            <Fragment key={group.section}>
+              {sections.length > 1 && (
+                <span className="gallery-thumb-heading">
+                  {group.section === 'admin'
+                    ? t(c('Administración', 'Admin'))
+                    : t(c('General', 'General'))}
+                </span>
+              )}
               {group.entries.map(({ media, index }) => (
                 <button
                   type="button"
@@ -410,13 +392,13 @@ export default function ProjectVisual({
                   )}
                   <span>
                     {String(index + 1).padStart(2, '0')}
-                    {media.video ? ' / VIDEO' : ''}
+                    {media.video ? ' · VIDEO' : ''}
                   </span>
                 </button>
               ))}
-            </div>
-          </div>
-        ))}
+            </Fragment>
+          ))}
+        </div>
       </div>
     </section>
   );

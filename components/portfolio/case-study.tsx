@@ -1,4 +1,5 @@
 'use client';
+import { useId, useState } from 'react';
 import Link from 'next/link';
 import TransitionLink from './transition-link';
 import {
@@ -6,18 +7,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   ShieldCheck,
 } from 'lucide-react';
-import { c, type Copy, type Study } from '@/lib/projects';
+import { c, type Copy, type Decision, type Study } from '@/lib/projects';
 import { usePreferences } from './preferences';
 import { uiCopy } from '@/lib/ui-copy';
 import { ExternalLink } from './shell';
 import Architecture from './architecture';
 import ProjectVisual from './project-visual';
-import CommerceSequence from './commerce-sequence';
-import MobileSequence from './mobile-sequence';
 import { Contact } from './contact';
-import SystemReassembly from './system-reassembly';
 import ProjectAsciiBackground from './project-ascii-background';
 function Heading({
   index,
@@ -80,6 +79,73 @@ function LoyaltyNote() {
         )}
       </p>
     </aside>
+  );
+}
+/** Each decision shows its title and problem; the reasoning opens on demand. */
+function Decisions({ decisions }: { decisions: Decision[] }) {
+  const { t } = usePreferences();
+  const uid = useId();
+  const [open, setOpen] = useState<number[]>([0]);
+  const toggle = (index: number) =>
+    setOpen((current) =>
+      current.includes(index)
+        ? current.filter((entry) => entry !== index)
+        : [...current, index],
+    );
+  return (
+    <ol className="case-decisions">
+      {decisions.map((decision, index) => {
+        const expanded = open.includes(index);
+        const detail = `${uid}-decision-${index}`;
+        return (
+          <li
+            key={decision.title.en}
+            className={`case-decision ${expanded ? 'is-open' : ''}`}
+          >
+            <h3>
+              <button
+                type="button"
+                className="case-decision-toggle"
+                aria-expanded={expanded}
+                aria-controls={detail}
+                onClick={() => toggle(index)}
+              >
+                <span className="case-decision-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="case-decision-title">
+                  {t(decision.title)}
+                </span>
+                <ChevronDown
+                  className="case-decision-chevron"
+                  size={20}
+                  aria-hidden="true"
+                />
+              </button>
+            </h3>
+            <p className="case-decision-problem">{t(decision.problem)}</p>
+            <div className="case-decision-detail" id={detail} hidden={!expanded}>
+              <dl>
+                {[
+                  [c('Decisión', 'Decision'), decision.decision],
+                  [c('Por qué', 'Why'), decision.reason],
+                  [c('Compromiso', 'Trade-off'), decision.tradeoff],
+                ].map(([label, text]) => (
+                  <div key={label.en}>
+                    <dt>{t(label)}</dt>
+                    <dd>{t(text)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="case-decision-outcome">
+                <Check size={18} aria-hidden="true" />
+                {t(decision.outcome)}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 export default function CaseStudy({
@@ -208,12 +274,11 @@ export default function CaseStudy({
           <div className="scope-grid">
             {(
               [
-                [c('Producto', 'Product'), project.scope.product],
-                [c('Equipo y límites', 'Team and limits'), project.scope.team],
                 [
                   c('Mi implementación', 'My implementation'),
                   project.scope.mine,
                 ],
+                [c('Equipo y límites', 'Team and limits'), project.scope.team],
                 [
                   c('Sistemas conectados', 'Connected systems'),
                   project.scope.connected,
@@ -233,12 +298,7 @@ export default function CaseStudy({
             label="SYSTEM ARCHITECTURE"
             title={c('Cómo se conectan las piezas.', 'How the pieces connect.')}
           />
-          {project.kind === 'store' && <CommerceSequence />}
-          {project.kind === 'app' && <MobileSequence />}
-          <div className="case-architecture">
-            <Architecture project={project} />
-            <p>{t(project.architecture)}</p>
-          </div>
+          <Architecture project={project} />
           {project.kind === 'app' && <LoyaltyNote />}
         </section>
         <section className="case-section" id="decisiones">
@@ -250,38 +310,7 @@ export default function CaseStudy({
               'Concrete problems. Explicit decisions.',
             )}
           />
-          <div className="challenge-grid">
-            {project.decisions.map((decision, index) => (
-              <article className="challenge" key={decision.title.en}>
-                <div className="challenge-intro">
-                  <span className="eyebrow">
-                    {t(c('DECISIÓN DE INGENIERÍA', 'ENGINEERING DECISION'))} / 0
-                    {index + 1}
-                  </span>
-                  <h3>{t(decision.title)}</h3>
-                  <p>{t(decision.problem)}</p>
-                </div>
-                <div className="challenge-body">
-                  <dl>
-                    {[
-                      [c('Decisión', 'Decision'), decision.decision],
-                      [c('Por qué', 'Why'), decision.reason],
-                      [c('Compromiso', 'Trade-off'), decision.tradeoff],
-                    ].map(([label, text]) => (
-                      <div key={label.en}>
-                        <dt>{t(label)}</dt>
-                        <dd>{t(text)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="challenge-outcome">
-                    <Check size={18} />
-                    <p>{t(decision.outcome)}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <Decisions decisions={project.decisions} />
         </section>
         <section className="case-section" id="implementacion">
           <Heading
@@ -345,7 +374,6 @@ export default function CaseStudy({
         </TransitionLink>
       </div>
       <Contact />
-      <SystemReassembly />
     </main>
   );
 }

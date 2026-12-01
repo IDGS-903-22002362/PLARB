@@ -63,32 +63,20 @@
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(16px);
 }
-.case-study-page .case-architecture > p {
-  padding: 28px 32px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(16px);
-}
 .case-study-page .loyalty-section {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(16px);
 }
-.case-study-page .challenge {
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(16px);
-}
-.case-study-page .implementation-steps > div {
-  padding: 24px 26px;
+.case-study-page .implementation-steps {
+  padding: 26px 30px 30px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(16px);
 }
 .case-study-page .reliability {
   border-radius: 14px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--cyan);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(16px);
 }
@@ -165,61 +153,6 @@
   overflow: hidden;
   background: var(--surface);
 }
-.case-hero-visual .product-visual {
-  height: 560px;
-}
-.case-hero-visual .app-screens {
-  gap: 42px;
-  padding-block: 40px 55px;
-}
-.case-hero-visual .app-screens img {
-  max-width: 235px;
-  width: 24%;
-}
-.case-hero-visual .app-screens img:nth-child(3) {
-  transform: rotateY(10deg) rotateZ(9deg) translateY(-10px);
-}
-.case-hero-visual .store-visual {
-  height: 580px;
-}
-.case-hero-visual .browser-device {
-  max-width: 780px;
-}
-.case-hero-visual .store-campaign {
-  height: 350px;
-}
-.case-hero-visual .store-layer {
-  max-width: 800px;
-  left: 19%;
-  right: 10%;
-  bottom: 80px;
-}
-.case-hero-visual .layer-two {
-  left: 21%;
-  bottom: 56px;
-}
-.case-hero-visual .pos-visual {
-  padding-inline: 12%;
-  height: 400px;
-}
-.case-hero-visual .operation-route {
-  gap: 100px;
-}
-.case-hero-visual .operation-main {
-  width: 140px;
-  height: 110px;
-}
-.case-hero-visual .operation-receipt {
-  max-width: 540px;
-}
-.case-hero-visual .iot-visual {
-  height: 400px;
-  padding-top: 38px;
-}
-.case-hero-visual .iot-orbit {
-  height: 280px;
-  max-width: 450px;
-}
 .case-toc {
   display: flex;
   gap: 25px;
@@ -266,7 +199,7 @@
 }
 .scope-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin: 42px 0 0 270px;
 }
@@ -306,81 +239,141 @@
   color: var(--cyan);
   margin-top: 3px;
 }
-.case-architecture {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 55px;
-  align-items: center;
-}
-.case-architecture > p {
-  line-height: 1.8;
-}
-.case-architecture .graph-surface {
-  height: 390px;
-}
-.challenge-grid {
-  display: grid;
-  gap: 28px;
-}
-.challenge {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface);
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-}
-.challenge-intro {
-  padding: 35px;
-  background: var(--raised);
-}
-.challenge-intro .eyebrow {
-  font-size: 10px;
-  color: var(--blue);
-}
-.challenge h3 {
-  font-size: 30px;
-  margin-top: 18px;
-}
-.challenge-intro > p {
-  font-size: 16px;
-  margin-top: 23px;
-  line-height: 1.8;
-}
-.challenge-body {
-  padding: 32px 36px;
-}
-.challenge-body dl {
+/* Decisions: title and problem stay visible; the reasoning opens on demand. */
+.case-decisions {
+  list-style: none;
   margin: 0;
+  padding: 0;
   display: grid;
-  gap: 22px;
-}
-.challenge-body dt {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--blue);
-  margin-bottom: 6px;
-}
-.challenge-body dd {
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--muted);
-  margin: 0;
-}
-.challenge-outcome {
-  margin-top: 25px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  display: flex;
   gap: 12px;
 }
-.challenge-outcome svg {
-  color: var(--cyan);
-  margin-top: 5px;
+.case-decision {
+  --decision-indent: 40px;
+  padding: 4px 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  transition: border-color 0.2s var(--ease);
 }
-.challenge-outcome p {
-  font-size: 15px;
+.case-decision.is-open {
+  border-color: color-mix(in srgb, var(--blue) 40%, var(--line));
+}
+.case-decision h3 {
+  margin: 0;
+  font-size: inherit;
+}
+.case-decision-toggle {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0 8px;
+  border: 0;
+  background: none;
   color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.case-decision-number {
+  flex: none;
+  width: 24px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+.case-decision-title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.9vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.case-decision-chevron {
+  flex: none;
+  align-self: center;
+  color: var(--subtle);
+  transition:
+    rotate 0.25s var(--ease),
+    color 0.2s var(--ease);
+}
+.case-decision-toggle:hover .case-decision-chevron,
+.case-decision.is-open .case-decision-chevron {
+  color: var(--blue);
+}
+.case-decision.is-open .case-decision-chevron {
+  rotate: 180deg;
+}
+.case-decision-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.case-decision-problem {
+  margin-left: var(--decision-indent);
+  max-width: 75ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.case-decision-detail {
+  margin: 20px 0 0 var(--decision-indent);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+:root[data-motion='playing'] .case-decision-detail:not([hidden]) {
+  animation: decision-open 0.28s var(--ease) both;
+}
+@keyframes decision-open {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+.case-decision-detail dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 36px;
+}
+.case-decision-detail dt {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.case-decision-detail dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.case-decision-outcome {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.case-decision-outcome svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--blue);
+}
+@media (max-width: 860px) {
+  .case-decision {
+    --decision-indent: 0px;
+    padding: 2px 20px 18px;
+  }
+  .case-decision-detail dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 }
 .implementation-steps {
   display: grid;
@@ -404,8 +397,10 @@
 .reliability {
   margin-top: 40px;
   padding: 30px 34px;
-  border-left: 2px solid var(--cyan);
   background: var(--surface);
+}
+.reliability h3 svg {
+  color: var(--blue);
 }
 .reliability h3 {
   font-size: 19px;
@@ -465,55 +460,6 @@
 .next-project:hover > svg {
   transform: translateX(8px);
 }
-.commerce-sequence {
-  padding-block: 55px 20px;
-}
-.commerce-stages {
-  position: relative;
-  height: 360px;
-  perspective: 1000px;
-  isolation: isolate;
-  max-width: 900px;
-  margin: 20px auto 0;
-  --separation: 0;
-}
-.commerce-plane {
-  position: absolute;
-  width: 64%;
-  height: 115px;
-  left: 18%;
-  top: calc(45px + var(--layer)*40px);
-  background: var(--raised);
-  border: 1px solid var(--line);
-  border-bottom-color: var(--blue);
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 23px 30px;
-  transform: rotateX(calc(50deg - var(--separation)*40deg))
-    rotateZ(calc(-12deg + var(--separation)*12deg))
-    translateY(calc(var(--layer)*var(--separation)*5px));
-  z-index: calc(10 - var(--layer));
-  box-shadow: 0 15px 30px #0002;
-}
-.commerce-plane > span {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
-.commerce-plane > small {
-  font-size: 11px;
-  color: var(--muted);
-}
-.commerce-plane:first-child {
-  background: var(--soft-blue);
-}
-.commerce-caption {
-  font-size: 13px;
-  text-align: center;
-  color: var(--muted);
-  margin-top: 15px;
-}
 .loyalty-section {
   background: var(--surface);
   padding: 35px;
@@ -564,24 +510,272 @@
 .not-found-title ~ .button {
   margin-top: 30px;
 }
-.commerce-stages {
-  height: 435px;
-  --separation: 1;
+/* System flow: a lifeline under every component, one numbered row per step.
+   Columns come from --columns; each step spans --start to --end. */
+.system-flow {
+  margin: 0;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(16px);
 }
-.commerce-plane {
-  height: calc(90px - var(--separation)*18px);
-  top: calc(20px + var(--layer)* (32px + var(--separation)*43px));
-  transform: rotateX(calc(50deg - var(--separation)*50deg))
-    rotateZ(calc(-12deg + var(--separation)*12deg));
+.flow-intro {
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
 }
-.commerce-stages:before {
+.flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+.flow-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.flow-legend span::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--blue);
+}
+.flow-legend .flow-legend-side::before {
+  background: repeating-linear-gradient(
+    to right,
+    var(--subtle) 0 5px,
+    transparent 5px 9px
+  );
+}
+.flow-diagram {
+  margin-top: 24px;
+}
+.flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.flow-node {
+  margin-inline: 5px;
+  min-height: 76px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.flow-node strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.flow-node span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.flow-node:hover {
+  border-color: color-mix(in srgb, var(--blue) 50%, var(--line));
+}
+.flow-node[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 16%, var(--raised));
+}
+.flow-node:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.flow-steps {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 4px;
+  background-image: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    var(--line) calc(50% - 0.5px),
+    var(--line) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  background-size: calc(100% / var(--columns)) 100%;
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  row-gap: 7px;
+  padding-block: 9px;
+  transition: opacity 0.2s var(--ease);
+}
+.system-flow.has-selection .flow-step:not(.is-involved) {
+  opacity: 0.28;
+}
+.flow-route {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.flow-label {
+  grid-row: 1;
+  grid-column: var(--start) / var(--end);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+}
+.flow-number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.flow-arrow {
+  grid-row: 2;
+  grid-column: var(--start) / var(--end);
+  position: relative;
+  height: 2px;
+  margin-inline: calc(100% / var(--span) / 2);
+  color: var(--blue);
+  background: currentColor;
+}
+.flow-arrow::before {
   content: '';
   position: absolute;
-  left: 50%;
-  top: 35px;
-  bottom: 35px;
-  width: 1px;
-  background: var(--blue);
-  opacity: var(--separation);
-  z-index: -1;
+  top: 50%;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  translate: 0 -50%;
+}
+.flow-arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -2px;
+  border-block: 5px solid transparent;
+  border-left: 9px solid currentColor;
+  translate: 0 -50%;
+}
+.is-reverse .flow-arrow::before {
+  left: auto;
+  right: -4px;
+}
+.is-reverse .flow-arrow::after {
+  right: auto;
+  left: -2px;
+  border-left: 0;
+  border-right: 9px solid currentColor;
+}
+.is-side .flow-arrow {
+  color: var(--subtle);
+  background: repeating-linear-gradient(
+    to right,
+    currentColor 0 6px,
+    transparent 6px 11px
+  );
+}
+.is-side .flow-label {
+  color: var(--muted);
+}
+.is-side .flow-number {
+  background: transparent;
+  border: 1px solid var(--subtle);
+  color: var(--muted);
+}
+.flow-detail {
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  min-height: 76px;
+}
+.flow-detail strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.flow-detail p {
+  margin-top: 6px;
+  max-width: 80ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.flow-detail .flow-hint {
+  margin-top: 0;
+  color: var(--subtle);
+}
+@media (max-width: 860px) {
+  .flow-nodes {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 8px;
+  }
+  .flow-node {
+    margin-inline: 0;
+    min-height: 64px;
+  }
+  .flow-steps {
+    background: none;
+    padding-top: 14px;
+  }
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .flow-route {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .flow-label {
+    justify-content: flex-start;
+    padding-inline: 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  .flow-arrow {
+    display: none;
+  }
 }

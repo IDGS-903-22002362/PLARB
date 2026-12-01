@@ -1,75 +1,118 @@
 'use client';
-import { useState, useId } from 'react';
-import { Box, ArrowUpRight } from 'lucide-react';
+import { useId, useState, type CSSProperties } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { c, type Study } from '@/lib/projects';
 import { usePreferences } from './preferences';
 import { uiCopy } from '@/lib/ui-copy';
+
+/**
+ * System flow: one column per component and one row per numbered step, read
+ * top to bottom. Selecting a component explains its role and isolates its
+ * steps; below 860px the steps become a plain ordered list.
+ */
 export default function Architecture({ project }: { project: Study }) {
   const { t } = usePreferences();
-  const [active, setActive] = useState(project.nodes[0].id);
   const uid = useId();
-  const selected = project.nodes.find((node) => node.id === active)!;
-  const related = new Set([
-    active,
-    ...project.edges.filter((edge) => edge.includes(active)).flat(),
-  ]);
+  const [active, setActive] = useState<string | null>(null);
+  const column = (id: string) =>
+    project.nodes.findIndex((node) => node.id === id);
+  const name = (id: string) =>
+    t(uiCopy(project.nodes[column(id)].title));
+  const selected = project.nodes.find((node) => node.id === active);
   return (
-    <div className="architecture">
-      <div className="diagram-top">
-        <span className="eyebrow">
-          {t(c('MAPA DEL SISTEMA', 'SYSTEM MAP'))} / {project.number}
+    <figure
+      className={`system-flow ${active ? 'has-selection' : ''}`}
+      style={{ '--columns': project.nodes.length } as CSSProperties}
+    >
+      <figcaption className="flow-intro">{t(project.architecture)}</figcaption>
+      <div className="flow-legend" aria-hidden="true">
+        <span className="flow-legend-main">
+          {t(c('Flujo principal', 'Main flow'))}
         </span>
-        <span>
-          {t(c('Explora los componentes', 'Explore the components'))}
-          <ArrowUpRight size={15} />
+        <span className="flow-legend-side">
+          {t(c('En segundo plano o de solo lectura', 'Background or read-only'))}
         </span>
       </div>
-      <div
-        className={`graph-surface ${project.nodes.length > 6 ? 'graph-dense' : ''}`}
-      >
-        <svg
-          className="graph-edges"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          {project.edges.map(([from, to]) => {
-            const a = project.nodes.find((n) => n.id === from)!;
-            const b = project.nodes.find((n) => n.id === to)!;
+      <div className="flow-diagram">
+        <div className="flow-nodes">
+          {project.nodes.map((node) => (
+            <button
+              key={node.id}
+              type="button"
+              className="flow-node"
+              aria-pressed={node.id === active}
+              aria-controls={`${uid}-detail`}
+              aria-label={`${t(uiCopy(node.title))} ${t(node.label)}`}
+              onClick={() =>
+                setActive((current) => (current === node.id ? null : node.id))
+              }
+            >
+              <strong>{t(uiCopy(node.title))}</strong>
+              <span>{t(node.label)}</span>
+            </button>
+          ))}
+        </div>
+        <ol className="flow-steps">
+          {project.flow.map((step, index) => {
+            const from = column(step.from);
+            const to = column(step.to);
+            const start = Math.min(from, to);
+            const end = Math.max(from, to);
+            const involved = step.from === active || step.to === active;
             return (
-              <path
-                key={`${from}-${to}`}
-                className={from === active || to === active ? 'active' : ''}
-                d={`M ${a.x} ${a.y} V ${(a.y + b.y) / 2} H ${b.x} V ${b.y}`}
-              />
+              <li
+                key={`${step.from}-${step.to}-${index}`}
+                className={[
+                  'flow-step',
+                  to < from ? 'is-reverse' : '',
+                  step.side ? 'is-side' : '',
+                  involved ? 'is-involved' : '',
+                ].join(' ')}
+                style={
+                  {
+                    '--start': start + 1,
+                    '--end': end + 2,
+                    '--span': end - start + 1,
+                  } as CSSProperties
+                }
+              >
+                <span className="flow-route">
+                  {name(step.from)}
+                  <ArrowRight size={13} aria-hidden="true" />
+                  <span className="sr-only">{t(c(' hacia ', ' to '))}</span>
+                  {name(step.to)}
+                </span>
+                <span className="flow-label">
+                  <span className="flow-number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  {t(step.label)}
+                </span>
+                <span className="flow-arrow" aria-hidden="true" />
+              </li>
             );
           })}
-        </svg>
-        {project.nodes.map((node) => (
-          <button
-            key={node.id}
-            className={`graph-node ${node.id === active ? 'active' : ''} ${related.has(node.id) ? 'connected' : ''}`}
-            style={{ left: `${node.x}%`, top: `${node.y}%` }}
-            aria-pressed={node.id === active}
-            aria-controls={`${uid}-detail`}
-            aria-label={`${t(uiCopy(node.title))} ${t(node.label)}`}
-            onMouseEnter={() => setActive(node.id)}
-            onFocus={() => setActive(node.id)}
-            onClick={() => setActive(node.id)}
-          >
-            <Box size={18} aria-hidden="true" />
-            <strong>{t(uiCopy(node.title))}</strong>
-            <span>{t(node.label)}</span>
-          </button>
-        ))}
+        </ol>
       </div>
-      <div className="graph-detail" id={`${uid}-detail`} aria-live="polite">
-        <span className="node-indicator" />
-        <div>
-          <strong>{t(uiCopy(selected.title))}</strong>
-          <p>{t(selected.detail)}</p>
-        </div>
+      <div className="flow-detail" id={`${uid}-detail`} aria-live="polite">
+        {selected ? (
+          <>
+            <strong>
+              {t(uiCopy(selected.title))} · {t(selected.label)}
+            </strong>
+            <p>{t(selected.detail)}</p>
+          </>
+        ) : (
+          <p className="flow-hint">
+            {t(
+              c(
+                'Elige un componente para ver qué hace y resaltar sus pasos.',
+                'Pick a component to see what it does and highlight its steps.',
+              ),
+            )}
+          </p>
+        )}
       </div>
-    </div>
+    </figure>
   );
 }

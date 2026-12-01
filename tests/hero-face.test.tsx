@@ -132,9 +132,9 @@ describe('Interactive hero face', () => {
     expect(figure.dataset.expression).toBe('surprised');
     await user.click(face);
     expect(figure.dataset.expression).toBe('happy');
-    expect(screen.getByRole('status').textContent).toBe(
-      'Qué gusto verte por aquí.',
-    );
+    expect(figure.querySelector('.face-intro')).toBeNull();
+    expect(figure.querySelector('.face-touch')).toBeNull();
+    expect(figure.querySelector('figcaption')).toBeNull();
   });
 
   it('bounds cursor tracking and releases RAF, timers and audio on unmount', async () => {
@@ -255,13 +255,15 @@ describe('Interactive hero face', () => {
     expect(figure.dataset.expression).toBe('rest');
   });
 
-  it('localizes the interaction and caption', () => {
+  it('localizes the interaction label without extra chrome', () => {
     localStorage.setItem('portfolio-locale', 'en');
-    const { face } = renderFace();
+    const { face, figure } = renderFace();
     expect(face.getAttribute('aria-label')).toBe(
       'Interactive face: change expression',
     );
-    expect(screen.getByText('A little code. A lot of curiosity.')).toBeTruthy();
+    expect(figure.querySelector('.face-intro')).toBeNull();
+    expect(figure.querySelector('.face-touch')).toBeNull();
+    expect(figure.querySelector('figcaption')).toBeNull();
   });
 });
 

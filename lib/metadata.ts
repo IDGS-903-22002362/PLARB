@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { profile } from './portfolio-data';
-import type { Study } from './projects';
+import { clubLeonRole, type Study } from './projects';
 // Intentionally local. Configure a real origin only when deployment is requested.
 export const siteOrigin = 'http://localhost:4317';
 export function projectOgImage(project: Study) {
@@ -42,7 +42,7 @@ export const personSchema = {
   '@type': 'Person',
   '@id': `${siteOrigin}/#person`,
   name: profile.name,
-  jobTitle: 'Software Engineer',
+  jobTitle: clubLeonRole.es,
   url: siteOrigin,
   email: profile.email,
   alumniOf: {

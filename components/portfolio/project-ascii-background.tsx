@@ -25,13 +25,13 @@ export default function ProjectAsciiBackground({
 
   const text = useMemo(() => {
     if (!project) {
-      return 'LUIS ROSAS · SOFTWARE ENGINEER · CLUB LEÓN FC · LA GUARIDA · POS CONCESIONES · COMMERCE & IOT · FULL STACK · REACT · NEXT.JS · TYPESCRIPT · FLUTTER · DART · FIREBASE · NODE.JS · EXPRESS · SYSTEM ARCHITECTURE · IDEMPOTENT TRANSACTIONS · INVENTORY RESERVATIONS · APPLIED AI · ';
+      return 'BETO® ✳︎ · LUIS ROSAS · FULL-STACK TECH LEAD · ARCHITECTURE & CLOUD · CLUB LEÓN FC ·LA GUARIDA · POS CONCESIONES · COMMERCE & IOT · FULL STACK · REACT · NEXT.JS · TYPESCRIPT · FLUTTER · DART · FIREBASE · NODE.JS · EXPRESS · SYSTEM ARCHITECTURE · IDEMPOTENT TRANSACTIONS · INVENTORY RESERVATIONS · APPLIED AI · ';
     }
     const stack = project.stack.join(' · ').toUpperCase();
     const title = project.title.toUpperCase();
     const category = project.category.toUpperCase();
     const summary = `${project.summary.es} ${project.summary.en}`.toUpperCase();
-    return `${title} · ${category} · ${stack} · ${summary} · LUIS ROSAS · INGENIERO DE SOFTWARE · ${project.architecture.es.toUpperCase()} · `;
+    return `${title} · ${category} · ${stack} · ${summary} · BETO® ✳︎ · LUIS ROSAS · TECH LEAD FULL-STACK (ARQUITECTURA & CLOUD) · ${project.architecture.es.toUpperCase()} · `;
   }, [project]);
 
   return (
@@ -42,10 +42,10 @@ export default function ProjectAsciiBackground({
       <AsciiRipple
         ref={rippleRef}
         text={text}
-        textColor={isDark ? '#475569' : '#94a3b8'}
-        rippleColor={isDark ? '#38bdf8' : '#0284c7'}
-        troughColor={isDark ? '#818cf8' : '#6366f1'}
-        textOpacity={isDark ? 0.16 : 0.2}
+        textColor={isDark ? '#7a2838' : '#b8707e'}
+        rippleColor={isDark ? '#ff5961' : '#d40032'}
+        troughColor={isDark ? '#f01845' : '#8b001b'}
+        textOpacity={isDark ? 0.18 : 0.2}
         fontSize={15}
         lineHeight={1.25}
         speed={0.65}

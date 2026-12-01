@@ -2,7 +2,7 @@ import { c, type Copy } from './projects';
 
 /** Shared editorial labels; product names and technology names remain unchanged. */
 const labels: Record<string, Copy> = {
-  'SOFTWARE ENGINEER': c('INGENIERO DE SOFTWARE', 'SOFTWARE ENGINEER'),
+  'FULL-STACK TECH LEAD': c('TECH LEAD FULL-STACK', 'FULL-STACK TECH LEAD'),
   'MOBILE / NATIVE INTEGRATIONS': c(
     'MÓVIL / INTEGRACIONES NATIVAS',
     'MOBILE / NATIVE INTEGRATIONS',
@@ -50,18 +50,6 @@ const labels: Record<string, Copy> = {
   INTERFACE: c('INTERFAZ', 'INTERFACE'),
   SERVICES: c('SERVICIOS', 'SERVICES'),
   DATA: c('DATOS', 'DATA'),
-  APP: c('APP', 'APP'),
-  STATE: c('ESTADO', 'STATE'),
-  NATIVE: c('NATIVO', 'NATIVE'),
-  NOTIFY: c('AVISOS', 'NOTIFY'),
-  'Providers / cache': c('Providers / caché', 'Providers / cache'),
-  Destinations: c('Destinos', 'Destinations'),
-  PAYMENTS: c('PAGOS', 'PAYMENTS'),
-  ORDERS: c('PEDIDOS', 'ORDERS'),
-  INVENTORY: c('INVENTARIO', 'INVENTORY'),
-  'State transitions': c('Transiciones de estado', 'State transitions'),
-  Reservations: c('Reservas', 'Reservations'),
-  'Full stack / Mobile': c('Full stack / Móvil', 'Full stack / Mobile'),
   'POS · Concesiones': c('POS · Concesiones', 'POS · Concessions'),
 };
 export function uiCopy(label: string): Copy {

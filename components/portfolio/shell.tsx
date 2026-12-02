@@ -19,6 +19,7 @@ import { uiCopy } from '@/lib/ui-copy';
 import { PreferencesProvider, usePreferences } from './preferences';
 import { usePortfolioMotion } from './portfolio-motion';
 import { BrandLogo } from './tech-stack';
+import { SocialLinks } from './social-links';
 export function CVLink({
   className = 'button secondary',
 }: {
@@ -71,10 +72,10 @@ export function ProductLinks({ links }: { links: Study['links'] }) {
   );
 }
 const navigationSectionIds = [
+  'perfil',
   'proyectos',
   'experiencia',
-  'ingenieria',
-  'sobre-mi',
+  'propuestas',
   'contacto',
 ] as const;
 function Navigation({ home }: { home: boolean }) {
@@ -90,6 +91,11 @@ function Navigation({ home }: { home: boolean }) {
   const prefix = home ? '' : '/';
   const links = [
     {
+      id: 'perfil',
+      href: `${prefix}#perfil`,
+      label: c('Perfil', 'Profile'),
+    },
+    {
       id: 'proyectos',
       href: `${prefix}#proyectos`,
       label: c('Proyectos', 'Work'),
@@ -100,14 +106,9 @@ function Navigation({ home }: { home: boolean }) {
       label: c('Experiencia', 'Experience'),
     },
     {
-      id: 'ingenieria',
-      href: `${prefix}#ingenieria`,
-      label: c('Ingeniería', 'Engineering'),
-    },
-    {
-      id: 'sobre-mi',
-      href: `${prefix}#sobre-mi`,
-      label: c('Sobre mí', 'About'),
+      id: 'propuestas',
+      href: `${prefix}#propuestas`,
+      label: c('Propuestas', 'Proposals'),
     },
     {
       id: 'contacto',
@@ -165,7 +166,7 @@ function Navigation({ home }: { home: boolean }) {
       if (section) {
         setActiveSection(section);
       } else if (window.scrollY <= 28) {
-        setActiveSection('proyectos');
+        setActiveSection(navigationSectionIds[0]);
       } else {
         syncFromScroll();
       }
@@ -321,6 +322,7 @@ function Navigation({ home }: { home: boolean }) {
           ))}
         </nav>
         <div className="header-controls">
+          <SocialLinks variant="header" />
           <button
             className="locale-control"
             onClick={() => setLocale(locale === 'es' ? 'en' : 'es')}
@@ -413,6 +415,7 @@ function Navigation({ home }: { home: boolean }) {
                 <ArrowUpRight size={19} />
               </a>
             ))}
+            <SocialLinks variant="footer" />
           </nav>
         </div>
       )}
@@ -438,11 +441,12 @@ function Frame({ children, home }: { children: ReactNode; home: boolean }) {
         <span>
           {t(
             c(
-              'Ingeniería de producto, interfaces en tiempo real y servicios en producción.',
-              'Product engineering, real-time interfaces and production services.',
+              'Software para personas: apps, comercio en línea y operación en producción.',
+              'Software for people: apps, e-commerce and operations in production.',
             ),
           )}
         </span>
+        <SocialLinks variant="footer" />
         <a href="#inicio">
           {t(c('Volver arriba', 'Back to top'))}
           <ArrowDown size={16} className="rotate-arrow" />

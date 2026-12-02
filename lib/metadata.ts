@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { profile } from './portfolio-data';
+import { profile, visibleSocialLinks } from './portfolio-data';
 import { clubLeonRole, type Study } from './projects';
 // Intentionally local. Configure a real origin only when deployment is requested.
 export const siteOrigin = 'http://localhost:4317';
@@ -50,6 +50,9 @@ export const personSchema = {
     name: 'Universidad Tecnológica de León',
   },
   knowsLanguage: ['es', 'en', 'fr'],
+  ...(visibleSocialLinks.length
+    ? { sameAs: visibleSocialLinks.map((link) => link.href) }
+    : {}),
 };
 export function studySchema(project: Study) {
   return {

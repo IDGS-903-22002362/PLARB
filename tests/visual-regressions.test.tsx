@@ -170,7 +170,7 @@ describe('Responsive evidence and localization regressions', () => {
       name: 'Navegación móvil',
     });
     expect(document.activeElement).toBe(
-      within(navigation).getByRole('link', { name: 'Proyectos' }),
+      within(navigation).getByRole('link', { name: 'Perfil' }),
     );
     const last = within(navigation).getByRole('link', { name: 'Contacto' });
     act(() => last.focus());

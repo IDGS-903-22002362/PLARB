@@ -86,8 +86,15 @@ describe('Case studies', () => {
         ).toBeTruthy();
       expect(sections[1].textContent).toContain(project.challenges[0].es);
       expect(sections[2].textContent).toContain(project.features[0].es);
-      for (const result of project.results)
-        expect(sections[3].textContent).toContain(result.es);
+      for (const outcome of project.outcomes) {
+        expect(sections[3].textContent).toContain(outcome.title.es);
+        expect(sections[3].textContent).toContain(outcome.detail.es);
+      }
+      for (const benefit of project.benefits)
+        for (const item of benefit.items)
+          expect(sections[3].textContent).toContain(item.es);
+      for (const metric of project.metrics)
+        expect(sections[3].textContent).toContain(metric.label.es);
       for (const name of project.stack)
         expect(
           within(
@@ -97,6 +104,43 @@ describe('Case studies', () => {
         ).toBeTruthy();
     },
   );
+  it('leads with key results and keeps pending figures as visible placeholders', () => {
+    const project = studies[0];
+    render(
+      <SiteShell>
+        <CaseStudy project={project} next={studies[1]} />
+      </SiteShell>,
+    );
+    const hero = document.querySelector<HTMLElement>('.case-hero')!;
+    for (const outcome of project.outcomes)
+      expect(within(hero).getByText(outcome.title.es)).toBeTruthy();
+    const results = document.getElementById('resultados')!;
+    const figures = within(results).getByRole('list', { name: 'Cifras clave' });
+    for (const metric of project.metrics)
+      expect(figures.textContent).toContain(
+        metric.value === null ? metric.placeholder!.es : String(metric.value),
+      );
+    expect(
+      within(results).getAllByText('Dato por confirmar').length,
+    ).toBe(project.metrics.filter((metric) => metric.value === null).length);
+  });
+  it('marks where the clips of each system go until they are added', () => {
+    render(
+      <SiteShell>
+        <CaseStudy project={studies[1]} next={studies[2]} />
+      </SiteShell>,
+    );
+    const solution = document.getElementById('solucion')!;
+    expect(
+      within(solution).getByRole('heading', { name: 'Míralo en acción' }),
+    ).toBeTruthy();
+    expect(
+      within(solution).getAllByText('Espacio para video o GIF').length,
+    ).toBeGreaterThan(0);
+    expect(solution.textContent).toContain(
+      'public/projects/clips/guarida-compra.mp4',
+    );
+  });
   it('updates architecture detail by keyboard activation', async () => {
     const user = userEvent.setup();
     render(

@@ -6,6 +6,7 @@ import './portfolio.css';
 import './tech-stack.css';
 import './responsive.css';
 import './project-media.css';
+import './showcase.css';
 import { profile } from '@/lib/portfolio-data';
 import { personSchema, siteOrigin } from '@/lib/metadata';
 

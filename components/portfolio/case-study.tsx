@@ -3,11 +3,11 @@ import { useId, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import TransitionLink from './transition-link';
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
-  CircleCheckBig,
   ChevronDown,
   ShieldCheck,
   UserRound,
@@ -23,6 +23,13 @@ import { Contact } from './contact';
 import ProjectAsciiBackground from './project-ascii-background';
 import ProjectBrief, { storyParts } from './project-brief';
 import { TechList } from './tech-stack';
+import ProjectClips from './project-clips';
+import {
+  BenefitColumns,
+  ImpactStats,
+  OutcomeBadges,
+  OutcomeGrid,
+} from './impact';
 function Heading({
   index,
   label,
@@ -239,6 +246,16 @@ export default function CaseStudy({
               </dd>
             </div>
           </dl>
+          <div className="case-impact">
+            <span className="eyebrow">
+              {t(c('Resultados clave', 'Key results'))}
+            </span>
+            <OutcomeBadges outcomes={project.outcomes} />
+            <Link className="text-link" href={`#${results.id}`}>
+              {t(c('Ver todos los resultados', 'See all results'))}
+              <ArrowDown size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </section>
         <section className="case-overview" aria-labelledby={overviewId}>
           <h2 className="eyebrow case-overview-title" id={overviewId}>
@@ -345,22 +362,28 @@ export default function CaseStudy({
             </h3>
             <TechList names={project.stack} />
           </div>
+          <ProjectClips kind={project.kind} />
         </section>
-        <section className="case-section case-story" id={results.id}>
+        <section
+          className="case-section case-story case-results-section"
+          id={results.id}
+        >
           <Heading
             index="04"
             label="RESULTS"
             title={c('Qué se logró.', 'What was achieved.')}
           />
+          <ImpactStats metrics={project.metrics} />
+          <OutcomeGrid outcomes={project.outcomes} />
           <div className="case-results">
-            <ul className="result-list">
-              {project.results.map((result) => (
-                <li key={result.en}>
-                  <CircleCheckBig size={20} aria-hidden="true" />
-                  {t(result)}
-                </li>
-              ))}
-            </ul>
+            <div className="result-benefits">
+              <h3 className="story-subheading">
+                {t(
+                  c('Qué cambia para quien lo usa', 'What changes for the people who use it'),
+                )}
+              </h3>
+              <BenefitColumns benefits={project.benefits} />
+            </div>
             <div className="result-aside">
               <h3>{t(c('Aprendizaje', 'Lessons learned'))}</h3>
               <p>{t(project.lessons)}</p>

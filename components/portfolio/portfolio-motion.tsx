@@ -52,6 +52,23 @@ export function usePortfolioMotion(scope: RefObject<HTMLDivElement | null>) {
                 scrollTrigger: { trigger: cover, start: 'top 88%', once: true },
               });
             });
+          // Results and benefits rise in gently, one after another, the first
+          // time they scroll into view.
+          scope
+            .current!.querySelectorAll<HTMLElement>('[data-reveal-group]')
+            .forEach((group) => {
+              const items = group.querySelectorAll('[data-reveal]');
+              if (!items.length) return;
+              gsap.from(items, {
+                opacity: 0,
+                y: 18,
+                duration: 0.6,
+                stagger: 0.07,
+                ease: 'power3.out',
+                clearProps: 'opacity,transform',
+                scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+              });
+            });
           scope
             .current!.querySelectorAll<HTMLElement>(
               '.architecture, .graph-edges',

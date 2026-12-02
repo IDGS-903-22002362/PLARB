@@ -33,14 +33,15 @@ export const storyParts = [
 
 /**
  * One sentence per part of the story. `card` is a compact list for the home
- * grid; `overview` is the four-step summary at the top of a case.
+ * grid, `featured` a two-by-two grid for the featured project and `overview`
+ * the four-step summary at the top of a case. Results always stand out.
  */
 export default function ProjectBrief({
   project,
   variant,
 }: {
   project: Study;
-  variant: 'card' | 'overview';
+  variant: 'card' | 'featured' | 'overview';
 }) {
   const { t } = usePreferences();
   return (

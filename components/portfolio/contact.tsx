@@ -4,6 +4,7 @@ import { profile } from '@/lib/portfolio-data';
 import { c } from '@/lib/projects';
 import { usePreferences } from './preferences';
 import { CVLink } from './shell';
+import { SocialLinks } from './social-links';
 export function Contact() {
   const { t } = usePreferences();
   return (
@@ -20,16 +21,16 @@ export function Contact() {
         <h2>
           {t(
             c(
-              'Buen gusto confirmado. ¿Qué construimos?',
-              'Good taste confirmed. What are we building?',
+              '¿Un reto, una vacante o una idea? Platiquemos.',
+              'A challenge, a role or an idea? Let’s talk.',
             ),
           )}
         </h2>
         <p>
           {t(
             c(
-              'Interfaces en tiempo real, servicios transaccionales y datos que coinciden de extremo a extremo. Si ese es el reto, escríbeme directo.',
-              'Real-time interfaces, transactional services and data that agree end to end. If that is the challenge, write to me directly.',
+              'Puedo ayudarte a llevar un servicio al celular de tus clientes, vender en línea sin errores u ordenar la operación de tu negocio. Escríbeme directo y te respondo personalmente.',
+              'I can help you bring a service to your customers’ phones, sell online without errors or organize how your business runs. Write to me directly and I’ll reply personally.',
             ),
           )}
         </p>
@@ -43,6 +44,7 @@ export function Contact() {
           <a href={profile.phoneHref}>{profile.phone}</a>
           <CVLink className="text-link" />
         </div>
+        <SocialLinks variant="contact" />
       </div>
     </section>
   );

@@ -31,13 +31,53 @@ export type Scope = {
   mine: Copy;
   connected: Copy;
 };
-/** The four parts every case is told in, one sentence each. */
+/** The four parts every case is told in, one short sentence each. */
 export type Brief = {
   background: Copy;
   problem: Copy;
   solution: Copy;
   results: Copy;
 };
+/**
+ * A key figure, drawn as a stat tile with an animated counter.
+ *
+ * `value: null` keeps a visible placeholder such as "[X descargas]" while the
+ * real number is unknown. To publish a figure, write it in `value` (a plain
+ * number: 15000, 4.7, 35) and, if needed, `prefix`, `suffix` and `decimals`.
+ * Never invent a number: every value must be one the owner can back up.
+ */
+export type Metric = {
+  value: number | null;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  /** What is measured, read under the number. */
+  label: Copy;
+  /** Shown in place of the number while `value` is null. */
+  placeholder?: Copy;
+};
+/** Icons for results; the component maps each key to a Lucide icon. */
+export type OutcomeIcon =
+  | 'launch'
+  | 'layers'
+  | 'devices'
+  | 'shield'
+  | 'store'
+  | 'payment'
+  | 'tests'
+  | 'ai'
+  | 'automation'
+  | 'matchday'
+  | 'roles'
+  | 'data'
+  | 'version'
+  | 'irrigation';
+/** One result for a decision maker: a short headline and one sentence. */
+export type Outcome = { icon: OutcomeIcon; title: Copy; detail: Copy };
+/** Who a system serves. */
+export type Audience = 'fans' | 'staff' | 'customers' | 'users';
+/** What changes for one group of people who use the system. */
+export type Benefit = { audience: Audience; title: Copy; items: Copy[] };
 export type Study = {
   slug: string;
   number: string;
@@ -51,6 +91,8 @@ export type Study = {
   summary: Copy;
   /** The story for any reader, in plain language. */
   brief: Brief;
+  /** Why this case matters most, shown when it is the featured project. */
+  spotlight?: Copy;
   background: Copy;
   users: Copy;
   myRole: Copy;
@@ -58,7 +100,12 @@ export type Study = {
   challenges: Copy[];
   solution: Copy;
   features: Copy[];
-  results: Copy[];
+  /** Key figures for the results; see `Metric` for placeholders. */
+  metrics: Metric[];
+  /** What was achieved, each as a headline and one sentence. */
+  outcomes: Outcome[];
+  /** What changed for each group of people who use it. */
+  benefits: Benefit[];
   lessons: Copy;
   stack: string[];
   /** Where the product can be seen live; store links name their store's logo. */
@@ -118,22 +165,26 @@ export const studies: Study[] = [
     ),
     brief: {
       background: c(
-        'Club León, equipo de la Liga MX, necesitaba una app oficial para su afición en iPhone y Android, conectada con su tienda en línea.',
-        'Club León, a Liga MX team, needed an official app for its supporters on iPhone and Android, connected to its online store.',
+        'Club León necesitaba una app oficial para su afición, en iPhone y Android y conectada con su tienda en línea.',
+        'Club León needed an official app for its supporters, on iPhone and Android and connected to its online store.',
       ),
       problem: c(
-        'Mostrar siempre el calendario correcto, que cada aviso abra la pantalla exacta y llevar la racha diaria a la pantalla de inicio del teléfono.',
-        'Always show the right calendar, make every notification open the exact screen and bring the daily streak to the phone’s home screen.',
+        'La afición la abre en momentos clave —antes del partido o al recibir un aviso— y justo ahí no puede fallar.',
+        'Supporters open it at key moments —before a match or when a notification arrives— and right then it can’t fail.',
       ),
       solution: c(
-        'Una app en Flutter —un solo código para ambos sistemas— conectada a la nube de Firebase, con widgets nativos en Swift y Kotlin.',
-        'A Flutter app —one codebase for both platforms— connected to Firebase’s cloud, with native widgets in Swift and Kotlin.',
+        'Una sola app para iPhone y Android, conectada a la nube y a la tienda con la misma cuenta.',
+        'One app for iPhone and Android, connected to the cloud and to the store with the same account.',
       ),
       results: c(
-        'App oficial publicada en App Store y Google Play, con la misma cuenta que la tienda La Guarida.',
-        'Official app live on the App Store and Google Play, sharing one account with the La Guarida store.',
+        'Publicada en App Store y Google Play: calendario, avisos, racha diaria y tienda en un solo lugar.',
+        'Live on the App Store and Google Play: calendar, notifications, daily streak and store in one place.',
       ),
     },
+    spotlight: c(
+      'Es la cara digital de Club León: la app oficial que la afición lleva en el bolsillo. Ahí se junta todo mi trabajo —móvil, nube, avisos y la tienda— y es donde la experiencia del aficionado se gana o se pierde en segundos.',
+      'It’s Club León’s digital face: the official app supporters carry in their pocket. It brings together all my work —mobile, cloud, notifications and the store— and it’s where a supporter’s experience is won or lost in seconds.',
+    ),
     background: c(
       'Club León es un equipo de futbol profesional de la Liga MX con sede en León, Guanajuato. Su afición sigue a los equipos varonil y femenil, consulta partidos y compra productos oficiales desde el teléfono. El club necesitaba una app oficial que reuniera todo eso en un solo lugar y que usara la misma cuenta que su tienda en línea, La Guarida.',
       'Club León is a professional Liga MX football club based in León, Guanajuato. Its supporters follow the men’s and women’s teams, check matches and buy official merchandise from their phones. The club needed an official app that brought all of this together and used the same account as its online store, La Guarida.',
@@ -449,23 +500,102 @@ export const studies: Study[] = [
       'Identidad con Firebase Auth compartida con la tienda, acceso a datos acotado por reglas de Firestore y credenciales de proveedores fuera de la app. La estrategia de caché controla respuestas fuera de orden; no se presenta como funcionamiento completo sin conexión.',
       'Firebase Auth identity shared with the store, data access bounded by Firestore rules and provider credentials kept out of the app. The cache strategy handles out-of-order responses; it is not a claim of full offline operation.',
     ),
-    results: [
-      c(
-        'App oficial publicada en App Store y Google Play.',
-        'Official app published on the App Store and Google Play.',
-      ),
-      c(
-        'Calendario, racha, notificaciones y tienda reunidos en una sola app, con una sola cuenta.',
-        'Calendar, streak, notifications and store in a single app, with a single account.',
-      ),
-      c(
-        'Un solo código Flutter para iPhone y Android; código nativo solo donde aporta: los widgets.',
-        'One Flutter codebase for iPhone and Android; native code only where it adds value: the widgets.',
-      ),
-      c(
-        'Los datos deportivos se preparan en la nube y las credenciales de los proveedores nunca llegan al teléfono.',
-        'Sports data is prepared in the cloud, and provider credentials never reach the phone.',
-      ),
+    metrics: [
+      {
+        value: null,
+        label: c(
+          'Descargas en App Store y Google Play',
+          'Downloads on the App Store and Google Play',
+        ),
+        placeholder: c('[X descargas]', '[X downloads]'),
+      },
+      {
+        value: null,
+        label: c('Aficionados activos cada mes', 'Monthly active supporters'),
+        placeholder: c('[X usuarios activos]', '[X active users]'),
+      },
+      {
+        value: null,
+        decimals: 1,
+        suffix: ' ★',
+        label: c('Calificación promedio en las tiendas', 'Average store rating'),
+        placeholder: c('[X.X ★]', '[X.X ★]'),
+      },
+      {
+        value: 2,
+        label: c(
+          'Plataformas con un solo desarrollo: iPhone y Android',
+          'Platforms from a single build: iPhone and Android',
+        ),
+      },
+    ],
+    outcomes: [
+      {
+        icon: 'launch',
+        title: c('Publicada en las tiendas oficiales', 'Live on the official stores'),
+        detail: c(
+          'La app oficial del club está disponible en App Store y Google Play.',
+          'The club’s official app is available on the App Store and Google Play.',
+        ),
+      },
+      {
+        icon: 'layers',
+        title: c('Todo el club en un solo lugar', 'The whole club in one place'),
+        detail: c(
+          'Calendario, avisos, racha diaria y tienda en una sola app, con una sola cuenta.',
+          'Calendar, notifications, daily streak and store in one app, with one account.',
+        ),
+      },
+      {
+        icon: 'devices',
+        title: c('Un desarrollo para dos sistemas', 'One build for two platforms'),
+        detail: c(
+          'El mismo código sirve a iPhone y Android; solo los widgets se hicieron a la medida de cada uno, lo que simplifica el mantenimiento.',
+          'The same code serves iPhone and Android; only the widgets were built for each one, which keeps maintenance simpler.',
+        ),
+      },
+      {
+        icon: 'shield',
+        title: c('Datos y claves protegidos', 'Data and keys protected'),
+        detail: c(
+          'La información deportiva se prepara en la nube y las claves de los proveedores nunca llegan al teléfono.',
+          'Sports data is prepared in the cloud, and provider keys never reach the phone.',
+        ),
+      },
+    ],
+    benefits: [
+      {
+        audience: 'fans',
+        title: c('Para la afición', 'For supporters'),
+        items: [
+          c(
+            'Ve el calendario al instante, incluso mientras se actualiza.',
+            'Sees the calendar instantly, even while it refreshes.',
+          ),
+          c(
+            'Cada aviso la lleva directo a lo que anuncia: un producto, su pedido o su racha.',
+            'Every notification takes them straight to what it announces: a product, their order or their streak.',
+          ),
+          c(
+            'Compra en La Guarida sin volver a iniciar sesión.',
+            'Shops at La Guarida without signing in again.',
+          ),
+        ],
+      },
+      {
+        audience: 'staff',
+        title: c('Para el club', 'For the club'),
+        items: [
+          c(
+            'Un canal directo con su afición, con avisos que respetan horario y zona horaria.',
+            'A direct channel to its supporters, with notifications that respect quiet hours and time zones.',
+          ),
+          c(
+            'Una sola cuenta de aficionado para la app y la tienda.',
+            'One supporter account for the app and the store.',
+          ),
+        ],
+      },
     ],
     lessons: c(
       'Una base compartida no elimina las diferencias entre plataformas. Como Tech Lead, la decisión clave es dónde vive cada responsabilidad: la interfaz en Flutter, lo propio de cada sistema operativo en nativo y los datos y horarios en la nube.',
@@ -491,22 +621,26 @@ export const studies: Study[] = [
     ),
     brief: {
       background: c(
-        'La Guarida es la tienda en línea oficial de Club León: vende mercancía del club por talla, con envío a domicilio o recolección.',
-        'La Guarida is Club León’s official online store: it sells club merchandise by size, with home delivery or pickup.',
+        'La tienda en línea oficial del club: jerseys y artículos por talla, con envío a domicilio o recolección.',
+        'The club’s official online store: jerseys and merchandise by size, with home delivery or pickup.',
       ),
       problem: c(
-        'Evitar vender dos veces la última talla, manejar pagos que se confirman tarde o dos veces y usar IA sin que invente datos.',
-        'Avoid selling the last size twice, handle payments confirmed late or twice and use AI without letting it invent data.',
+        'Muchas personas compran a la vez: no se puede vender dos veces la última talla ni cobrar distinto a lo mostrado.',
+        'Many people buy at once: the last size can’t be sold twice, and no one can be charged differently from what was shown.',
       ),
       solution: c(
-        'Un backend que calcula el precio, aparta la talla mientras se paga y confirma el pedido solo con un pago verificado.',
-        'A backend that calculates the price, holds the size during payment and confirms the order only after a verified payment.',
+        'Un sistema que aparta la talla mientras el cliente paga y confirma el pedido solo con el pago verificado.',
+        'A system that holds the size while the customer pays and confirms the order only once payment is verified.',
       ),
       results: c(
-        'Tienda en producción en tiendalaguarida.com, con pagos en Stripe y Aplazo e IA bajo control del sistema.',
-        'Store live at tiendalaguarida.com, with Stripe and Aplazo payments and AI kept under the system’s control.',
+        'En línea en tiendalaguarida.com, con pago con tarjeta o a plazos e IA que ayuda sin inventar datos.',
+        'Live at tiendalaguarida.com, with card or installment payments and AI that helps without inventing data.',
       ),
     },
+    spotlight: c(
+      'Es donde la tecnología se convierte en ventas: la tienda oficial del club, con pagos, inventario e inteligencia artificial trabajando juntos sin que el cliente note la complejidad.',
+      'It’s where technology turns into sales: the club’s official store, with payments, inventory and artificial intelligence working together without the customer noticing the complexity.',
+    ),
     background: c(
       'La Guarida es la tienda en línea oficial de Club León. Vende mercancía del club, como jerseys, organizada por talla, con pago en línea y envío a domicilio o recolección. Comparte la cuenta del aficionado con la app oficial e incluye un panel donde el personal del club administra pedidos, inventario y promociones.',
       'La Guarida is Club León’s official online store. It sells club merchandise, such as jerseys, organized by size, with online payment and home delivery or pickup. It shares the supporter’s account with the official app and includes a panel where club staff manage orders, inventory and promotions.',
@@ -874,27 +1008,113 @@ export const studies: Study[] = [
       'Validación Zod, autorización de operaciones y verificación de eventos de pago. En la nube: App Check, CSP y protección CSRF en el frontend; secretos fuera del código; cuenta de servicio dedicada para el try-on, URLs firmadas con caducidad y límites de uso en la IA. Las pruebas existentes cubren concurrencia por última unidad, carrito atómico, webhook duplicado y caducidad de reservas.',
       'Zod validation, operation authorization and payment event verification. In the cloud: App Check, CSP and CSRF protection in the frontend; secrets kept out of the code; a dedicated service account for try-on, expiring signed URLs and usage limits on AI. Existing tests cover last-unit concurrency, atomic carts, duplicate webhooks and reservation expiry.',
     ),
-    results: [
-      c(
-        'Tienda oficial en producción en tiendalaguarida.com.',
-        'Official store in production at tiendalaguarida.com.',
-      ),
-      c(
-        'Catálogo, pagos, pedidos e inventario conectados: el precio se calcula en el servidor y un pedido solo se confirma con un pago verificado.',
-        'Catalog, payments, orders and inventory connected: prices are calculated on the server and an order is confirmed only with a verified payment.',
-      ),
-      c(
-        'Los casos difíciles —la última pieza disputada, avisos de pago duplicados y reservas vencidas— están previstos en el diseño y cubiertos por pruebas automatizadas.',
-        'The hard cases —a contested last item, duplicate payment notices and expired reservations— are designed for and covered by automated tests.',
-      ),
-      c(
-        'Tres funciones de IA implementadas en las que las cifras vienen del sistema, no del modelo.',
-        'Three AI features implemented where the figures come from the system, not the model.',
-      ),
-      c(
-        'Backend con publicación automática y conciliación programada de pagos.',
-        'Backend with automated deployment and scheduled payment reconciliation.',
-      ),
+    metrics: [
+      {
+        value: null,
+        label: c('Pedidos procesados en línea', 'Orders processed online'),
+        placeholder: c('[X pedidos]', '[X orders]'),
+      },
+      {
+        value: null,
+        prefix: '+',
+        suffix: '%',
+        label: c('Crecimiento de las ventas en línea', 'Online sales growth'),
+        placeholder: c('[+X% ventas]', '[+X% sales]'),
+      },
+      {
+        value: 2,
+        label: c(
+          'Formas de pago: con tarjeta y a plazos',
+          'Ways to pay: by card and in installments',
+        ),
+      },
+      {
+        value: 3,
+        label: c(
+          'Funciones de IA que trabajan con datos reales',
+          'AI features that work with real data',
+        ),
+      },
+    ],
+    outcomes: [
+      {
+        icon: 'store',
+        title: c('Tienda oficial en producción', 'Official store in production'),
+        detail: c(
+          'Abierta al público en tiendalaguarida.com.',
+          'Open to the public at tiendalaguarida.com.',
+        ),
+      },
+      {
+        icon: 'payment',
+        title: c('Un mismo precio, del carrito al cobro', 'One price, from cart to charge'),
+        detail: c(
+          'El precio se calcula en el servidor y un pedido solo se confirma con un pago verificado.',
+          'Prices are calculated on the server and an order is confirmed only with a verified payment.',
+        ),
+      },
+      {
+        icon: 'tests',
+        title: c('Los casos difíciles, previstos', 'The hard cases, planned for'),
+        detail: c(
+          'La última pieza disputada, los avisos de pago duplicados y las reservas vencidas están cubiertos por pruebas automáticas.',
+          'A contested last item, duplicate payment notices and expired reservations are covered by automated tests.',
+        ),
+      },
+      {
+        icon: 'ai',
+        title: c('IA que ayuda sin inventar', 'AI that helps without inventing'),
+        detail: c(
+          'Asistente de compra, probador virtual y reportes: las cifras vienen del sistema, no del modelo.',
+          'Shopping assistant, virtual try-on and reports: the figures come from the system, not the model.',
+        ),
+      },
+      {
+        icon: 'automation',
+        title: c('Publicación y conciliación automáticas', 'Automated releases and reconciliation'),
+        detail: c(
+          'Los cambios se publican de forma automática y los pagos que llegan tarde se concilian solos.',
+          'Changes ship automatically and payments that arrive late are reconciled on their own.',
+        ),
+      },
+    ],
+    benefits: [
+      {
+        audience: 'fans',
+        title: c('Para la afición', 'For supporters'),
+        items: [
+          c(
+            'Compra su talla con la certeza de que existe: queda apartada mientras paga.',
+            'Buys their size knowing it exists: it’s held while they pay.',
+          ),
+          c(
+            'Paga con tarjeta o a plazos, y elige envío a domicilio o recolección.',
+            'Pays by card or in installments, and picks home delivery or pickup.',
+          ),
+          c(
+            'Un asistente le ayuda a encontrar producto, talla y disponibilidad.',
+            'An assistant helps them find products, sizes and availability.',
+          ),
+        ],
+      },
+      {
+        audience: 'staff',
+        title: c('Para el personal del club', 'For club staff'),
+        items: [
+          c(
+            'Administra pedidos, inventario y promociones desde un solo panel.',
+            'Manages orders, inventory and promotions from a single panel.',
+          ),
+          c(
+            'Consulta reportes con cifras reales del sistema para decidir mejor.',
+            'Gets reports with real system figures to make better decisions.',
+          ),
+          c(
+            'Los pagos que se confirman tarde se concilian sin revisarlos a mano.',
+            'Payments confirmed late are reconciled without checking them by hand.',
+          ),
+        ],
+      },
     ],
     lessons: c(
       'El checkout también incluye reintentos, esperas y cancelaciones, y la arquitectura debe asumirlos desde el diseño, no como parches. La misma disciplina aplica a la IA: el modelo interpreta, pero permisos, inventario, pagos y métricas siguen siendo responsabilidad de servicios verificables.',
@@ -923,20 +1143,20 @@ export const studies: Study[] = [
     ),
     brief: {
       background: c(
-        'En cada partido, los restaurantes y concesiones del Estadio León venden alimentos y bebidas, y los palcos piden en línea desde su asiento.',
-        'On every match day, Estadio León’s restaurants and concession stands sell food and drinks, and suites order online from their seats.',
+        'En cada partido, los restaurantes y puestos del Estadio León venden alimentos y bebidas, y los palcos piden desde su asiento.',
+        'On every match day, Estadio León’s restaurants and stands sell food and drinks, and suites order from their seats.',
       ),
       problem: c(
-        'Vender rápido, controlar el inventario y cerrar la caja sin errores, con cada persona limitada a su puesto.',
-        'Sell fast, track inventory and close out the cash without errors, with each person limited to their own stand.',
+        'Vender rápido cuando hay más fila, controlar el inventario y cerrar la caja sin diferencias.',
+        'Sell fast when lines are longest, keep inventory under control and close out the register with no discrepancies.',
       ),
       solution: c(
-        'Un punto de venta web con permisos por rol, inventario por jornada, corte por conteo y pedidos de palco que validan existencias.',
-        'A web point of sale with role-based permissions, match-day inventory, count-based closing and suite orders that check stock.',
+        'Un punto de venta web donde cada persona opera solo su puesto, con inventario, corte de caja y pedidos de palco integrados.',
+        'A web point of sale where each person runs only their own stand, with inventory, cash closing and suite orders built in.',
       ),
       results: c(
-        'Sistema interno en producción, operado por el personal de concesiones en cada jornada.',
-        'Internal system in production, run by concession staff on every match day.',
+        'En producción: el personal de concesiones lo usa en cada jornada del estadio.',
+        'In production: concession staff use it on every match day at the stadium.',
       ),
     },
     background: c(
@@ -1255,27 +1475,110 @@ export const studies: Study[] = [
       'Acceso por roles con alcance por concesión y sucursal validado en la API, token de Firebase en cada petición, reglas de Firestore y Storage, validación de entrada y webhooks firmados. La finalización VIP comprueba estados terminales y disponibilidad antes de aplicar cambios.',
       'Role-based access with concession and branch scope validated in the API, a Firebase token on every request, Firestore and Storage rules, input validation and signed webhooks. VIP finalization checks terminal states and availability before applying changes.',
     ),
-    results: [
-      c(
-        'Sistema interno en producción, operado por el personal de concesiones en cada jornada del estadio.',
-        'Internal system in production, run by concession staff on every stadium match day.',
-      ),
-      c(
-        'Ventas, inventario, cortes y pedidos de palco en un mismo flujo de trabajo.',
-        'Sales, inventory, cash closing and suite orders in one workflow.',
-      ),
-      c(
-        'Cada persona opera solo su concesión y sucursal; los permisos se validan en el servidor, no en la pantalla.',
-        'Each person operates only their concession and branch; permissions are validated on the server, not on the screen.',
-      ),
-      c(
-        'Datos existentes migrados al nuevo modelo de permisos.',
-        'Existing data migrated to the new permission model.',
-      ),
-      c(
-        'Publicaciones trazables: cada versión en producción se identifica por su commit.',
-        'Traceable releases: every production version is identified by its commit.',
-      ),
+    metrics: [
+      {
+        value: null,
+        label: c('Ventas registradas por jornada', 'Sales recorded per match day'),
+        placeholder: c('[X ventas]', '[X sales]'),
+      },
+      {
+        value: null,
+        prefix: '−',
+        suffix: ' min',
+        label: c(
+          'Tiempo ahorrado en cada corte de caja',
+          'Time saved on every cash closing',
+        ),
+        placeholder: c('[−X min]', '[−X min]'),
+      },
+      {
+        value: null,
+        label: c(
+          'Restaurantes y puestos que lo operan',
+          'Restaurants and stands running it',
+        ),
+        placeholder: c('[X puestos]', '[X stands]'),
+      },
+      {
+        value: 3,
+        label: c(
+          'Niveles de acceso: vendedor, administrador y superadministrador',
+          'Access levels: seller, admin and super admin',
+        ),
+      },
+    ],
+    outcomes: [
+      {
+        icon: 'matchday',
+        title: c('En uso cada día de partido', 'In use every match day'),
+        detail: c(
+          'Sistema interno en producción, operado por el personal de concesiones en cada jornada.',
+          'Internal system in production, run by concession staff on every match day.',
+        ),
+      },
+      {
+        icon: 'layers',
+        title: c('Toda la operación en un solo flujo', 'All operations in one flow'),
+        detail: c(
+          'Ventas, inventario, cortes de caja y pedidos de palco en la misma herramienta.',
+          'Sales, inventory, cash closing and suite orders in the same tool.',
+        ),
+      },
+      {
+        icon: 'roles',
+        title: c('Cada quien, en su puesto', 'Everyone at their own stand'),
+        detail: c(
+          'Cada persona opera solo su concesión y sucursal; el servidor valida cada permiso, no la pantalla.',
+          'Each person runs only their concession and branch; the server checks every permission, not the screen.',
+        ),
+      },
+      {
+        icon: 'data',
+        title: c('Información existente, migrada', 'Existing data, migrated'),
+        detail: c(
+          'Los datos que ya existían se trasladaron al nuevo modelo de permisos.',
+          'The data that already existed was moved to the new permission model.',
+        ),
+      },
+      {
+        icon: 'version',
+        title: c('Cada versión, rastreable', 'Every release, traceable'),
+        detail: c(
+          'Siempre se sabe exactamente qué versión del sistema está funcionando.',
+          'It’s always clear exactly which version of the system is running.',
+        ),
+      },
+    ],
+    benefits: [
+      {
+        audience: 'staff',
+        title: c('Para el personal de concesiones', 'For concession staff'),
+        items: [
+          c(
+            'Vende productos y combos rápido, con los descuentos ya calculados.',
+            'Sells products and combos quickly, with discounts already calculated.',
+          ),
+          c(
+            'Cierra la caja por conteo, con el historial de cada movimiento.',
+            'Closes out the register by count, with a history of every movement.',
+          ),
+          c(
+            'Solo ve y opera su puesto: menos errores y más control.',
+            'Sees and runs only their own stand: fewer mistakes, more control.',
+          ),
+        ],
+      },
+      {
+        audience: 'fans',
+        title: c('Para la afición en palcos', 'For supporters in the suites'),
+        items: [
+          c('Pide desde su asiento y paga en línea.', 'Orders from their seat and pays online.'),
+          c(
+            'Si su pedido ya no puede surtirse, queda marcado para reembolso en lugar de perderse.',
+            'If their order can no longer be filled, it’s flagged for a refund instead of getting lost.',
+          ),
+        ],
+      },
     ],
     lessons: c(
       'Una integración de pago también debe entender el cierre de inventario y la caducidad de reservas: son condiciones del negocio, no detalles de la pantalla. Y aislar la infraestructura importa tanto como el código: permisos, datos y despliegues propios evitan que un cambio en un sistema ponga en riesgo a otro.',
@@ -1301,20 +1604,20 @@ export const studies: Study[] = [
     ),
     brief: {
       background: c(
-        'Proyecto de 2025 con dos partes: una tienda en línea para un producto de riego inteligente y la app Android que lo controla.',
-        'A 2025 project with two parts: an online store for a smart irrigation product and the Android app that controls it.',
+        'Proyecto de 2025: una tienda en línea para un sistema de riego inteligente y la app Android que lo controla.',
+        'A 2025 project: an online store for a smart irrigation system and the Android app that controls it.',
       ),
       problem: c(
-        'Cada parte necesitaba datos y servicios distintos: pedidos y cuentas en la tienda; control a distancia, lecturas y alertas en el riego.',
-        'Each part needed different data and services: orders and accounts in the store; remote control, readings and alerts for irrigation.',
+        'La tienda necesitaba pedidos y cuentas seguras; el riego, control a distancia y alertas en el teléfono.',
+        'The store needed orders and secure accounts; irrigation needed remote control and alerts on the phone.',
       ),
       solution: c(
-        'Tienda con C#/.NET, SQL Server y Angular; app en Kotlin conectada a Firebase para el riego, la telemetría y las alertas.',
-        'A store with C#/.NET, SQL Server and Angular; a Kotlin app connected to Firebase for irrigation, telemetry and alerts.',
+        'Una tienda web con su propio servidor y base de datos, y una app que enciende el riego y muestra lo que miden los sensores.',
+        'A web store with its own server and database, and an app that turns on irrigation and shows what the sensors measure.',
       ),
       results: c(
-        'Ambas partes implementadas de punta a punta: interfaz web, API, base de datos y app móvil.',
-        'Both parts built end to end: web interface, API, database and mobile app.',
+        'Ambas partes construidas de punta a punta: tienda, servidor, base de datos y app móvil.',
+        'Both parts built end to end: store, server, database and mobile app.',
       ),
     },
     background: c(
@@ -1543,15 +1846,81 @@ export const studies: Study[] = [
       'El CV documenta autenticación JWT en las APIs. Sin el repositorio o evidencia operativa adicional no se atribuyen políticas específicas de dispositivos, protocolos IoT ni garantías de entrega.',
       'The CV documents JWT authentication in the APIs. Without the repository or additional operational evidence, no specific device policies, IoT protocols or delivery guarantees are attributed.',
     ),
-    results: [
-      c(
-        'Tienda y app de riego implementadas de punta a punta, según lo documentado en el CV de 2025.',
-        'Store and irrigation app built end to end, as documented in the 2025 CV.',
-      ),
-      c(
-        'Experiencia integrando interfaz web, API, base de datos relacional y app móvil en un mismo proyecto.',
-        'Experience integrating a web interface, an API, a relational database and a mobile app in one project.',
-      ),
+    metrics: [
+      {
+        value: 2,
+        label: c(
+          'Sistemas en un mismo proyecto: tienda y riego',
+          'Systems in one project: store and irrigation',
+        ),
+      },
+      {
+        value: 3,
+        label: c(
+          'Lecturas de sensores: luz, humedad del suelo y nivel de agua',
+          'Sensor readings: light, soil moisture and water level',
+        ),
+      },
+      {
+        value: 4,
+        label: c(
+          'Módulos de la tienda: catálogo, carrito, pago y pedidos',
+          'Store modules: catalog, cart, checkout and orders',
+        ),
+      },
+    ],
+    outcomes: [
+      {
+        icon: 'layers',
+        title: c('Dos sistemas, un proyecto', 'Two systems, one project'),
+        detail: c(
+          'Tienda y app de riego construidas de punta a punta, según lo documentado en el CV de 2025.',
+          'Store and irrigation app built end to end, as documented in the 2025 CV.',
+        ),
+      },
+      {
+        icon: 'irrigation',
+        title: c('El riego, desde el teléfono', 'Irrigation from the phone'),
+        detail: c(
+          'La app consulta los sensores, enciende la bomba y avisa cuando algo requiere atención.',
+          'The app checks the sensors, turns on the pump and alerts when something needs attention.',
+        ),
+      },
+      {
+        icon: 'devices',
+        title: c('Web, servidor, datos y móvil', 'Web, server, data and mobile'),
+        detail: c(
+          'Experiencia integrando interfaz web, API, base de datos relacional y app móvil en un mismo proyecto.',
+          'Experience integrating a web interface, an API, a relational database and a mobile app in one project.',
+        ),
+      },
+    ],
+    benefits: [
+      {
+        audience: 'customers',
+        title: c('Para los clientes de la tienda', 'For store customers'),
+        items: [
+          c(
+            'Catálogo, carrito y pago en un mismo lugar.',
+            'Catalog, cart and checkout in one place.',
+          ),
+          c(
+            'Compran con una cuenta protegida.',
+            'Shop with a protected account.',
+          ),
+        ],
+      },
+      {
+        audience: 'users',
+        title: c('Para quien usa el riego', 'For irrigation users'),
+        items: [
+          c('Controla el riego a distancia.', 'Controls irrigation remotely.'),
+          c(
+            'Recibe alertas en el teléfono cuando algo requiere atención.',
+            'Gets phone alerts when something needs attention.',
+          ),
+        ],
+      },
     ],
     lessons: c(
       'La integración exige definir qué responsabilidad pertenece a cada servicio. Este caso presenta el alcance documentado; no atribuye métricas de uso ni despliegues no verificados.',

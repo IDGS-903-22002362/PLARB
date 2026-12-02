@@ -3,19 +3,22 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Portfolio from '../app/page';
 import { SiteShell } from '../components/portfolio/shell';
+import { SocialLinks } from '../components/portfolio/social-links';
+import { featuredStudy, otherStudies } from '../lib/portfolio-data';
 import { studies } from '../lib/projects';
+import { proposals } from '../lib/proposals';
 vi.mock('../components/portfolio/system-scene', () => ({
   default: () => <div />,
 }));
 describe('Portfolio journeys', () => {
   it('marks the section from the initial hash as active', () => {
     const previousUrl = window.location.href;
-    window.history.replaceState({}, '', '/#sobre-mi');
+    window.history.replaceState({}, '', '/#propuestas');
     const view = render(<Portfolio />);
 
     expect(
       screen
-        .getByRole('link', { name: 'Sobre mí' })
+        .getByRole('link', { name: 'Propuestas' })
         .getAttribute('aria-current'),
     ).toBe('true');
 
@@ -141,6 +144,7 @@ describe('Portfolio journeys', () => {
   it('summarises every project card as background, problem, solution and results', () => {
     render(<Portfolio />);
     const cards = document.querySelectorAll<HTMLElement>('.project-card');
+    const ordered = [featuredStudy, ...otherStudies];
     expect(cards).toHaveLength(studies.length);
     cards.forEach((card, index) => {
       expect(
@@ -149,9 +153,112 @@ describe('Portfolio journeys', () => {
           .map((term) => term.textContent),
       ).toEqual(['Antecedentes', 'Problema', 'Solución', 'Resultados']);
       expect(
-        within(card).getByText(studies[index].brief.background.es),
+        within(card).getByText(ordered[index].brief.background.es),
       ).toBeTruthy();
     });
+  });
+  it('opens the work with the featured project, its reason and key figures', () => {
+    render(<Portfolio />);
+    const featured = document.getElementById('destacado')!;
+    expect(featured.closest('#proyectos')).not.toBeNull();
+    expect(featured.classList.contains('project-card-featured')).toBe(true);
+    expect(within(featured).getByText('Proyecto destacado')).toBeTruthy();
+    expect(
+      within(featured).getByRole('heading', { name: featuredStudy.title }),
+    ).toBeTruthy();
+    expect(within(featured).getByText(featuredStudy.spotlight!.es)).toBeTruthy();
+    const figures = within(featured).getByRole('list', { name: 'Cifras clave' });
+    expect(figures.textContent).toContain('[X descargas]');
+    expect(
+      screen.getByRole('link', { name: /Ver proyecto destacado/ }).getAttribute('href'),
+    ).toMatch(/#destacado$/);
+  });
+  it('explains the role in plain words before the work', () => {
+    render(<Portfolio />);
+    const profileSection = document.getElementById('perfil')!;
+    expect(
+      profileSection.compareDocumentPosition(
+        document.getElementById('proyectos')!,
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      within(profileSection).getByRole('heading', {
+        name: 'Mi rol, en palabras simples',
+      }),
+    ).toBeTruthy();
+    expect(within(profileSection).getByText('Por qué mi rol es clave')).toBeTruthy();
+    expect(
+      within(profileSection).getAllByRole('listitem').length,
+    ).toBeGreaterThan(8);
+  });
+  it('opens and closes each career stage, newest first', async () => {
+    const user = userEvent.setup();
+    render(<Portfolio />);
+    const timeline = document.getElementById('experiencia')!;
+    const toggles = within(timeline).getAllByRole('button', { expanded: false });
+    const current = within(timeline).getByRole('button', {
+      name: /Club León/,
+      expanded: true,
+    });
+    expect(
+      document
+        .getElementById(current.getAttribute('aria-controls')!)
+        ?.hasAttribute('inert'),
+    ).toBe(false);
+    await user.click(toggles[0]);
+    expect(toggles[0].getAttribute('aria-expanded')).toBe('true');
+    expect(
+      document
+        .getElementById(toggles[0].getAttribute('aria-controls')!)
+        ?.hasAttribute('inert'),
+    ).toBe(false);
+    await user.click(current);
+    expect(current.getAttribute('aria-expanded')).toBe('false');
+    expect(
+      document
+        .getElementById(current.getAttribute('aria-controls')!)
+        ?.hasAttribute('inert'),
+    ).toBe(true);
+  });
+  it('presents improvement ideas as proposals, not shipped work', () => {
+    render(<Portfolio />);
+    const section = document.getElementById('propuestas')!;
+    const cards = section.querySelectorAll('.proposal-card');
+    expect(cards.length).toBe(proposals.length);
+    cards.forEach((card) =>
+      expect(card.textContent).toMatch(/Propuesta \d{2}/),
+    );
+    expect(within(section).getAllByText('Cómo lo mediría')).toHaveLength(
+      proposals.length,
+    );
+  });
+  it('keeps professional profile links out until they are enabled', () => {
+    render(<Portfolio />);
+    expect(screen.queryByRole('link', { name: /LinkedIn/ })).toBeNull();
+    expect(
+      screen.queryByRole('list', { name: 'Perfiles profesionales' }),
+    ).toBeNull();
+  });
+  it('renders enabled profile links in a new tab with their logo', () => {
+    render(
+      <SiteShell>
+        <SocialLinks
+          variant="contact"
+          links={[
+            {
+              id: 'linkedin',
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/in/example',
+              enabled: true,
+            },
+          ]}
+        />
+      </SiteShell>,
+    );
+    const link = screen.getByRole('link', { name: 'LinkedIn' });
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+    expect(link.querySelector('.tech-logo')).not.toBeNull();
   });
   it('uses official destinations with safe new tabs', () => {
     render(<Portfolio />);
